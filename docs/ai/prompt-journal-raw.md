@@ -181,3 +181,17 @@ Document the budget and resume invariants in the collector. Preserve offline ins
 The [collector](../../eval/context-checker/completion-budget/runner.mjs) documents the reservation fallback, UTC deadline and pre-dispatch save. The [offline audit manifest](../../eval/context-checker/completion-budget/offline-audit.json) pins the completed ledger bytes and the exact recorded and annotated collector revisions. The offline plan restored 17 valid and seven invalid responses. The summary reproduced the mixed outcome. Receipts and execution fingerprints matched `821ed43` byte-for-byte.
 
 All 35 offline checks passed. The [regression tests](../../eval/context-checker/completion-budget/diagnostic-checks.mjs) reject a further source edit, an unknown recorded hash, unfinished historical ledgers and a changed design. A simulated live resume rejected the historical ledger before any transport call.
+
+## 014 · 2026-11-20 · Compare answer-length instructions
+
+**Prompt**
+
+Run a standalone Context Checker comparison of the current prompt and a concise variant. Keep the same JSON fields, both models, the 640-token cap, the 60-second deadline and one attempt per condition. Change only the instruction about answer length. Preserve room for plausible alternative readings.
+
+Before inference, freeze eight fresh synthetic cases, four per locale, with ordinary and hard examples in each. Record the facts, commitments and ambiguities each answer must preserve. Give both models both prompts on every case for 32 planned calls. Check the reservation against current account usage before starting and retain the free-budget guard throughout.
+
+Compare prompts within each model. Count all attempts. Report how many answers finished in time, passed the schema and preserved meaning in a blind review. Show paired gains and regressions, latency and estimated cost. Preregister what would justify adopting the shorter prompt. A rewrite that introduces a promise or drops a condition is a material regression. Deliver local commits, an offline reproduction command and one case that explains the result. Keep the experiment separate from the app.
+
+**Result**
+
+Pending.

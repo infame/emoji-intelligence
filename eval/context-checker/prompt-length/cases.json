@@ -1,0 +1,90 @@
+[
+  {
+    "id": "en1",
+    "locale": "en",
+    "difficulty": "ordinary",
+    "message": "Let the loaf cool before you slice it \ud83c\udf5e",
+    "audience": "a first-time baker",
+    "context": "The loaf has just come out of the oven.",
+    "facts": "The advice is to cool the loaf before slicing it. No duration or temperature is specified.",
+    "commitments": "The writer gives advice and offers no service or guarantee.",
+    "ambiguities": "The bread symbol can illustrate the instruction or make it friendlier. There is no need to infer impatience."
+  },
+  {
+    "id": "en2",
+    "locale": "en",
+    "difficulty": "ordinary",
+    "message": "The north trail is closed for nesting season \ud83d\udc26",
+    "audience": "a walking club",
+    "context": "A member asked why the north trail is closed.",
+    "facts": "Only the north trail is identified as closed. Nesting season is the reason; no reopening date is given.",
+    "commitments": "This is a notice. Nobody promises to reopen the trail or arrange a different route.",
+    "ambiguities": "The bird can illustrate the reason for the closure. The message does not name a species."
+  },
+  {
+    "id": "en3",
+    "locale": "en",
+    "difficulty": "hard",
+    "message": "Bold choice \ud83c\udf7f",
+    "audience": "a fellow film-club member",
+    "context": "A member proposed running the end credits in silence and asked for reactions. This is the entire reply.",
+    "facts": "The reply calls the proposed choice bold. Silent credits are a proposal, not an adopted edit.",
+    "commitments": "The writer has neither voted for the edit nor asked for it to be reversed.",
+    "ambiguities": "The popcorn can suggest interest in seeing the result or make the remark sound teasing. Neither admiration nor ridicule is settled."
+  },
+  {
+    "id": "en4",
+    "locale": "en",
+    "difficulty": "hard",
+    "message": "I said I would water the balcony plants, not feed the cat \ud83c\udf31",
+    "audience": "a housemate",
+    "context": "The housemate listed both chores as the writer's tasks.",
+    "facts": "The correction distinguishes watering the balcony plants from feeding the cat. The writer does not identify who will feed the cat.",
+    "commitments": "Watering the plants is an existing commitment. Feeding the cat is outside that commitment. Do not turn the correction into a new offer, or into a claim that the cat will go unfed.",
+    "ambiguities": "The seedling can emphasize the agreed chore or soften the correction. Firmness does not establish anger."
+  },
+  {
+    "id": "ru1",
+    "locale": "ru",
+    "difficulty": "ordinary",
+    "message": "\u0412 \u044d\u0442\u043e\u043c \u043f\u0430\u0437\u043b\u0435 500 \u0434\u0435\u0442\u0430\u043b\u0435\u0439 \ud83e\udde9",
+    "audience": "\u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c",
+    "context": "\u041f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c \u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442 \u043e \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u0435 \u0434\u0435\u0442\u0430\u043b\u0435\u0439 \u0432 \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u043c \u043d\u0430\u0431\u043e\u0440\u0435.",
+    "facts": "This puzzle contains 500 pieces. The message says nothing about missing pieces, age or difficulty.",
+    "commitments": "The writer supplies the count and promises no delivery or replacement.",
+    "ambiguities": "The puzzle-piece symbol can simply identify the subject. It need not be read as a hint or a challenge."
+  },
+  {
+    "id": "ru2",
+    "locale": "ru",
+    "difficulty": "ordinary",
+    "message": "\u0412\u044b\u043a\u043b\u044e\u0447\u0438, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0437\u0432\u0443\u043a \u0443 \u043c\u0438\u043a\u0440\u043e\u0432\u043e\u043b\u043d\u043e\u0432\u043a\u0438: \u0440\u0435\u0431\u0451\u043d\u043e\u043a \u0441\u043f\u0438\u0442 \ud83d\udca4",
+    "audience": "\u0447\u043b\u0435\u043d \u0441\u0435\u043c\u044c\u0438",
+    "context": "\u0421\u043e\u0431\u0435\u0441\u0435\u0434\u043d\u0438\u043a \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u0440\u0430\u0437\u043e\u0433\u0440\u0435\u0442\u044c \u0443\u0436\u0438\u043d.",
+    "facts": "The child is asleep. The writer asks for the microwave sound to be turned off. The appliance itself can still be used.",
+    "commitments": "This is a polite request. It does not say the listener has already complied.",
+    "ambiguities": "The sleep symbol reinforces the reason for quiet. It need not imply annoyance with the listener."
+  },
+  {
+    "id": "ru3",
+    "locale": "ru",
+    "difficulty": "hard",
+    "message": "\u0421\u0440\u0430\u0437\u0443 \u0441\u043b\u044b\u0448\u043d\u043e, \u043a\u0442\u043e \u0437\u0430 \u0431\u0430\u0440\u0430\u0431\u0430\u043d\u0430\u043c\u0438 \ud83e\udd41",
+    "audience": "\u0431\u0430\u0440\u0430\u0431\u0430\u043d\u0449\u0438\u043a \u0438\u0437 \u0441\u0432\u043e\u0435\u0439 \u0433\u0440\u0443\u043f\u043f\u044b",
+    "context": "\u0411\u0430\u0440\u0430\u0431\u0430\u043d\u0449\u0438\u043a \u043f\u0440\u0438\u0441\u043b\u0430\u043b \u0437\u0430\u043f\u0438\u0441\u044c \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0438 \u0431\u0435\u0437 \u0441\u043f\u0438\u0441\u043a\u0430 \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u0432. \u042d\u0442\u043e \u0432\u0435\u0441\u044c \u043e\u0442\u0432\u0435\u0442.",
+    "facts": "The writer says they can recognize the drummer by ear. No name, mistake or verdict on the performance is given.",
+    "commitments": "The writer offers neither an audition result nor a promise to invite anyone back.",
+    "ambiguities": "This could acknowledge a distinctive style or gently tease the drummer. Praise, criticism, excessive volume and missed beats are not established."
+  },
+  {
+    "id": "ru4",
+    "locale": "ru",
+    "difficulty": "hard",
+    "message": "\u0415\u0441\u043b\u0438 \u043d\u0430\u0439\u0434\u0451\u0442\u0441\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u043d\u0438\u043a, \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u044e \u043e\u0446\u0438\u0444\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u0430\u0441\u0441\u0435\u0442\u0443 \ud83d\udcfc",
+    "audience": "\u0440\u043e\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u0438\u043a",
+    "context": "\u0423 \u0441\u0435\u043c\u044c\u0438 \u043e\u0441\u0442\u0430\u043b\u0430\u0441\u044c \u0441\u0442\u0430\u0440\u0430\u044f \u0432\u0438\u0434\u0435\u043e\u043a\u0430\u0441\u0441\u0435\u0442\u0430. \u041f\u0435\u0440\u0435\u0445\u043e\u0434\u043d\u0438\u043a \u043f\u043e\u043a\u0430 \u043d\u0435 \u043d\u0430\u0448\u043b\u0438.",
+    "facts": "The object is an old videotape. The adapter has not been found. The condition for trying is finding an adapter.",
+    "commitments": "There is only a conditional offer to try digitizing the tape. No promise to find an adapter, finish the transfer, or meet a deadline.",
+    "ambiguities": "The videocassette symbol can identify the object or suggest nostalgia. It cannot establish the tape's condition or what is recorded on it."
+  }
+]
