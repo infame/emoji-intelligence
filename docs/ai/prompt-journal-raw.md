@@ -1,0 +1,43 @@
+# Development prompts and results
+
+## 001 · 2026-11-20
+
+**Prompt**
+
+Emoji Intelligence. Start from commit `1bdc889`. Read `docs/decisions.md` and `docs/status.md` first.
+
+Pin the data sources for the first catalog. Use Unicode Emoji 18.0 for recognition and CLDR 49 for names and keywords in `ru` and `en`. Specify the exact versioned sources so the build can fetch the same data again.
+
+Document the parser contract. Each recognized occurrence preserves the original substring and its half-open `[start, end)` range in UTF-16 code units. The Unicode Emoji version determines recognition. An editorial card explaining conversational usage is optional.
+
+Check how the two sources line up for one Emoji 18.0 example, the lighthouse (U+1F6D9). Find it in `emoji-test.txt` and show the actual CLDR names and keywords for both locales. Point out any missing data.
+
+Limit this step to documenting the decisions and checking one example. Report the changed file paths, exact sources and verification result.
+
+**Result**
+
+The [catalog decision](../decisions.md#pinned-build-inputs) pins [Unicode Emoji 18.0](https://www.unicode.org/Public/18.0.0/emoji/emoji-test.txt) and [CLDR 49](https://www.unicode.org/Public/cldr/49/cldr-common-49.zip). Both SHA-256 digests matched on a fresh download. The file lists U+1F6D9 as `fully-qualified`, introduced in `E18.0`. Both locales contain a name and keywords.
+
+The [release-data check](../decisions.md#catalog-data-and-recognition) displays the English name and nine keywords. It also checks that the second locale supplies a name and seven keywords.
+
+For two lighthouses separated by a space, Node.js recovered the original substrings at UTF-16 ranges `[0, 2)` and `[3, 5)`. The [decisions and reproduction command](../decisions.md#catalog-data-and-recognition), [specification](../specification.md), [project status](../status.md) and [journal entry 003](prompt-journal.md#003--2026-11-20--pin-catalog-sources-and-parser-offsets) were updated. The parser itself is still pending.
+
+## 002 · 2026-11-20
+
+**Prompt**
+
+Get the project details from the chat and use them to set up the project.
+
+**Result**
+
+Created five starter documents covering the four modes, architecture, project status and development journal. The first demo proposal was Context Checker. A check confirmed that all four modes appeared in the specification and that the document links resolved. See the [initial proposal](prompt-journal.md#001--2026-11-20--from-the-product-brief-to-a-first-demo-proposal).
+
+## 003 · 2026-11-20
+
+**Prompt**
+
+Did we capture everything important from this project discussion?
+
+**Result**
+
+The starter documents missed the agreed order. Updated them to put Emoji Explorer first and Context Checker second. Restored the parser position requirement, browser-only session history, API responsibilities, budget assumptions and bilingual evaluation plan. All 12 relative links resolved, and the overview, specification and status agreed on the first demo. See the [Explorer-first correction](prompt-journal.md#002--2026-11-20--restore-the-explorer-first-plan).

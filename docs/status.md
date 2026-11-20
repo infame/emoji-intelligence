@@ -4,13 +4,11 @@
 
 The workspace contains the [product brief](specification.md), [engineering decisions](decisions.md), [project overview](../README.md) and [development journal](ai/prompt-journal.md). The application, catalog, tests, repository publication and deployment are pending. There is no application command to run yet.
 
-## Initial Git review
+## Explorer foundation
 
-Review the staged starter files with `git diff --cached`. After I approve the snapshot, the development agent can make the first local commit.
+The starter documentation was committed in `1bdc889`. The [catalog data and parser contract](decisions.md#catalog-data-and-recognition) pins Emoji 18.0 and CLDR 49. A release-data check found U+1F6D9 and its names and keywords in both catalog locales. This documentation block is ready for review.
 
-## Next step · Explorer foundation
-
-The original plan starts with Emoji Explorer. The first engineering task is to define how a catalog entry and a detected occurrence relate, including the original substring, its position and the canonical sequence used for lookup. Agree on the dataset version, the coordinate system and unknown-sequence behavior. Then build the smallest complete Explorer path from a browser search through the Worker to an entry. The exact inputs below are proposed fixtures for the parser used by that foundation.
+**Next engineering step.** Implement the agreed UTF-16 occurrence contract and check the fixtures below, including a recognized sequence with no editorial card. Qualification variants and unknown-sequence handling remain open for that step. The first user-visible milestone is a catalog search through the Worker to an Explorer entry.
 
 | Synthetic input | Expected sequence of matched substrings |
 | --- | --- |
