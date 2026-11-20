@@ -25,4 +25,8 @@ The parser returns `original`, `canonical`, `start` and `end` for each matched g
 
 Keyboard inspection at 1366, 360 and 320 CSS pixels exposed a focus jump when showing more results. The browser now focuses the first added row and restores focus to the selected row on return. A regression test covers both transitions.
 
-The local demo uses English. The Worker still serves both catalog locales. Browser automation covers Chromium; the public deployment and model-backed modes are future milestones.
+The local demo uses English. The Worker still serves both catalog locales. The public deployment and model-backed modes are future milestones.
+
+### Lighthouse rendering in WebKit
+
+On macOS 26.6.2 the original font left U+1F6D9 invisible in WebKit 27.2, even though selecting and copying the editorial example preserved the character. With the [dual-format font](decisions.md#rendering-the-lighthouse-as-text), WebKit and Chromium display the same lighthouse artwork on the starter example, search result, entry and inside the editorial sentence. The [pixel regression](../e2e/lighthouse.e2e.ts) checks the built interface with both browser engines. A separate native macOS WKWebView check confirmed visible ink in all four positions.

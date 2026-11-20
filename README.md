@@ -32,11 +32,11 @@ The first command prints `1f6d9`. The second displays the English short name and
 npm run typecheck
 npm test
 npm run test:workers
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run test:browser
 ```
 
-Vitest exercises the parser in Node.js and local workerd, and the catalog API in workerd. Playwright builds the frontend, starts its own local Worker on port 8789 and drives the demo in Chromium.
+Vitest exercises the parser in Node.js and local workerd, and the catalog API in workerd. Playwright builds the frontend, starts its own local Worker on port 8789 and drives the demo in Chromium. A [lighthouse rendering test](e2e/lighthouse.e2e.ts) also runs in WebKit. It compares screenshots of the rendered character with the same area after hiding its ink. To run only this regression, use `npm run test:browser -- lighthouse`. The WebKit project accepts `WEBKIT_EXECUTABLE_PATH` to repeat the check with a specific Playwright WebKit build.
 
 ## Project documents
 

@@ -97,3 +97,15 @@ Check the intended user journey and inspect the rendered interface on desktop an
 **Result**
 
 The [local demo](../../README.md#run-emoji-explorer-locally) shows two matches for `beacon` and opens lighthouse by the ID the Worker returned. Six [browser tests](../../e2e/explorer.e2e.ts) passed against built assets and local workerd, including symbol search, editorial and catalog-only entries, empty results and zero blank requests on load and clear. See [verification and scope](../status.md#explorer-foundation).
+
+## 008 · 2026-11-20
+
+**Prompt**
+
+Fix the missing lighthouse on the Safari Explorer page on branch `feat/explorer-browser` at `191870e`. Apple Color Emoji on macOS 26.6.2 maps U+1F6D9 to .notdef. The bundled lighthouse.ttf is COLRv1. Chromium shows the Noto glyph. In local Playwright WebKit 27.2, a canvas draw with the specimen's computed font had zero ink. Verify from actual DOM-element screenshots, not just canvas, textContent or document.fonts.check.
+
+Change the asset/rendering so the actual icon is visible in WebKit and Chromium on the starter example, search result and card. Preserve U+1F6D9 in the DOM for real text and selection/copy including the editorial example. Prefer one local compatible font with a visible glyph, or a licensed local image fallback if more reliable. Keep the visual design and offline behavior, test the regression by observing visible pixels with appropriate controls. Do not change system fonts. Review the product flow, implementation, visual result, tests and integrated change. Record code/asset provenance, and keep docs in English. Return local commits, tests and limits for the existing PR.
+
+**Result**
+
+The [local font](../decisions.md#rendering-the-lighthouse-as-text) now carries the same lighthouse artwork in two formats. The [DOM screenshot test](../../e2e/lighthouse.e2e.ts) failed in WebKit on commit `191870e` and passed on the repaired page in WebKit and Chromium. It checks the starter, search result, card and editorial example. Copying the example and pasting it into search preserved the complete text, including exactly one U+1F6D9.

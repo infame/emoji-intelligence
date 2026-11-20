@@ -98,7 +98,15 @@ Future model-backed routes are `POST /api/analyze`, `POST /api/compose` and `POS
 
 Vite builds the React interface into `dist/`. Wrangler serves those files and routes `/api/*` to Hono on the same origin. The browser sends only nonblank search terms, then opens the selected result through the detail route using the returned ID. Catalog data stays in the Worker bundle.
 
-Each optional usage note uses a canonical ID to attach a possible reading, a synthetic example and related entries. CLDR supplies the displayed short name and keywords. For lighthouse, a local [Noto Color Emoji font subset](../src/web/fonts/lighthouse.ttf) covers U+1F6D9 on systems whose emoji fonts predate Emoji 18.0. The subset was generated with `hb-subset --unicodes=1F6D9` from the [Google Fonts build](https://fonts.gstatic.com/l/font?kit=Yq6P-KqIXTD0t4D9z1ESnKM3-HpFab507yAtaBQ&skey=a373f7129eaba270&v=v50) and ships under the [SIL Open Font License](../public/licenses/noto-color-emoji.txt).
+Each optional usage note uses a canonical ID to attach a possible reading, a synthetic example and related entries. CLDR supplies the displayed short name and keywords.
+
+### Rendering the lighthouse as text
+
+The Explorer ships a [one-character font](../src/web/fonts/lighthouse.ttf) for U+1F6D9. The original Noto Color Emoji subset rendered in Chromium but left blank space in WebKit on macOS. The font now includes both the original COLRv1 vector artwork and an `sbix` table with a 256-pixel-per-em PNG of the same glyph. Both representations use the original character map and advance width. The search result, card and editorial sentence keep ordinary selectable text. The browser loads the font from the local build.
+
+The optional [generator](../scripts/generate-lighthouse-font.py) verifies the [Google Fonts source build](https://fonts.gstatic.com/l/font?kit=Yq6P-KqIXTD0t4D9z1ESnKM3-HpFab507yAtaBQ&skey=a373f7129eaba270&v=v50) against SHA-256 `a16902de420e97191c4dac88f7393949b1a9c637c741a997abe1476ba0e9df1a`. It subsets U+1F6D9, renders that subset onto a transparent background and embeds the bitmap at the font's descender. The modified font retains the [SIL Open Font License](../public/licenses/noto-color-emoji.txt).
+
+To reproduce the committed font, run `python3 scripts/generate-lighthouse-font.py` with HarfBuzz 14.2.0 (`hb-subset` and `hb-view` with PNG output) and Python fontTools 4.68.0. Use `--source path/to/source.ttf` for offline regeneration. The resulting file has SHA-256 `535eac9bed0a0fabe03466fcac42f43e084474bdbc1f2d1dcb07860eeb4d6d44`. Normal development and tests use the committed font.
 
 ## Privacy and operating budget
 
