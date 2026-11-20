@@ -14,7 +14,7 @@ const answers = run.slots.map((slot, index) => {
   const plan = design.slots[index];
   if (["caseId", "modelId", "requestHash"].some(key => slot[key] !== plan[key])) throw Error("Unexpected receipt.");
   const item = cases.find(entry => entry.id === slot.caseId);
-  const answer = slot.status === "received" && slot.httpStatus === 200 && slot.latencyMs <= design.timeoutMs
+  const answer = slot.status === "received" && slot.httpStatus === 200 && slot.finishReason === "stop" && slot.latencyMs <= design.timeoutMs
     ? decodeModelContent(item.request, slot.content) : undefined;
   const blindId = hash(JSON.stringify([slot.caseId, slot.modelId, slot.content])).slice(0, 16);
   return { item, slot, answer, blindId };
