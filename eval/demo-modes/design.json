@@ -2,8 +2,12 @@
   "fingerprints": {
     "./cases.json": "5c74f1ea0b719b11615d64d3bb6b3474ba91b2521e9725ce8494f881c9c5b946",
     "./protocol.md": "895d460e2923bc34c62286a06e5d9ea679b49f9116d007f92e2cf10c38fc1341",
+    "../context-checker/v1/settings.json": "9dab62a50b266d745fbe539b5f60e2bce5f8cf0cb96745d306419795da1f1f1b",
     "../../src/data/analysis-prompts.json": "a1942e186836daf95c22ffac635f55957fff916953eeade16e5a3fd89b8e8c90",
-    "../../src/model-contract.ts": "fd21120232c8f59b347be65e87cb467a1c33d01f197dd58a8c8b8e55d90bcd66"
+    "../../src/model-contract.ts": "fd21120232c8f59b347be65e87cb467a1c33d01f197dd58a8c8b8e55d90bcd66",
+    "../../src/model-output.ts": "88fca7a96eca682c271680d8d261839b3a87a3de0cb4940110e77a60a3841e73",
+    "../../src/emoji-parser.ts": "a71fe10a620f46bfff9d5a95af7b61bd82ca9817e0f526cb3bfc9b9bafe4f971",
+    "../../src/data/emoji-18.0.json": "94941d1fbc0457941de0f5cd59d3c679c8981cda143876d113e96f131281fc2b"
   },
   "timeoutMs": 60000,
   "maxAttempts": 1,

@@ -6,7 +6,9 @@ import settings from "../context-checker/v1/settings.json" with { type: "json" }
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const fingerprints = Object.fromEntries(
-  ["./cases.json", "./protocol.md", "../../src/data/analysis-prompts.json", "../../src/model-contract.ts"].map(
+  ["./cases.json", "./protocol.md", "../context-checker/v1/settings.json", "../../src/data/analysis-prompts.json",
+    "../../src/model-contract.ts", "../../src/model-output.ts", "../../src/emoji-parser.ts",
+    "../../src/data/emoji-18.0.json"].map(
     path => [path, hash(readFileSync(new URL(path, import.meta.url)))]
   )
 );
