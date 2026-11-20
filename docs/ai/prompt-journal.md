@@ -2,7 +2,7 @@
 
 ## 001 · 2026-11-20 · From the product brief to a first demo proposal
 
-**Brief (edited).** Use my existing Emoji Intelligence brief to set up the project.
+**Brief (edited).** Use my existing Emoji Intelligence brief to set up the project. [Full prompt and result](prompt-journal-raw.md#002--2026-11-20).
 
 I defined four modes for the public app: Emoji Explorer, Context Checker, Emoji Composer and Tone Simulator. I chose to keep emoji recognition and catalog lookup in ordinary code. The model handles questions that depend on context, such as how a smile changes the tone of a sentence. Both parts belong to the same TypeScript application. See the [architecture decisions](../decisions.md).
 
@@ -12,10 +12,18 @@ I defined four modes for the public app: Emoji Explorer, Context Checker, Emoji 
 
 ## 002 · 2026-11-20 · Restore the Explorer-first plan
 
-**Brief (edited).** Check the starter documents against my original project discussion.
+**Brief (edited).** Check the starter documents against my original project discussion. [Full prompt and result](prompt-journal-raw.md#003--2026-11-20).
 
 My plan starts with Emoji Explorer. A writer should be able to search for an emoji and open its catalog entry without a model call. Context Checker builds on the same catalog and parser. I supplied the original discussion so the implementation brief would carry those decisions forward.
 
 **What changed.** The revised [engineering decisions](../decisions.md) specify that the parser preserves each occurrence’s position in the original message. They also describe the API and provider responsibilities, browser-only session history and the planned model evaluation across two languages. The budget figures are planning assumptions. Capacity still needs to be measured.
 
 **Verification.** The [overview](../../README.md), [specification](../specification.md) and [next step](../status.md) now agree on Explorer as the first demo. The document links were checked. Implementation is still ahead.
+
+## 003 · 2026-11-20 · Pin catalog sources and parser offsets
+
+**Brief (edited).** Document Emoji 18.0 recognition and CLDR 49 names and keywords for both catalog locales. Preserve each original substring and its half-open UTF-16 range even when no editorial card exists. Verify both releases against U+1F6D9. [Full prompt and result](prompt-journal-raw.md#001--2026-11-20).
+
+**Result.** The release files contain the fully qualified lighthouse and both localized names and keyword lists. I chose version-based recognition so a missing editorial card cannot hide a recognized occurrence.
+
+**Verification.** Codex repeated the documented lookup with fresh downloads and checked both SHA-256 digests. An independent QA pass confirmed the localized fields and the UTF-16 example. In Node.js, slicing two lighthouses separated by a space at `[0, 2)` and `[3, 5)` recovered each original substring. The [source pins and reproduction command](../decisions.md#catalog-data-and-recognition) cover release data and JavaScript string behavior. Parser implementation is pending.

@@ -8,7 +8,7 @@ A writer drafting a chat message, post or email wants to understand how an emoji
 
 | Mode | What the user does | What they get |
 | --- | --- | --- |
-| Emoji Explorer | Look up an emoji. | A catalog entry with standard and informal meanings, examples, contextual readings and alternatives. |
+| Emoji Explorer | Look up an emoji. | A catalog entry with its available localized name and keywords. An editorial card adds informal meanings, examples and alternatives when available. |
 | Context Checker | Paste a message containing emoji. | The emoji in context, possible ambiguity or sarcasm, and suggestions for keeping or replacing them. |
 | Emoji Composer | Supply text, a style (professional, casual, friendly or playful) and an intensity. | A version with emoji that preserves the original meaning. |
 | Tone Simulator | Examine the same message from different audiences’ perspectives. | Possible readings by colleagues, managers, clients and friends. |

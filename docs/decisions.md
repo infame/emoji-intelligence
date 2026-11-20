@@ -11,9 +11,60 @@
 | Vitest, Playwright and a separate AI evaluation set | Unit tests check exact sequences and failure handling. Browser tests check the user journey. Evaluation measures semantic quality, latency and inference cost. |
 | GitHub Actions and deployment to Cloudflare | The public release plan includes request validation, rate limits, error handling, AI budget controls and observability. Limits and telemetry are still to be defined. |
 
-## Catalog, parser and API
+## Catalog data and recognition
 
 Build the versioned catalog from Unicode and CLDR at build time. Keep editable conversational meanings and examples in a separate JSON source. The planned Emoji Core uses `Intl.Segmenter` and Unicode data. Segmenting into grapheme clusters also returns ordinary text, so the parser still needs catalog-based recognition. Preserve the exact original substring and position of each occurrence, as well as its canonical sequence for lookup. Normalization must allow the UI to highlight the original input.
+
+### Pinned build inputs
+
+| Purpose | Release artifact | SHA-256 |
+| --- | --- | --- |
+| Recognize emoji sequences | [Emoji 18.0 test data](https://www.unicode.org/Public/18.0.0/emoji/emoji-test.txt) | `8f3735cda1f92a779d78af67cf86066bb1f07143dc22f2ac29394d9bc57ab21a` |
+| Look up localized short names and keywords | [CLDR 49 common data](https://www.unicode.org/Public/cldr/49/cldr-common-49.zip) | `78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89` |
+
+Join on the Unicode sequence in the CLDR annotation's `cp` attribute. For each locale, read `common/annotations/{en,ru}.xml` and the corresponding `common/annotationsDerived/{en,ru}.xml` for derived entries. An annotation with `type="tts"` gives the short name. An untyped annotation supplies the pipe-separated keywords. An editorial card adds conversational meanings when available. Its absence leaves recognition, source offsets and available CLDR fields intact.
+
+### Occurrence contract
+
+Emoji 18.0 determines which sequences the parser can recognize. For each recognized occurrence, preserve its exact `original` substring and its zero-based, half-open range `[start, end)` in UTF-16 code units of the original message. The invariant is `text.slice(start, end) === original`, including after canonicalization for lookup. Return occurrences in source order, including repeats. For the JavaScript input `"\u{1F6D9} \u{1F6D9}"`, the expected ranges are `[0, 2)` and `[3, 5)`. Each lighthouse occupies two UTF-16 units.
+
+### Verified example · U+1F6D9
+
+The Emoji 18.0 file lists `1F6D9` as `fully-qualified`, introduced in `E18.0`, with the name `lighthouse`. Both CLDR locales supply a short name and keywords in their base annotations.
+
+The English short name is `lighthouse`. Its nine keywords, in source order, are beacon, enlightenment, guidance, hope, light, maritime, navigation, sea and signal. The second locale has a short name and seven keywords.
+
+To repeat the check in a scratch directory, download the two releases and compare their digests with the table above. The XML check prints the English entry and reports field counts for the second locale.
+
+```sh
+curl -fsSLO https://www.unicode.org/Public/18.0.0/emoji/emoji-test.txt
+curl -fsSLO https://www.unicode.org/Public/cldr/49/cldr-common-49.zip
+shasum -a 256 emoji-test.txt cldr-common-49.zip
+awk '$1 == "1F6D9" {print $1, $3, $(NF-1), $NF}' emoji-test.txt
+python3 - <<'PYTHON'
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+with ZipFile("cldr-common-49.zip") as archive:
+    for locale, expected_count in (("en", 9), ("ru", 7)):
+        root = ElementTree.fromstring(archive.read(f"common/annotations/{locale}.xml"))
+        path = f".//annotation[@cp='{chr(0x1F6D9)}']"
+        names = root.findall(path + "[@type='tts']")
+        lists = [row for row in root.findall(path) if row.get("type") is None]
+        if len(names) != 1 or len(lists) != 1:
+            raise ValueError(f"{locale}: expected one short name and one keyword list")
+        name = (names[0].text or "").strip()
+        keywords = [word.strip() for word in (lists[0].text or "").split("|")]
+        if not name or not all(keywords) or len(keywords) != expected_count:
+            raise ValueError(f"{locale}: incomplete lighthouse entry")
+        if locale == "en":
+            print(f"{locale}: {name} | {', '.join(keywords)}")
+        else:
+            print(f"{locale}: short name present, {len(keywords)} keywords verified")
+PYTHON
+```
+
+## API
 
 | Planned API | Modules and behavior |
 | --- | --- |
@@ -21,17 +72,17 @@ Build the versioned catalog from Unicode and CLDR at build time. Keep editable c
 | `POST /api/analyze` | `emoji-parser` locates occurrences. `context-analyzer` sends the whole message, audience/language settings and relevant entries in one normal model call, even with several emoji. Validate suggested replacements and references to the original text before highlighting. |
 | `POST /api/compose`, `POST /api/tone` | `emoji-composer` and `tone-analyzer` use the same provider boundary. Checker and Tone may reuse a structured analysis. |
 
-The sixth module, `ai-provider`, owns versioned prompts and validates structured responses. The first parser contract still needs a choice of offset units and a policy for unknown sequences. Use the [fixtures](status.md) to check the chosen contract against the intended Worker runtime.
+The sixth module, `ai-provider`, owns versioned prompts and validates structured responses. Before implementing recognition, decide how to handle qualification variants and unknown sequences. Use the [fixtures](status.md) to check the chosen contract against the intended Worker runtime.
 
 ## Privacy and operating budget
 
 Keep session history in the browser. By default the service does not persist submitted messages, including in application logs. AI-backed modes send text to the provider for inference. Feedback or aggregate quality statistics could justify D1 later. Keep the catalog usable when the daily AI allowance is exhausted and explain the limit in AI-backed modes. Enforce input length, request limits and a separate daily inference budget; a per-location rate limit alone cannot enforce the global ceiling.
 
-The launch target is to operate within the free allowance. The original planning example used a 1,000-character Russian message, 1,300 total input tokens and 500 output tokens per analysis. The discussion suggested 200–300 analyses per day as a planning envelope. Prices, quotas, token counts and actual capacity need verification before launch.
+The launch target is to operate within the free allowance. The original planning example used a 1,000-character sample message, 1,300 total input tokens and 500 output tokens per analysis. The discussion suggested 200–300 analyses per day as a planning envelope. Prices, quotas, token counts and actual capacity need verification before launch.
 
 ## Model selection and evaluation
 
-The prototype shortlist in the discussion was Qwen3 30B A3B and Llama 3.1 8B Fast on Workers AI. Check availability before running the comparison. Benchmark the same versioned prompts on a proposed 100–200 Russian and English messages spanning workplace communication, formality, irony, slang and ambiguity. Include an interpretation rubric and a meaning-preservation check. Report schema pass rate, p95 latency, token usage and cost per 1,000 analyses. Track errors and quota refusals after launch. A model selection and measured results are still pending.
+The prototype shortlist in the discussion was Qwen3 30B A3B and Llama 3.1 8B Fast on Workers AI. Check availability before running the comparison. Benchmark the same versioned prompts on a proposed 100–200 messages across both catalog locales spanning workplace communication, formality, irony, slang and ambiguity. Include an interpretation rubric and a meaning-preservation check. Report schema pass rate, p95 latency, token usage and cost per 1,000 analyses. Track errors and quota refusals after launch. A model selection and measured results are still pending.
 
 ## Development workflow
 
