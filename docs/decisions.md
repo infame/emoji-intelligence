@@ -7,7 +7,7 @@
 | TypeScript modular monolith, one repository and deployment | The UI and API can ship together. Modules keep catalog operations and interpretation independently testable. |
 | React, Vite, Tailwind and shadcn/ui for the frontend. Hono on Cloudflare Workers for the backend. | Workers Static Assets serves the SPA in the same deployment. The browser handles drafting and presentation. The Worker owns validation, lookup and model calls. |
 | Versioned JSON derived from Unicode and CLDR | Parsing, catalog search and lookup run in ordinary code. The initial catalog can ship with the application without a database. Conversational readings need their own provenance beyond catalog names and keywords. |
-| Workers AI behind a provider boundary, with Zod validation | A model interprets tone and generates text. The service validates structured responses before displaying them. The provider boundary supports later comparison of Qwen and Llama candidates. |
+| Workers AI behind a provider boundary, with Zod validation | A model interprets tone and generates text. The service validates structured responses before displaying them. Model selection starts with the [pre-integration evaluation](#model-selection-and-evaluation). |
 | Vitest, Playwright and a separate AI evaluation set | Unit tests check exact sequences and failure handling. Browser tests check the user journey. Evaluation measures semantic quality, latency and inference cost. |
 | GitHub Actions and deployment to Cloudflare | The public release plan includes request validation, rate limits, error handling, AI budget controls and observability. Limits and telemetry are still to be defined. |
 
@@ -116,7 +116,9 @@ The launch target is to operate within the free allowance. The original planning
 
 ## Model selection and evaluation
 
-The prototype shortlist in the discussion was Qwen3 30B A3B and Llama 3.1 8B Fast on Workers AI. Check availability before running the comparison. Benchmark the same versioned prompts on a proposed 100–200 messages across both catalog locales spanning workplace communication, formality, irony, slang and ambiguity. Include an interpretation rubric and a meaning-preservation check. Report schema pass rate, p95 latency, token usage and cost per 1,000 analyses. Track errors and quota refusals after launch. A model selection and measured results are still pending.
+Before connecting a model to Context Checker or another user-facing feature, run multiple available candidates in a standalone evaluation. Give each candidate the same messages, context and versioned prompt. Compare actual responses side by side with model names hidden. For an ambiguous message such as “Okay” with a slight smile, check whether the response acknowledges plausible readings and whether a suggested rewrite preserves the original meaning.
+
+The proposed benchmark covers 100–200 messages across both catalog locales, including workplace communication, irony and slang. Record the exact model IDs, schema pass rate, p95 latency, token usage and cost per 1,000 analyses alongside the quality review. Use the results to decide whether a candidate is ready for integration. The model choice remains open. Check availability before each comparison.
 
 ## Development workflow
 
