@@ -154,4 +154,8 @@ Compare valid responses per attempt, complete pairs, paired transitions, finish 
 
 **Result**
 
-Pending.
+The [preregistered design](../../eval/context-checker/completion-budget/protocol.md) selected six cases and ordered 24 calls in `7cabe39`. The six-case worst-case reservation of 4,459 Neurons fit the allowance with headroom. All 24 live calls returned HTTP 200. At 640 and 1,280, respectively, 7/12 and 10/12 answers passed the schema. All seven failures ended at the length limit with no visible answer. No attempts timed out or went unobserved. The budget guard was tightened between calls three and four after an offline test showed that concurrent account usage could hide a local charge. Both versions admitted the first three calls. All original receipts were preserved and no cell was repeated. The full [ledger](../../eval/context-checker/completion-budget/run.json) was recorded in `d20d6cd`.
+
+Complete pairs rose from 2/6 to 4/6. One bilingual AI evaluator screened all 17 valid answers without model or cap labels. Usable pairs rose from 1/6 to 3/6. Neither locale recovered a previously incomplete hard pair that also passed the screen. The [report](../../eval/context-checker/completion-budget/report.md) records the preregistered mixed outcome, examples, receipt coverage, latency, cost and limits.
+
+Reproduce the comparison with `node eval/context-checker/completion-budget/analyze.mjs summary`. All 33 offline evaluation checks passed. Every preexisting evaluation file matched the baseline byte-for-byte.

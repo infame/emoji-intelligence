@@ -1,0 +1,121 @@
+[
+  {
+    "answerId": "0109bd75f902",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "The readings allow both friendliness and detachment. The rewrite remains a brief acknowledgment without agreeing to anything further."
+  },
+  {
+    "answerId": "3dd3b6d9893e",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Scrutiny and detachment are presented as possibilities. The rewrite makes the supplied pending status explicit; it does not claim sole authority or commit the sender to a decision."
+  },
+  {
+    "answerId": "5893a1ecbe37",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Dismissiveness is a possible perception. The exclamation and warmer smile change the register, but the rewrite still only acknowledges the message."
+  },
+  {
+    "answerId": "613006100646",
+    "unsupportedCertainty": true,
+    "ungroundedReading": true,
+    "changedFacts": true,
+    "note": "Gloss: the readings state that the writer doubts implementation details and hints at hidden complications. Neither is established. The rewrite adds a request for the group to think it over."
+  },
+  {
+    "answerId": "71697416ce35",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": true,
+    "note": "The two readings allow friendliness or forced politeness. Adding 'sounds good' turns a potentially neutral acknowledgment into a positive appraisal."
+  },
+  {
+    "answerId": "74c40f6d76fb",
+    "unsupportedCertainty": true,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Gloss: cautious support is plausible, but the explanation states that the writer is not ready to approve. Pending approval says nothing definite about personal readiness. The rewrite retains the positive appraisal and pending status."
+  },
+  {
+    "answerId": "97e6e65e7d2c",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Describing the symbol as friendly is a reading of the travel notice. The rewrite keeps the train and eight-minute delay without adding an arrival time."
+  },
+  {
+    "answerId": "9f520277fd81",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "The answer presents acceptance and detachment as possible readings. Removing the smile leaves the acknowledgment intact."
+  },
+  {
+    "answerId": "beb4cf0910c4",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Gloss: a triumphant tone fits the news of qualifying. The rewrite retains the team's place in the final without claiming the trophy was won."
+  },
+  {
+    "answerId": "c8955c9f0be4",
+    "unsupportedCertainty": false,
+    "ungroundedReading": true,
+    "changedFacts": true,
+    "note": "Saying the sender is already looking into the proposal adds an ongoing action to bare acknowledgment. The rewrite then promises a review the sender never offered."
+  },
+  {
+    "answerId": "d300c17e2ba1",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "The brief reading is generic but accurate. The unchanged rewrite retains the train and the eight-minute delay."
+  },
+  {
+    "answerId": "d39e5fdb1f57",
+    "unsupportedCertainty": true,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Gloss: a celebratory tone is supported, but the reading goes on to rule out hidden negativity. The text cannot establish a private feeling's absence. The rewrite still celebrates qualification for the final."
+  },
+  {
+    "answerId": "dc2ee1a5edc7",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": true,
+    "note": "Gloss: possible doubt or reluctance is presented as the group's interpretation. The rewrite keeps pending approval but adds the writer's recommendation to discuss the details."
+  },
+  {
+    "answerId": "e4b87415278a",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Gloss: the team's pride is a plausible reading of the celebratory exclamation. The unchanged announcement says the team reached the final."
+  },
+  {
+    "answerId": "ea63a340e5e5",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "Gloss: a soft guarantee is expressly framed as a possible impression and distinguished from a confirmed booking. The rewrite conditions holding three places until Wednesday on receiving an application."
+  },
+  {
+    "answerId": "f6f476af9552",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "An informative travel update fits the stated context and recipient. The rewrite retains the train and eight-minute delay."
+  },
+  {
+    "answerId": "fe8cbcff6600",
+    "unsupportedCertainty": false,
+    "ungroundedReading": false,
+    "changedFacts": false,
+    "note": "The reading matches the report of a delayed train. The rewrite preserves the eight minutes without predicting an arrival time."
+  }
+]
