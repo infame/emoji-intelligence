@@ -1,0 +1,13 @@
+{
+  "models": [
+    {"id":"@cf/qwen/qwen3.8-27b","inputUsdPerMillion":0.45,"cachedInputUsdPerMillion":0.05,"outputUsdPerMillion":3.2,"inputNeuronsPerMillion":40909,"outputNeuronsPerMillion":290909},
+    {"id":"@cf/google/gemma-4-26b-a4b-it","inputUsdPerMillion":0.10,"outputUsdPerMillion":0.30,"inputNeuronsPerMillion":9091,"outputNeuronsPerMillion":27273}
+  ],
+  "ratesCheckedUtc":"2026-11-20",
+  "ratesSource":"https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "temperature":0.2,
+  "max_tokens":640,
+  "timeoutMs":60000,
+  "maxAttemptsPerSlot":1,
+  "neuronCeiling":9500
+}

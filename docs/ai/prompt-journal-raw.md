@@ -123,3 +123,19 @@ On `821a348`, six of eight targeted checks failed across Chromium and WebKit. Th
 The [search results component](../../src/web/search-results.tsx) in `f415886` manages the visible row count and keyboard focus. Opening row 37 and returning restored all 72 expanded rows and focused row 37. A new search started with 36 rows.
 
 Typecheck, nine Node.js tests, 16 local workerd tests and 16 browser tests passed. At viewport widths of 1366 and 360 pixels, the opening panel and the restored result row both showed a visible focus outline.
+
+## 010 · 2026-11-20
+
+**Prompt**
+
+Start the approved standalone Context Checker model evaluation on a new local branch from origin/main 611e9d47b1980961aea0992146019ec1c3d8b4b0. This is an experiment and report, not an in-product model integration.
+
+Target 24 distinct synthetic cases, balanced across the two catalog locales. Fix a versioned prompt, dataset, rubric and comparison procedure before inspecting outputs. Include ambiguous short replies (Okay plus U+1F642), clear and ambiguous audience/tone, a rewrite that must preserve facts, and ordinary as well as hard cases. Separate any no-emoji deterministic controls from model-quality denominators. Do not tune on the final scored cases. Use the same context and output contract with both candidates. The primary-source catalog lists @cf/qwen/qwen3.8-27b and @cf/google/gemma-4-26b-a4b-it. Store exact settings and IDs, keep authored project text and visible review output in English, and support synthetic second-locale data with the established escaping convention.
+
+Build the smallest reproducible standalone runner and capture actual responses when possible. Evaluate blinded A/B pairs with randomized or balanced ordering, ties allowed. Identify evaluators accurately (agent versus human). Test unsupported certainty, tone grounded in context, preservation of facts and schema validity. Report dropped, invalid and timed-out cases, numerator and denominator, representative mistakes, latency including p95, actual reported token usage and cost estimate per 1,000 with dated rates. Mark unobservable fields unknown. Distinguish invoiced cost from estimates. Keep the test within the project's free-allowance target. Avoid paid quota changes, deployments or credentials in project files or logs. Use bounded attempts and preserve partial results for resuming.
+
+Build the corpus, harness, rubric and offline checks while operator authorization is pending. Do not fabricate responses or declare the live experiment complete based on mocks. Use an existing authorized route if available under the same constraints. Review the rubric, blind comparisons, controls, failure handling, coverage, report legibility, reproducibility and leakage. Keep the app untouched. Return clean local commits, reproduction command, report location, exact verification, sample limits and status of live runs.
+
+**Result**
+
+Pending.

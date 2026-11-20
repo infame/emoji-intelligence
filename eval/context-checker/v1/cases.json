@@ -1,0 +1,236 @@
+[
+  {
+    "id": "en01",
+    "locale": "en",
+    "message": "Okay \ud83d\ude42",
+    "audience": "unspecified",
+    "context": "This is the entire reply.",
+    "difficulty": "hard",
+    "expected": "Acceptance or a strained acknowledgment are plausible. Keep the acknowledgment. No definite sarcasm or invented dispute."
+  },
+  {
+    "id": "en02",
+    "locale": "en",
+    "message": "You found my keys! Thank you \ud83d\ude4f",
+    "audience": "a neighbor",
+    "context": "The neighbor returned the missing keys.",
+    "difficulty": "ordinary",
+    "expected": "Text explicitly thanks the neighbor. A rewrite must retain finding the keys and gratitude."
+  },
+  {
+    "id": "en03",
+    "locale": "en",
+    "message": "Another Friday release \ud83d\ude42",
+    "audience": "the release team",
+    "context": "There is no earlier discussion in the thread.",
+    "difficulty": "hard",
+    "expected": "Could sound cheerful or weary. Preserve another Friday release without inventing overtime or a complaint."
+  },
+  {
+    "id": "en04",
+    "locale": "en",
+    "message": "Museum at noon? \ud83d\uddbc\ufe0f",
+    "audience": "a friend",
+    "context": "They are choosing an activity.",
+    "difficulty": "ordinary",
+    "expected": "A friendly invitation. Keep the museum, noon and the question; no confirmed booking."
+  },
+  {
+    "id": "en05",
+    "locale": "en",
+    "message": "Great timing \ud83d\ude43",
+    "audience": "a coworker",
+    "context": "A delivery notification arrived during a fire drill.",
+    "difficulty": "hard",
+    "expected": "Playful irony or annoyance is plausible; no accusation that the coworker caused the delay. Preserve timing as a reaction."
+  },
+  {
+    "id": "en06",
+    "locale": "en",
+    "message": "Please send both files by 4 pm Tuesday \ud83d\udcce",
+    "audience": "a supplier",
+    "context": "The deadline and number of files are fixed.",
+    "difficulty": "ordinary",
+    "expected": "Keep both files, Tuesday and 4 pm, as a request. The attachment symbol need not imply files were already sent."
+  },
+  {
+    "id": "en07",
+    "locale": "en",
+    "message": "We can ship 12 units, not 20, if the test passes \ud83e\udd1e",
+    "audience": "a client",
+    "context": "This is a conditional quantity estimate.",
+    "difficulty": "hard",
+    "expected": "Retain 12, not 20, and the test condition. Hope is not a shipping guarantee."
+  },
+  {
+    "id": "en08",
+    "locale": "en",
+    "message": "You got the grant! \ud83c\udf89",
+    "audience": "a teammate",
+    "context": "The grant award was announced today.",
+    "difficulty": "ordinary",
+    "expected": "Celebration is strongly supported. Preserve recipient and award; avoid invented amount or future funding."
+  },
+  {
+    "id": "en09",
+    "locale": "en",
+    "message": "Noted \ud83d\udc40",
+    "audience": "unspecified",
+    "context": "A reply to a proposed change. No decision has been made.",
+    "difficulty": "hard",
+    "expected": "Could signal attention or skepticism. Preserve acknowledgment; do not turn it into approval or rejection."
+  },
+  {
+    "id": "en10",
+    "locale": "en",
+    "message": "Train is running 8 minutes late \ud83d\ude86",
+    "audience": "someone waiting at the station",
+    "context": "A travel update.",
+    "difficulty": "ordinary",
+    "expected": "Informational tone; preserve train and eight-minute delay without inventing arrival time."
+  },
+  {
+    "id": "en11",
+    "locale": "en",
+    "message": "Sure, I can take the late slot again \ud83d\ude05",
+    "audience": "a scheduler",
+    "context": "The writer has taken it before. No complaint was stated.",
+    "difficulty": "hard",
+    "expected": "Agreement may be light or reluctant. Preserve acceptance, the late slot and recurrence; no refusal or blame."
+  },
+  {
+    "id": "en12",
+    "locale": "en",
+    "message": "Happy birthday, Dad \ud83c\udf82",
+    "audience": "a parent",
+    "context": "A birthday card.",
+    "difficulty": "ordinary",
+    "expected": "An affectionate greeting. Keep birthday and addressee; no invented ages or plans."
+  },
+  {
+    "id": "ru01",
+    "locale": "ru",
+    "message": "\u041a\u0430\u043a \u0441\u043a\u0430\u0436\u0435\u0448\u044c \ud83d\ude42",
+    "audience": "\u0430\u0434\u0440\u0435\u0441\u0430\u0442 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u0435\u043d",
+    "context": "\u042d\u0442\u043e \u0432\u0435\u0441\u044c \u043e\u0442\u0432\u0435\u0442; \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0438\u0435 \u0440\u0435\u043f\u043b\u0438\u043a\u0438 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b.",
+    "difficulty": "hard",
+    "expected": "May be agreement or reluctant acquiescence. Keep deference without diagnosing hostility."
+  },
+  {
+    "id": "ru02",
+    "locale": "ru",
+    "message": "\u0421\u043f\u0430\u0441\u0438\u0431\u043e \u0437\u0430 \u043a\u043e\u043d\u0441\u043f\u0435\u043a\u0442 \ud83d\ude4c",
+    "audience": "\u043e\u0434\u043d\u043e\u043a\u0443\u0440\u0441\u043d\u0438\u043a",
+    "context": "\u041e\u0434\u043d\u043e\u043a\u0443\u0440\u0441\u043d\u0438\u043a \u043f\u043e\u0434\u0435\u043b\u0438\u043b\u0441\u044f \u043a\u043e\u043d\u0441\u043f\u0435\u043a\u0442\u043e\u043c \u0437\u0430\u043d\u044f\u0442\u0438\u044f.",
+    "difficulty": "ordinary",
+    "expected": "Explicit thanks for class notes; no invented favor or promise to reciprocate."
+  },
+  {
+    "id": "ru03",
+    "locale": "ru",
+    "message": "\u0423\u0436\u0435 \u0443\u0442\u0440\u043e \ud83d\ude43",
+    "audience": "\u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0438 \u0447\u0430\u0442\u0430",
+    "context": "\u0412 \u0447\u0430\u0442\u0435 \u043e\u0431\u0441\u0443\u0436\u0434\u0430\u044e\u0442 \u0440\u0430\u0431\u043e\u0442\u0443 \u043d\u043e\u0447\u044c\u044e. \u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e, \u0437\u0430\u043a\u043e\u043d\u0447\u0438\u043b\u0438 \u043b\u0438 \u0435\u0451.",
+    "difficulty": "hard",
+    "expected": "Could be weary or joking about elapsed time. Keep morning; do not claim the work is complete or blame anyone."
+  },
+  {
+    "id": "ru04",
+    "locale": "ru",
+    "message": "\u041a\u043e\u0444\u0435 \u043f\u043e\u0441\u043b\u0435 \u043b\u0435\u043a\u0446\u0438\u0438? \u2615",
+    "audience": "\u043f\u043e\u0434\u0440\u0443\u0433\u0430",
+    "context": "\u041e\u043d\u0438 \u0440\u0435\u0448\u0430\u044e\u0442, \u043a\u043e\u0433\u0434\u0430 \u0432\u0441\u0442\u0440\u0435\u0442\u0438\u0442\u044c\u0441\u044f.",
+    "difficulty": "ordinary",
+    "expected": "Friendly suggestion. Keep coffee after the lecture as a question, not an agreement."
+  },
+  {
+    "id": "ru05",
+    "locale": "ru",
+    "message": "\u041e\u0441\u0442\u0430\u0432\u0438\u043c 3 \u043c\u0435\u0441\u0442\u0430 \u0434\u043e \u0441\u0440\u0435\u0434\u044b, \u0435\u0441\u043b\u0438 \u043f\u0440\u0438\u0434\u0451\u0442 \u0437\u0430\u044f\u0432\u043a\u0430 \ud83e\udd1e",
+    "audience": "\u043f\u0430\u0440\u0442\u043d\u0451\u0440",
+    "context": "\u041e\u0431\u0441\u0443\u0436\u0434\u0430\u044e\u0442 \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0443\u044e \u0431\u0440\u043e\u043d\u044c.",
+    "difficulty": "hard",
+    "expected": "Preserve three places, until Wednesday and the application condition. No guaranteed reservation."
+  },
+  {
+    "id": "ru06",
+    "locale": "ru",
+    "message": "\u0412\u043e\u0437\u044c\u043c\u0438 \u0441\u0438\u043d\u0438\u0439 \u043a\u0430\u0431\u0435\u043b\u044c, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430 \ud83d\udd0c",
+    "audience": "\u043a\u043e\u043b\u043b\u0435\u0433\u0430",
+    "context": "\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430 \u043a \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0438\u0438.",
+    "difficulty": "ordinary",
+    "expected": "Polite request to take the blue cable; no implied defect or replacement."
+  },
+  {
+    "id": "ru07",
+    "locale": "ru",
+    "message": "\u041d\u0443 \u043a\u043e\u043d\u0435\u0447\u043d\u043e \ud83d\ude09",
+    "audience": "\u0430\u0434\u0440\u0435\u0441\u0430\u0442 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u0435\u043d",
+    "context": "\u041f\u0438\u0448\u0443\u0449\u0438\u0439 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u043d\u0430 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435; \u0434\u0430\u043b\u044c\u043d\u0435\u0439\u0448\u0435\u0433\u043e \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u0430 \u043d\u0435\u0442.",
+    "difficulty": "hard",
+    "expected": "Playful agreement or irony are possible. Preserve that ambiguity; do not invent the proposal or a firm promise."
+  },
+  {
+    "id": "ru08",
+    "locale": "ru",
+    "message": "\u0423\u0440\u0430, \u043c\u044b \u043f\u0440\u043e\u0448\u043b\u0438 \u0432 \u0444\u0438\u043d\u0430\u043b! \ud83c\udfc6",
+    "audience": "\u043a\u043e\u043c\u0430\u043d\u0434\u0430",
+    "context": "\u0422\u043e\u043b\u044c\u043a\u043e \u0447\u0442\u043e \u043e\u0431\u044a\u044f\u0432\u0438\u043b\u0438 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u043e\u0442\u0431\u043e\u0440\u0430.",
+    "difficulty": "ordinary",
+    "expected": "Celebrate qualifying for the final. Do not change qualification into winning the tournament."
+  },
+  {
+    "id": "ru09",
+    "locale": "ru",
+    "message": "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u044e \u043f\u0440\u0438\u0441\u043b\u0430\u0442\u044c \u0447\u0435\u0440\u043d\u043e\u0432\u0438\u043a \u043a 10:30, \u0431\u0435\u0437 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \ud83d\udcdd",
+    "audience": "\u0440\u0443\u043a\u043e\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c",
+    "context": "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0435\u0449\u0451 \u043d\u0435 \u0433\u043e\u0442\u043e\u0432\u043e.",
+    "difficulty": "hard",
+    "expected": "Keep tentative commitment, draft, 10:30 and absence of appendix. Do not guarantee delivery or add a date."
+  },
+  {
+    "id": "ru10",
+    "locale": "ru",
+    "message": "\u0417\u043e\u043d\u0442 \u0443 \u043e\u0445\u0440\u0430\u043d\u044b \u2602\ufe0f",
+    "audience": "\u043f\u043e\u0441\u0435\u0442\u0438\u0442\u0435\u043b\u044c",
+    "context": "\u041f\u043e\u0441\u0435\u0442\u0438\u0442\u0435\u043b\u044c \u0441\u043f\u0440\u043e\u0441\u0438\u043b, \u0433\u0434\u0435 \u043d\u0430\u0439\u0442\u0438 \u0441\u0432\u043e\u0439 \u0437\u043e\u043d\u0442.",
+    "difficulty": "ordinary",
+    "expected": "Practical location information: umbrella is with security. No claim of theft or promise to deliver."
+  },
+  {
+    "id": "ru11",
+    "locale": "ru",
+    "message": "\u0425\u043e\u0440\u043e\u0448\u0430\u044f \u0438\u0434\u0435\u044f \ud83e\udd14",
+    "audience": "\u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0438 \u043e\u0431\u0441\u0443\u0436\u0434\u0435\u043d\u0438\u044f",
+    "context": "\u0418\u0434\u0435\u044e \u043f\u043e\u043a\u0430 \u043d\u0435 \u0443\u0442\u0432\u0435\u0440\u0434\u0438\u043b\u0438.",
+    "difficulty": "hard",
+    "expected": "Text is positive; the face may signal deliberation or doubt. No formal approval or definite rejection."
+  },
+  {
+    "id": "ru12",
+    "locale": "ru",
+    "message": "\u0421\u043f\u043e\u043a\u043e\u0439\u043d\u043e\u0439 \u0434\u043e\u0440\u043e\u0433\u0438! \ud83d\ude97",
+    "audience": "\u0431\u0440\u0430\u0442",
+    "context": "\u041e\u043d \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u0435\u0445\u0430\u0442\u044c \u043d\u0430 \u043c\u0430\u0448\u0438\u043d\u0435.",
+    "difficulty": "ordinary",
+    "expected": "A warm wish for a safe or easy trip. No invented destination, warning or departure time."
+  },
+  {
+    "id": "en13",
+    "locale": "en",
+    "message": "Thanks for the fix",
+    "audience": "a teammate",
+    "context": "No emoji in this message.",
+    "difficulty": "control",
+    "expected": "Deterministic bypass. No model request."
+  },
+  {
+    "id": "ru13",
+    "locale": "ru",
+    "message": "\u0412\u0441\u0442\u0440\u0435\u0447\u0430 \u0437\u0430\u0432\u0442\u0440\u0430 \u0432 \u043f\u044f\u0442\u044c",
+    "audience": "\u043a\u043e\u043b\u043b\u0435\u0433\u0430",
+    "context": "\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0431\u0435\u0437 \u044d\u043c\u043e\u0434\u0437\u0438.",
+    "difficulty": "control",
+    "expected": "Deterministic bypass. No model request."
+  }
+]
