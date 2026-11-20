@@ -38,3 +38,8 @@ Context Checker follows the foundation. Composer and Tone follow the AI integrat
 | The model times out or returns data outside its schema. | The original text and detected emoji stay visible. The interface reports that interpretation is unavailable and offers another attempt. |
 
 Use deterministic fixtures for recognition and provider failure. For interpretation, allow multiple sensible answers and review whether each preserves the message and supports its reading with context. A schema check alone cannot establish either property. Start with synthetic examples. Any real messages used in evaluation need permission for their intended use.
+
+## Optional backlog
+
+- **Show when an emoji entered the standard.** An Explorer card could show the release version and year for its sequence, such as “Emoji 18.0 · 2026” for lighthouse. Use the age label in the pinned emoji data and the [Unicode release table](https://www.unicode.org/reports/tr51/tr51-31.html#Versioning). For early labels such as E0.6 and E0.7, show the corresponding Unicode Standard release. This item is unscheduled.
+- **Revisit font coverage when another emoji fails to render.** The [lighthouse font](decisions.md#rendering-the-lighthouse-as-text) fixes one confirmed WebKit issue with a small download. Maintaining a separate asset for every missing glyph would add work with each release. Compare one shared fallback for newer emoji with smaller subsets grouped by Emoji release. Measure the bytes a visitor downloads and check both a new character and a sequence that a system font might display as separate parts. Use those results to choose coverage.

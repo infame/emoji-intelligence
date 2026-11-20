@@ -43,3 +43,25 @@ I chose to keep both the original spelling and the fully-qualified key. That let
 The catalog uses the parser's fully-qualified sequence as its identity. Red heart keeps its presentation selector in the public ID. The generator removes that selector only to look up annotations in CLDR. This allows both typed spellings to open one entry while preserving each locale's name and keywords.
 
 **Verification.** Searching for `beacon` returned two entries. Selecting `lighthouse` by name and opening its returned ID recovered the same record. The [HTTP tests](../../test/catalog.worker.test.ts) also opened a flag whose translations came from the derived files. The full [catalog check](../status.md#explorer-foundation) matched all 3,963 entries in each locale against the pinned release.
+
+## 006 · 2026-11-20 · Look up a symbol in the browser
+
+**Brief (edited).** Build the first local Explorer using the existing search and detail routes. Keep blank searches out of the initial screen, and make catalog entries useful even when they have no editorial note. [Full prompt and result](prompt-journal-raw.md#007--2026-11-20).
+
+I chose `beacon` as the visible example. It returns both police car light and lighthouse, so a browser test selects the second result by name and checks that its detail request uses the ID from search. The catalog supplies the name and keywords. Separately authored notes for lighthouse and upside-down face add a possible reading, a synthetic example and links to related entries.
+
+**Verification.** Six [browser scenarios](../../e2e/explorer.e2e.ts) passed against built assets and the local Worker. The initial and cleared search states made zero blank requests. Opening compass verified that the detail view also works with catalog fields alone. Keyboard testing exposed a skipped group of results after “Show more results.” Focus now moves to the first added row, and a regression test checks that opening it and returning preserves that position.
+
+## 007 · 2026-11-20 · Verify the lighthouse on the page
+
+**Brief (edited).** I could see the missing lighthouse in Safari. Keep U+1F6D9 selectable and verify the actual icon on the starter example, search result, card and inside the editorial sentence. [Full prompt and result](prompt-journal-raw.md#008--2026-11-20).
+
+The character still copied correctly from the broken page. In WebKit 27.2, hiding just that character left the original element screenshots unchanged at all four positions. Chromium painted a red tower and a gold beam. The [font generator](../../scripts/generate-lighthouse-font.py) now includes a bitmap of the same artwork alongside the original vector glyph.
+
+**Verification.** The new [pixel test](../../e2e/lighthouse.e2e.ts) failed on the original page in WebKit and passed with the replacement font. A hidden character and a visible monochrome square served as controls. In WebKit, copying the full editorial example into search preserved all 66 code points. The four Chromium glyph crops were identical before and after the fix.
+
+## 008 · 2026-11-20 · Keep the next keystroke in search
+
+**Brief (edited).** I found that opening lighthouse on a slow connection and clicking back into search could lose the next keystroke. Focus should move when the panel opens. The reader can then choose where to type while the request is pending. [Review report](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647222231) · [Full prompt and result](prompt-journal-raw.md#009--2026-11-20).
+
+The [browser regression](../../e2e/detail-focus.e2e.ts) holds the detail response, clicks back into search, releases the response and sends a key to the page. Sending the key directly to the search box would refocus it and mask the bug. On the reviewed build the box still read `beacon` after typing `x`. With the fix it reads `beaconx` after both a successful response and a controlled HTTP 503 in Chromium and WebKit.
