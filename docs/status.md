@@ -2,13 +2,15 @@
 
 ## 2026-11-20
 
-The [TypeScript parser](../src/emoji-parser.ts) and its bundled Emoji 18.0 table are implemented and ready for review. Explorer search, localized catalog entries, the Worker API and the browser interface are still pending.
+The Emoji 18.0 parser is on main. The localized catalog and its [Worker HTTP routes](../src/worker.ts) are implemented locally and ready for review. The browser interface and editorial content are pending.
 
 ## Explorer foundation
 
 The parser returns `original`, `canonical`, `start` and `end` for each matched grapheme. A bare red heart occupies one UTF-16 unit and its fully-qualified spelling occupies two. Both resolve to the same fully-qualified key. The [contract and data sources](decisions.md#occurrence-contract) explain how the lookup handles qualification variants and unknown clusters.
 
-**Next step after review.** Use the canonical key to retrieve a localized catalog entry. The user-visible foundation milestone is a browser search through the Worker with zero model calls.
+**Catalog verification.** The seven [HTTP scenarios](../test/catalog.worker.test.ts) run in local workerd with outbound requests blocked. They exercise name and keyword search, opening the ID from the result, qualification variants, both locales, the Canada flag from derived annotations, empty results, unknown IDs and unsupported locales. A separate HTTP comparison against the pinned CLDR archive verified every short name and keyword for all 3,963 canonical entries in both locales. See the [local example](../README.md) to reproduce the lighthouse lookup.
+
+**Next step after review.** Connect a browser search and detail view to the HTTP API. An empty query currently requests the full list. Decide how much to load or display before using it as the initial screen.
 
 | Synthetic input | Expected sequence of matched substrings |
 | --- | --- |

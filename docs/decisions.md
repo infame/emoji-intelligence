@@ -68,15 +68,31 @@ with ZipFile("cldr-common-49.zip") as archive:
 PYTHON
 ```
 
-## API
+## Catalog HTTP API
 
-| Planned API | Modules and behavior |
+The Worker bundles one localized record for each fully-qualified parser key. The ID is the sequence of lowercase hexadecimal code points joined with hyphens. It retains presentation selectors: both spellings of red heart find `2764-fe0f`. For the CLDR lookup alone the generator removes VS16, since CLDR can annotate the spelling without that selector. Switching locale preserves the ID and canonical emoji.
+
+### Why the catalog generator uses Python
+
+CLDR 49 ships its annotations as XML files in a ZIP archive. The [generator](../scripts/generate-catalog.py) uses Python 3's standard-library `zipfile` to open the pinned archive and `ElementTree` to read the annotations. This adds a second language to the project but requires no extra packages. Only catalog regeneration needs Python. The Worker and normal Node.js development and test commands use the committed JSON. [Review decision](https://github.com/infame/emoji-intelligence/pull/3#discussion_r4640264605)
+
+A Node.js generator with ZIP and XML dev dependencies would keep one toolchain and add two packages to maintain. Calling the system `unzip` from Node.js would require that executable on every regeneration host and would still need an XML parser. Revisit the choice if catalog regeneration must run in a Node-only environment.
+
+The generator verifies the archive digest and joins base and derived annotations to the parser data. Each locale supplies names and keywords for 3,963 entries, including 2,366 derived entries. A missing field stops generation. Run `npm run generate:catalog` to refresh the bundled file, or supply the pinned ZIP with `npm run generate:catalog -- /path/to/cldr-common-49.zip`.
+
+### Requests and responses
+
+| Request | Response |
 | --- | --- |
-| `GET /api/emojis`, `GET /api/emojis/:id` | `emoji-catalog` handles search, localization and entry lookup. Both routes use zero model calls. |
-| `POST /api/analyze` | `emoji-parser` locates occurrences. `context-analyzer` sends the whole message, audience/language settings and relevant entries in one normal model call, even with several emoji. Validate suggested replacements and references to the original text before highlighting. |
-| `POST /api/compose`, `POST /api/tone` | `emoji-composer` and `tone-analyzer` use the same provider boundary. Checker and Tone may reuse a structured analysis. |
+| `GET /api/emojis?q=beacon&locale=en` | `200` with an `items` array. Each item contains `id`, `emoji`, `name` and `keywords`. |
+| `GET /api/emojis/1f6d9?locale=en` | `200` with the lighthouse entry. The same ID works in both locales. |
+| Search with no matches | `200` with `{"items":[]}`. |
+| Open an unknown ID | `404` with a JSON error. |
+| Request an unsupported locale | `400` with a JSON error on either route. |
 
-The sixth module, `ai-provider`, owns versioned prompts and validates structured responses. The [parser fixtures](../test/emoji-parser.test.ts) exercise recognition independently of these API routes.
+`locale` accepts `en` (default) or `ru`. An exact emoji query resolves through the parser. Text search trims the query and matches a case-insensitive substring of the selected locale's name or any keyword. Results retain release order. An omitted or blank query returns the entire catalog in that locale. This version has no pagination, ranking or editorial content.
+
+Future model-backed routes are `POST /api/analyze`, `POST /api/compose` and `POST /api/tone`. The planned `ai-provider` module serves `context-analyzer`, `emoji-composer` and `tone-analyzer`. It owns versioned prompts and structured response validation. Context analysis will combine the whole message, audience/language settings and catalog entries in one normal model call, validate proposed replacements against the original text and preserve highlight offsets. Checker and Tone may reuse a structured analysis.
 
 ## Privacy and operating budget
 
