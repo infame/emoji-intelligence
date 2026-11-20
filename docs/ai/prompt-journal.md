@@ -73,3 +73,11 @@ The [browser regression](../../e2e/detail-focus.e2e.ts) holds the detail respons
 The [protocol](../../eval/context-checker/v1/protocol.md) fixed the checks and balanced the hidden A/B positions before inference. One bilingual AI judge rated the pairs for which both responses matched the output contract. A plausible answer from one candidate alone could not establish a preference.
 
 **Result.** All 48 live calls returned HTTP 200. Twenty completions reached the length limit without returning valid JSON. Only 8/24 pairs, all ordinary cases, reached the judge. Qwen offered several possible readings for the short “Okay” reply, but Gemma returned no final text on that case. The [report](../../eval/context-checker/report.md) keeps it in the operational count and leaves the model choice open.
+
+## 010 · 2026-11-20 · Check what a larger completion budget recovers
+
+**Brief (edited).** Repeat six selected cases at two completion caps under the original 60-second deadline. Compare the new 640-token results with the 1,280-token results and check whether the recovered answers preserve the message. [Full prompt and result](prompt-journal-raw.md#011--2026-11-20--completion-budget-diagnostic).
+
+For one acknowledgment of a proposal, Qwen returned valid JSON at 640 tokens and Gemma at 1,280. Neither setting produced two valid answers. Gemma's recovered rewrite, "Noted, I'll review this," added a promise. In a separate conditional reservation, Qwen recovered all three constraints at 1,280: three places, until Wednesday, if the application arrives.
+
+**Verification.** The [24 live receipts](../../eval/context-checker/completion-budget/run.json) account for every planned call. Complete pairs increased from 2/6 to 4/6. A blinded AI evaluator screened all 17 valid answers, leaving 1/6 usable pairs at 640 and 3/6 at 1,280. Neither locale recovered a previously incomplete hard pair that passed the screen. The [diagnostic report](../../eval/context-checker/completion-budget/report.md) documents the mixed result and the need for fresh cases.

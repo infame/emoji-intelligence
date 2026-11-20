@@ -143,3 +143,41 @@ The [preregistered study](../../eval/context-checker/v1/protocol.md) froze 24 sc
 Qwen passed the schema on 20/24 cases and Gemma on 8/24. All 20 invalid responses ended at the length limit. One bilingual AI judge scored 8/24 complete pairs, all ordinary cases: three Qwen wins, one Gemma win and four ties. No human ratings were collected. Measured p95 was 38,807 ms for Qwen and 16,475 ms for Gemma. List-price estimates from actual token receipts were $1.4191 and $0.1982 per 1,000 attempted calls respectively. Invoiced cost is unknown. The [report](../../eval/context-checker/report.md) gives the per-locale denominators, case IDs, semantic errors, token counts, rates and limits. The predeclared decision rule leaves model selection open.
 
 Recompute with `node eval/context-checker/compare.mjs summary`. All 22 [offline harness and comparison checks](../../eval/context-checker/README.md#inspect-the-plan-offline) passed independently of inference.
+
+## 011 · 2026-11-20 · Completion-budget diagnostic
+
+**Prompt**
+
+Run a standalone Context Checker diagnostic to see whether raising the completion cap yields usable pairs on previously difficult v1 cases within 60 seconds. Preserve the v1 inputs and evidence byte-for-byte. Before inference, select six previously evaluated cases, three per locale, including ambiguous "Okay", an ordinary comparison, and examples of one-sided and two-sided truncation. Explain why this purposive sample is unsuitable for acceptance testing. Freeze a balanced order and decision rule. Run both original models at both 640 and 1,280 completion tokens, including a contemporary 640-token comparison. Keep messages, temperature, deadline, reasoning defaults and validation fixed. Use configuration for settings and allow one attempt per cell. Distinguish unobserved cells and timeouts. Keep the experiment outside the product.
+
+Compare valid responses per attempt, complete pairs, paired transitions, finish reasons, latency, token use and estimated cost. Examine a recovered answer for unsupported certainty and changes to facts. Limit conclusions to one draw per setting and reserve fresh cases for any later configuration validation. Retain only visible answers and numeric usage. Check account-wide usage before requests and reserve headroom within the free allocation. If necessary, freeze a smaller balanced subset before inference. Record settings, receipts, limitations and offline reproduction instructions in a standalone report.
+
+**Result**
+
+The [preregistered design](../../eval/context-checker/completion-budget/protocol.md) selected six cases and ordered 24 calls in `7cabe39`. The six-case worst-case reservation of 4,459 Neurons fit the allowance with headroom. All 24 live calls returned HTTP 200. At 640 and 1,280, respectively, 7/12 and 10/12 answers passed the schema. All seven failures ended at the length limit with no visible answer. No attempts timed out or went unobserved. The budget guard was tightened between calls three and four after an offline test showed that concurrent account usage could hide a local charge. Both versions admitted the first three calls. All original receipts were preserved and no cell was repeated. The full [ledger](../../eval/context-checker/completion-budget/run.json) was recorded in `d20d6cd`.
+
+Complete pairs rose from 2/6 to 4/6. One bilingual AI evaluator screened all 17 valid answers without model or cap labels. Usable pairs rose from 1/6 to 3/6. Neither locale recovered a previously incomplete hard pair that also passed the screen. The [report](../../eval/context-checker/completion-budget/report.md) records the preregistered mixed outcome, examples, receipt coverage, latency, cost and limits.
+
+Reproduce the comparison with `node eval/context-checker/completion-budget/analyze.mjs summary`. All 33 offline evaluation checks passed. Every preexisting evaluation file matched the baseline byte-for-byte.
+
+## 012 · 2026-11-20 · Explain the collector's budget and resume checks
+
+**Prompt**
+
+Check whether the offline plan at `cfd0e7c` can read the completed run after a source-only annotation. Use an isolated copy and preserve the recorded ledger and collector fingerprints.
+
+**Result**
+
+The unmodified copy restored 17 valid and seven invalid responses. Adding a single source comment changed the collector's SHA-256. The same command then exited with code 1 and reported `Frozen diagnostic inputs or settings differ.` All 33 offline evaluation checks passed on the original source.
+
+## 013 · 2026-11-20 · Annotate the collector after the run
+
+**Prompt**
+
+Document the budget and resume invariants in the collector. Preserve offline inspection of the completed run, its original receipts and execution fingerprints. Check that live resume still requires an exact source match and that the offline audit rejects unknown hashes and unfinished ledgers.
+
+**Result**
+
+The [collector](../../eval/context-checker/completion-budget/runner.mjs) documents the reservation fallback, UTC deadline and pre-dispatch save. The [offline audit manifest](../../eval/context-checker/completion-budget/offline-audit.json) pins the completed ledger bytes and the exact recorded and annotated collector revisions. The offline plan restored 17 valid and seven invalid responses. The summary reproduced the mixed outcome. Receipts and execution fingerprints matched `821ed43` byte-for-byte.
+
+All 35 offline checks passed. The [regression tests](../../eval/context-checker/completion-budget/diagnostic-checks.mjs) reject a further source edit, an unknown recorded hash, unfinished historical ledgers and a changed design. A simulated live resume rejected the historical ledger before any transport call.

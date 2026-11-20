@@ -34,3 +34,5 @@ On macOS 26.6.2 the original font left U+1F6D9 invisible in WebKit 27.2, even th
 ## Standalone Context Checker evaluation
 
 The [first model comparison](../eval/context-checker/report.md) collected 48 live responses on 24 balanced synthetic cases. Qwen met the JSON contract on 20/24 cases and Gemma on 8/24. Only eight ordinary cases produced two valid answers. Model selection remains open, particularly for ambiguous replies and fact-sensitive rewrites. The experiment runs separately from the application.
+
+The [completion-budget diagnostic](../eval/context-checker/completion-budget/report.md) repeated six selected cases at 640 and 1,280 completion tokens. Complete pairs rose from 2/6 to 4/6 and usable pairs from 1/6 to 3/6. No previously incomplete hard pair became usable. A configuration decision still needs fresh cases.
