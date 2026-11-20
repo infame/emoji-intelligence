@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { runEvaluation } from "../inference.mjs";
 import { runDiagnostic } from "./runner.mjs";
 
@@ -63,6 +63,47 @@ function fakeCloudflare({ meter = () => analytics(0), generate = () => completio
   };
   return { fetch, events };
 }
+
+test("only offline inspection accepts the exact historical ledger and matching inputs", async t => {
+  const w = await workspace(t);
+  const path = join(w.dir, "run.json");
+  await copyFile(join(here, "run.json"), path);
+  const recorded = await w.read();
+  const plan = () => runDiagnostic({ mode: "plan", dir: w.dir });
+  const mismatch = /Frozen diagnostic inputs or settings differ/;
+  assert.deepEqual(await plan(), recorded);
+  const transport = fakeCloudflare();
+  await assert.rejects(w.run(transport.fetch), mismatch);
+  assert.deepEqual(transport.events, []);
+
+  for (const status of ["pending", "in_flight"]) {
+    const incomplete = structuredClone(recorded);
+    incomplete.slots[0].status = status;
+    await writeFile(path, JSON.stringify(incomplete));
+    await assert.rejects(plan(), mismatch);
+  }
+  await writeFile(path, JSON.stringify({ ...recorded, fingerprints: { ...recorded.fingerprints, collector: "0".repeat(64) } }));
+  await assert.rejects(plan(), mismatch);
+
+  await copyFile(join(here, "run.json"), path);
+  await appendFile(join(w.dir, "design.json"), "\n");
+  await assert.rejects(plan(), mismatch);
+});
+
+test("one further source comment invalidates offline inspection of the completed run", async t => {
+  const w = await workspace(t);
+  const dir = join(w.dir, "diagnostic");
+  await mkdir(dir);
+  await cp(join(here, "../v1"), join(w.dir, "v1"), { recursive: true });
+  for (const name of ["runner.mjs", "offline-audit.json", "run.json", "protocol.md", "design.json"]) {
+    await copyFile(join(here, name), join(dir, name));
+  }
+  const source = join(dir, "runner.mjs");
+  const collector = await import(pathToFileURL(source).href);
+  assert.equal((await collector.runDiagnostic()).slots.filter(s => s.status === "ok").length, 17);
+  await appendFile(source, "\n// Unrecognized source revision.\n");
+  await assert.rejects(collector.runDiagnostic(), /Frozen diagnostic inputs or settings differ/);
+});
 
 test("the frozen sample covers all three v1 strata in both locales and a balanced 24-cell order", async t => {
   const w = await workspace(t);

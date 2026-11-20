@@ -62,6 +62,7 @@ function charge(slot, models) {
     (usage.total_tokens == null || usage.total_tokens === usage.prompt_tokens + usage.completion_tokens)) {
     return neurons(models.find(m => m.id === slot.modelId), usage.prompt_tokens, usage.completion_tokens);
   }
+  // Without reliable usage, releasing any of the reservation could overspend the daily budget.
   return slot.reservedNeurons;
 }
 
@@ -147,13 +148,22 @@ async function prepare(dir) {
     slots, lastCheck: null, stopReason: null } };
 }
 
-async function restore(dir, plan) {
+async function restore(dir, plan, mode) {
   let bytes;
-  try { bytes = await readFile(join(dir, "run.json"), "utf8"); }
+  try { bytes = await readFile(join(dir, "run.json")); }
   catch (error) { if (error.code === "ENOENT") return plan; throw error; }
-  const ledger = JSON.parse(bytes);
+  const ledger = JSON.parse(bytes.toString("utf8"));
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  check(["settings", "fingerprints", "dailyCeiling", "projectedNeurons"].every(k => same(ledger[k], plan[k])) &&
+  let expectedFingerprints = plan.fingerprints;
+  if (mode === "plan" && ledger.fingerprints?.collector !== expectedFingerprints.collector) {
+    const audit = JSON.parse(await readFile(new URL("./offline-audit.json", import.meta.url), "utf8"));
+    if (expectedFingerprints.collector === audit.annotatedCollector && ledger.fingerprints?.collector === audit.recordedCollector &&
+        createHash("sha256").update(bytes).digest("hex") === audit.completedLedger) {
+      expectedFingerprints = { ...expectedFingerprints, collector: audit.recordedCollector };
+    }
+  }
+  check(same(ledger.fingerprints, expectedFingerprints) &&
+    ["settings", "dailyCeiling", "projectedNeurons"].every(k => same(ledger[k], plan[k])) &&
     ledger.slots?.length === plan.slots.length, "Frozen diagnostic inputs or settings differ.");
   for (const [i, slot] of ledger.slots.entries()) {
     const expected = plan.slots[i];
@@ -202,7 +212,7 @@ export async function runDiagnostic({ mode = "plan", dir = directory, fetchImpl 
   token, limit = Infinity } = {}) {
   check(["plan", "live"].includes(mode), "Use plan or live.");
   const { plan, messages } = await prepare(dir);
-  if (mode === "plan") return restore(dir, plan);
+  if (mode === "plan") return restore(dir, plan, mode);
   check(nonblank(accountId) && nonblank(token), "Missing live credentials.");
   check(limit === Infinity || Number.isSafeInteger(limit) && limit > 0, "Invalid dispatch limit.");
   const lockPath = join(dir, ".run.lock");
@@ -214,7 +224,7 @@ export async function runDiagnostic({ mode = "plan", dir = directory, fetchImpl 
   }
   try {
     await lock.writeFile(String(process.pid) + "\n");
-    const state = await restore(dir, plan);
+    const state = await restore(dir, plan, mode);
     let calls = 0;
     state.stopReason = null;
     for (const slot of state.slots) {
@@ -235,11 +245,13 @@ export async function runDiagnostic({ mode = "plan", dir = directory, fetchImpl 
       state.lastCheck = { at: before, accountNeurons: observed, accountFloor: floor, nextReservation: reserve };
       if (floor + reserve > state.dailyCeiling) { state.stopReason = "budget"; break; }
       const now = new Date();
+      // Today's allowance only covers a request whose deadline falls on the same UTC day.
       if (day !== new Date(now.getTime() + state.settings.timeoutMs).toISOString().slice(0, 10)) {
         state.stopReason = "utc_day_boundary"; break;
       }
       Object.assign(slot, { status: "in_flight", startedAt: now.toISOString(), accountNeuronsBefore: observed,
         reservedNeurons: reserve });
+      // Record the attempt before dispatch so a restart cannot sample or charge this cell twice.
       await save(dir, state);
       const body = { model: model.id, messages: history, temperature: state.settings.temperature,
         max_completion_tokens: slot.cap, stream: false };

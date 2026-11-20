@@ -169,3 +169,15 @@ Check whether the offline plan at `cfd0e7c` can read the completed run after a s
 **Result**
 
 The unmodified copy restored 17 valid and seven invalid responses. Adding a single source comment changed the collector's SHA-256. The same command then exited with code 1 and reported `Frozen diagnostic inputs or settings differ.` All 33 offline evaluation checks passed on the original source.
+
+## 013 · 2026-11-20 · Annotate the collector after the run
+
+**Prompt**
+
+Document the budget and resume invariants in the collector. Preserve offline inspection of the completed run, its original receipts and execution fingerprints. Check that live resume still requires an exact source match and that the offline audit rejects unknown hashes and unfinished ledgers.
+
+**Result**
+
+The [collector](../../eval/context-checker/completion-budget/runner.mjs) documents the reservation fallback, UTC deadline and pre-dispatch save. The [offline audit manifest](../../eval/context-checker/completion-budget/offline-audit.json) pins the completed ledger bytes and the exact recorded and annotated collector revisions. The offline plan restored 17 valid and seven invalid responses. The summary reproduced the mixed outcome. Receipts and execution fingerprints matched `821ed43` byte-for-byte.
+
+All 35 offline checks passed. The [regression tests](../../eval/context-checker/completion-budget/diagnostic-checks.mjs) reject a further source edit, an unknown recorded hash, unfinished historical ledgers and a changed design. A simulated live resume rejected the historical ledger before any transport call.
