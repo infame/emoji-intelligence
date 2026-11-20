@@ -59,3 +59,9 @@ I chose `beacon` as the visible example. It returns both police car light and li
 The character still copied correctly from the broken page. In WebKit 27.2, hiding just that character left the original element screenshots unchanged at all four positions. Chromium painted a red tower and a gold beam. The [font generator](../../scripts/generate-lighthouse-font.py) now includes a bitmap of the same artwork alongside the original vector glyph.
 
 **Verification.** The new [pixel test](../../e2e/lighthouse.e2e.ts) failed on the original page in WebKit and passed with the replacement font. A hidden character and a visible monochrome square served as controls. In WebKit, copying the full editorial example into search preserved all 66 code points. The four Chromium glyph crops were identical before and after the fix.
+
+## 008 · 2026-11-20 · Keep the next keystroke in search
+
+**Brief (edited).** I found that opening lighthouse on a slow connection and clicking back into search could lose the next keystroke. Focus should move when the panel opens. The reader can then choose where to type while the request is pending. [Review report](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647222231) · [Full prompt and result](prompt-journal-raw.md#009--2026-11-20).
+
+The [browser regression](../../e2e/detail-focus.e2e.ts) holds the detail response, clicks back into search, releases the response and sends a key to the page. Sending the key directly to the search box would refocus it and mask the bug. On the reviewed build the box still read `beacon` after typing `x`. With the fix it reads `beaconx` after both a successful response and a controlled HTTP 503 in Chromium and WebKit.

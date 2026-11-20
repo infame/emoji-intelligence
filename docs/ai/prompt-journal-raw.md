@@ -109,3 +109,23 @@ Change the asset/rendering so the actual icon is visible in WebKit and Chromium 
 **Result**
 
 The [local font](../decisions.md#rendering-the-lighthouse-as-text) now carries the same lighthouse artwork in two formats. The [DOM screenshot test](../../e2e/lighthouse.e2e.ts) failed in WebKit on commit `c1f664f` and passed on the repaired page in WebKit and Chromium. It checks the starter, search result, card and editorial example. Copying the example and pasting it into search preserved the complete text, including exactly one U+1F6D9.
+
+## 009 · 2026-11-20
+
+**Prompt**
+
+Review follow-up for [PR #4](https://github.com/infame/emoji-intelligence/pull/4) on feat/explorer-browser, reviewed baseline 86d28b2. Read all GitHub review summaries, inline threads and replies before editing. The author requested changes. Work on the existing branch.
+
+1. Fix the detail panel stealing focus when its request completes. Move focus once when the panel opens. If the user returns to search during loading, success or failure must preserve that choice and the next keystroke must enter search. Add a deterministic browser regression using a held response. Demonstrate failure on the old code and success on the fix. Preserve keyboard opening, retry, related entries and focus on return. [Focus thread](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647222231).
+2. The author proposed extracting SearchResults as a nonblocking follow-up. Address it in a separate logical commit if the extraction stays local. Put the results list, Show more and its keyboard focus behavior together. Preserve list expansion and the selected row's focus after returning from detail, including rows beyond the initial batch. If the change requires a wider navigation redesign, record the specific reason and leave it as the separate follow-up the reviewer allowed. [SearchResults thread](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647215305).
+3. The author's last reply accepts the current one-glyph lighthouse font until a second case appears. Verify the existing shared-font backlog item covers the concern. Keep the working font and avoid a duplicate backlog entry. [Font thread](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647188784).
+
+Check the user journey, keyboard accessibility and integrated changes independently. Run typecheck and the relevant Node, Worker and browser suites. Record local commit hashes, checks and one disposition per thread in this entry. Include a short editorial journal entry if the regression merits it. Leave review acceptance to the author.
+
+**Result**
+
+- [Detail focus](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647222231) — fixed in `7228c1d`. Opening the panel moves focus immediately. After a reader clicks back into search, neither success nor failure takes focus again. The [held-response tests](../../e2e/detail-focus.e2e.ts) release a real Worker response for HTTP 200 and substitute HTTP 503 for the error case. On `86d28b2`, six of eight targeted checks failed across Chromium and WebKit. Both engines lost the next keystroke on success and on failure. All eight passed after the fix, including keyboard opening, retry, related entries and return.
+- [SearchResults](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647215305) — extracted locally in `8ddf822`. The [component](../../src/web/search-results.tsx) owns the visible row count and both row-focus transitions. After expanding from 36 to 72 rows, opening row 37 and returning restored all 72 rows and focus on row 37. A new search started with 36 rows.
+- [Font coverage](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647188784) — the [author's reply](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647240666) accepts the current font until another rendering failure appears. The [existing backlog item](../specification.md#optional-backlog) already covers a shared font, release-based subsets, download size and sequence rendering.
+
+On the integrated changes, `npm run typecheck` passed, `npm test` passed 9 Node.js tests, `npm run test:workers` passed 16 local workerd tests, and `npm run test:browser` passed 16 browser tests. Keyboard inspection on 1366- and 360-pixel-wide viewports confirmed a visible outline on the opening panel and the restored result row.
