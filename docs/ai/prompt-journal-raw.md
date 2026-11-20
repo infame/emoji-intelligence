@@ -71,3 +71,13 @@ Limit the step to the catalog and HTTP API. Update the documentation in English.
 **Result**
 
 Implemented the [catalog HTTP API](../../src/worker.ts) on the local branch `feat/explorer-catalog-api`. All 3,963 canonical entries have names and keywords in both locales. Seven Worker HTTP tests and nine parser tests passed in local workerd. A separate comparison verified both full catalog responses against CLDR 49. The [two-command example](../../README.md) selects the lighthouse from two matches for beacon and opens the returned ID. Search returns results in release order, and a blank query returns the full catalog. The browser UI is pending.
+
+## 006 · 2026-11-20
+
+**Prompt**
+
+The author approved the Explorer API and specifically requested documenting the generator language decision, rationale, and alternatives. Same working branch feat/explorer-catalog-api at 43c0dd5, existing review [PR #3](https://github.com/infame/emoji-intelligence/pull/3) with the author's inline comment on scripts/generate-catalog.py. Add a concise English decision with a linkable heading in the existing docs/decisions.md next to catalog generation. Record the accepted trade-off: Python 3 standard-library zipfile and ElementTree handle the pinned CLDR XML ZIP with no extra package dependencies. Python is required only to regenerate the bundled catalog; the Worker and normal Node workflows use the committed data. Compare a Node generator with ZIP/XML dev dependencies (single toolchain, additional packages to maintain) and another credible alternative such as Node with system unzip (external command plus XML parsing). Frame alternatives as options, not claims about experiments. Reconsider if generation must run in a Node-only environment. Link the original review comment if convenient. Keep this docs-only and deliver a clean local commit on this same branch. Report head. No new product block.
+
+**Result**
+
+The [generator language decision](../decisions.md#why-the-catalog-generator-uses-python) records the accepted trade-off, two Node.js alternatives and the condition for reconsideration. The generator imports and the Worker's catalog import confirm where Python is used.
