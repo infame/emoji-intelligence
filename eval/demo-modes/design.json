@@ -1,7 +1,7 @@
 {
   "fingerprints": {
-    "./cases.json": "5c74f1ea0b719b11615d64d3bb6b3474ba91b2521e9725ce8494f881c9c5b946",
-    "./protocol.md": "895d460e2923bc34c62286a06e5d9ea679b49f9116d007f92e2cf10c38fc1341",
+    "./cases.json": "340fa916fd2b525e59d1040e897a70f70d6a485d3cf99bf760dba5066b8e2ffb",
+    "./protocol.md": "189d94c5a99fc16b61f65b575cf986476792806dc029f72e5ec8cea8b22dbbc9",
     "../context-checker/v1/settings.json": "9dab62a50b266d745fbe539b5f60e2bce5f8cf0cb96745d306419795da1f1f1b",
     "../../src/data/analysis-prompts.json": "a1942e186836daf95c22ffac635f55957fff916953eeade16e5a3fd89b8e8c90",
     "../../src/model-contract.ts": "fd21120232c8f59b347be65e87cb467a1c33d01f197dd58a8c8b8e55d90bcd66",
@@ -12,7 +12,7 @@
   "timeoutMs": 60000,
   "maxAttempts": 1,
   "dailyCeiling": 9000,
-  "projectedNeurons": 2018,
+  "projectedNeurons": 3086,
   "slots": [
     {
       "caseId": "c1",
@@ -39,10 +39,16 @@
       "reservedNeurons": 225
     },
     {
-      "caseId": "c4",
+      "caseId": "k2",
       "modelId": "@cf/qwen/qwen3.8-27b",
-      "requestHash": "45a5d653452fe699b26587b21a12dbdf6b501d57440485ad1d2e3047d30d42d6",
-      "reservedNeurons": 229
+      "requestHash": "892d26e1a5a28f179caf19f5a72f6611e7b4fa543e05606ea80f19da058be28a",
+      "reservedNeurons": 238
+    },
+    {
+      "caseId": "k2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "82c1008535b890a1f996c3178ec3d46c745abd8b852de9a433d75830bf6a7f72",
+      "reservedNeurons": 29
     },
     {
       "caseId": "c4",
@@ -51,16 +57,34 @@
       "reservedNeurons": 27
     },
     {
-      "caseId": "t1",
-      "modelId": "@cf/google/gemma-4-26b-a4b-it",
-      "requestHash": "65e01b8953224e2f5ba648fc15d5ea62ae728eba0b68037792ed9d2a5cce0062",
-      "reservedNeurons": 26
+      "caseId": "c4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "45a5d653452fe699b26587b21a12dbdf6b501d57440485ad1d2e3047d30d42d6",
+      "reservedNeurons": 229
     },
     {
       "caseId": "t1",
       "modelId": "@cf/qwen/qwen3.8-27b",
       "requestHash": "7650edf733990d99bc31686288f1d23ab30197f0fcbe0d912d5764b9f33c3801",
       "reservedNeurons": 223
+    },
+    {
+      "caseId": "t1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "65e01b8953224e2f5ba648fc15d5ea62ae728eba0b68037792ed9d2a5cce0062",
+      "reservedNeurons": 26
+    },
+    {
+      "caseId": "k3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "6c5982920b9dc625c7b619bcef3e38d3aa7189881d7d3ed64feb18a0628a6088",
+      "reservedNeurons": 29
+    },
+    {
+      "caseId": "k3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "f08f1b4e60551ba60100d645ec9cd57d4aa32785e5514c2732ddbef3150863fc",
+      "reservedNeurons": 238
     },
     {
       "caseId": "c2",
@@ -87,10 +111,16 @@
       "reservedNeurons": 223
     },
     {
-      "caseId": "c3",
+      "caseId": "k1",
       "modelId": "@cf/qwen/qwen3.8-27b",
-      "requestHash": "445bd4818ca94aa48c1d9a7f7c8e743262537cbf40a5be2829b75d625b1df7a8",
-      "reservedNeurons": 229
+      "requestHash": "46e3d77aa2bd7418f8f21d94230f666130be1f93069b3358ba12eb965249f0ce",
+      "reservedNeurons": 238
+    },
+    {
+      "caseId": "k1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "2e6369a25b91642eb2c56bec66eadbe351c96d4abb3112fef0175f0f18b5826e",
+      "reservedNeurons": 29
     },
     {
       "caseId": "c3",
@@ -99,16 +129,34 @@
       "reservedNeurons": 27
     },
     {
-      "caseId": "t2",
-      "modelId": "@cf/google/gemma-4-26b-a4b-it",
-      "requestHash": "3dcc4308fafd259a0050dfd563fdbea77660ac4ccda15ab37fce3245a04773d8",
-      "reservedNeurons": 26
+      "caseId": "c3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "445bd4818ca94aa48c1d9a7f7c8e743262537cbf40a5be2829b75d625b1df7a8",
+      "reservedNeurons": 229
     },
     {
       "caseId": "t2",
       "modelId": "@cf/qwen/qwen3.8-27b",
       "requestHash": "713c59e695d2dda5e8186b865f38245ebc07dd08c6da711158a04383aa1feecf",
       "reservedNeurons": 223
+    },
+    {
+      "caseId": "t2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "3dcc4308fafd259a0050dfd563fdbea77660ac4ccda15ab37fce3245a04773d8",
+      "reservedNeurons": 26
+    },
+    {
+      "caseId": "k4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "279776277a1c9102578281687e213c02c8a023e9efa67e1415249dbd7ec687c7",
+      "reservedNeurons": 29
+    },
+    {
+      "caseId": "k4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "1863d67c0288e7d31b2eb32c448e5afa87996fc6a3866f1fc654de16d83f6aab",
+      "reservedNeurons": 238
     }
   ]
 }

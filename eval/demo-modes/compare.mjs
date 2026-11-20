@@ -36,7 +36,7 @@ if (command === "packet") {
   }
   const completeBlock = answers.every(({ slot }) => !["pending", "in_flight"].includes(slot.status));
   const rows = [];
-  for (const mode of ["composer", "tone"]) {
+  for (const mode of ["checker", "composer", "tone"]) {
     for (const model of new Set(design.slots.map(s => s.modelId))) {
       const cells = answers.filter(({ item, slot }) => item.request.mode === mode && slot.modelId === model);
       let valid = 0, pass = 0, material = 0;

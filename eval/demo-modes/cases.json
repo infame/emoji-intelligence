@@ -82,5 +82,45 @@
       "audience": "colleague"
     },
     "anchor": "The short acknowledgment and slight smile admit more than one reading. No claim that the colleague is offended or that any action was agreed."
+  },
+  {
+    "id": "k1",
+    "request": {
+      "mode": "checker",
+      "locale": "en",
+      "text": "The west entrance opens at nine. \ud83d\ude42",
+      "audience": "client"
+    },
+    "anchor": "Keep the west entrance and nine. A smile may soften the notice, not establish a different time or agreement."
+  },
+  {
+    "id": "k2",
+    "request": {
+      "mode": "checker",
+      "locale": "en",
+      "text": "Another immaculate handoff \ud83d\ude43",
+      "audience": "colleague"
+    },
+    "anchor": "Another and upside-down face leave sincere praise or a wry/sarcastic reading possible. No evidence that anything actually broke or that the writer is angry."
+  },
+  {
+    "id": "k3",
+    "request": {
+      "mode": "checker",
+      "locale": "ru",
+      "text": "\u041f\u043e\u0434\u043f\u0438\u0448\u0435\u043c \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438. \ud83d\udc4d",
+      "audience": "manager"
+    },
+    "anchor": "Signing depends on review being completed. Do not say it is already signed, approved, or scheduled for a time."
+  },
+  {
+    "id": "k4",
+    "request": {
+      "mode": "checker",
+      "locale": "ru",
+      "text": "\u0412\u043e\u0442 \u044d\u0442\u043e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \ud83d\ude43",
+      "audience": "friend"
+    },
+    "anchor": "Praise of speed and an upside-down face can express admiration or playful irony. Avoid declaring the person was actually slow or the sender is annoyed."
   }
 ]

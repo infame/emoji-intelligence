@@ -13,7 +13,8 @@ const fingerprints = Object.fromEntries(
   )
 );
 
-const order = [cases[0], cases[6], cases[3], cases[4], cases[1], cases[7], cases[2], cases[5]];
+const order = ["c1", "t3", "k2", "c4", "t1", "k3", "c2", "t4", "k1", "c3", "t2", "k4"]
+  .map(id => cases.find(entry => entry.id === id));
 const slots = order.flatMap((entry, i) => {
   const models = i % 2 ? settings.models.toReversed() : settings.models;
   return models.map(model => {
