@@ -191,14 +191,11 @@ async function accountUsage(fetchImpl, accountId, token, now) {
 }
 
 function accountFloor(ledger, today, observed) {
-  // Each observation predates its request. Include all later local charges even if analytics lags.
-  let floor = observed, laterCharges = 0;
-  for (const slot of ledger.slots.toReversed()) {
-    if (!slot.startedAt?.startsWith(today)) continue;
-    laterCharges += charge(slot, ledger.settings.models);
-    floor = Math.max(floor, slot.accountNeuronsBefore + laterCharges);
-  }
-  return floor;
+  // Analytics cannot identify which local calls are already included. Allow double counting.
+  const attemptedToday = ledger.slots.filter(slot => slot.startedAt?.startsWith(today));
+  const local = attemptedToday.reduce((sum, slot) => sum + charge(slot, ledger.settings.models), 0);
+  const peak = attemptedToday.reduce((highest, slot) => Math.max(highest, slot.accountNeuronsBefore), observed);
+  return peak + local;
 }
 
 export async function runDiagnostic({ mode = "plan", dir = directory, fetchImpl = fetch, accountId,

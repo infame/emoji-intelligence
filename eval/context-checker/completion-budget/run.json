@@ -5,7 +5,7 @@
     "prompt": "eae23fe4056ffd0c42e0e0f1ee82797796e980885157df0a0682871579b053ac",
     "settings": "9dab62a50b266d745fbe539b5f60e2bce5f8cf0cb96745d306419795da1f1f1b",
     "protocol": "b53f24c9bd59e7284b7694e871d4e5533b8050c41f5169e46e2b36166efd2184",
-    "collector": "c0151d11bf7c59d949384a945add63f125198fa83d1877a5e7dcf1c2d68b4ca3"
+    "collector": "c1131fd8111114b1ee05e7b2d03de86138c5b33a504276426828126f3e1497e8"
   },
   "settings": {
     "models": [
@@ -397,5 +397,15 @@
     "accountFloor": 3665.6589908599854,
     "nextReservation": 424
   },
-  "stopReason": null
+  "stopReason": null,
+  "collectorHistory": [
+    {
+      "firstSlot": 1,
+      "sha256": "c0151d11bf7c59d949384a945add63f125198fa83d1877a5e7dcf1c2d68b4ca3"
+    },
+    {
+      "firstSlot": 4,
+      "sha256": "c1131fd8111114b1ee05e7b2d03de86138c5b33a504276426828126f3e1497e8"
+    }
+  ]
 }
