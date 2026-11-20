@@ -94,6 +94,12 @@ The generator verifies the archive digest and joins base and derived annotations
 
 Future model-backed routes are `POST /api/analyze`, `POST /api/compose` and `POST /api/tone`. The planned `ai-provider` module serves `context-analyzer`, `emoji-composer` and `tone-analyzer`. It owns versioned prompts and structured response validation. Context analysis will combine the whole message, audience/language settings and catalog entries in one normal model call, validate proposed replacements against the original text and preserve highlight offsets. Checker and Tone may reuse a structured analysis.
 
+## Explorer browser demo
+
+Vite builds the React interface into `dist/`. Wrangler serves those files and routes `/api/*` to Hono on the same origin. The browser sends only nonblank search terms, then opens the selected result through the detail route using the returned ID. Catalog data stays in the Worker bundle.
+
+Each optional usage note uses a canonical ID to attach a possible reading, a synthetic example and related entries. CLDR supplies the displayed short name and keywords. For lighthouse, a local [Noto Color Emoji font subset](../src/web/fonts/lighthouse.ttf) covers U+1F6D9 on systems whose emoji fonts predate Emoji 18.0. The subset was generated with `hb-subset --unicodes=1F6D9` from the [Google Fonts build](https://fonts.gstatic.com/l/font?kit=Yq6P-KqIXTD0t4D9z1ESnKM3-HpFab507yAtaBQ&skey=a373f7129eaba270&v=v50) and ships under the [SIL Open Font License](../public/licenses/noto-color-emoji.txt).
+
 ## Privacy and operating budget
 
 Keep session history in the browser. By default the service does not persist submitted messages, including in application logs. AI-backed modes send text to the provider for inference. Feedback or aggregate quality statistics could justify D1 later. Keep the catalog usable when the daily AI allowance is exhausted and explain the limit in AI-backed modes. Enforce input length, request limits and a separate daily inference budget; a per-location rate limit alone cannot enforce the global ceiling.

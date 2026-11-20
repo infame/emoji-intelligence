@@ -2,7 +2,7 @@
 
 ## 2026-11-20
 
-The Emoji 18.0 parser is on main. The localized catalog and its [Worker HTTP routes](../src/worker.ts) are implemented locally and ready for review. The browser interface and editorial content are pending.
+The [local Emoji Explorer](../README.md#run-emoji-explorer-locally) connects a React search and detail view to the [Worker catalog API](../src/worker.ts). Lighthouse and upside-down face have editorial usage notes. Other results open with their catalog name and keywords.
 
 ## Explorer foundation
 
@@ -10,7 +10,7 @@ The parser returns `original`, `canonical`, `start` and `end` for each matched g
 
 **Catalog verification.** The seven [HTTP scenarios](../test/catalog.worker.test.ts) run in local workerd with outbound requests blocked. They exercise name and keyword search, opening the ID from the result, qualification variants, both locales, the Canada flag from derived annotations, empty results, unknown IDs and unsupported locales. A separate HTTP comparison against the pinned CLDR archive verified every short name and keyword for all 3,963 canonical entries in both locales. See the [local example](../README.md) to reproduce the lighthouse lookup.
 
-**Next step after review.** Connect a browser search and detail view to the HTTP API. An empty query currently requests the full list. Decide how much to load or display before using it as the initial screen.
+**Initial screen.** The full-list API remains available to callers. The browser shows search examples on first load and whenever the search box contains only whitespace or is cleared. It requests results only for a nonblank term.
 
 | Synthetic input | Expected sequence of matched substrings |
 | --- | --- |
@@ -21,4 +21,8 @@ The parser returns `original`, `canonical`, `start` and `end` for each matched g
 
 **Verified.** After `npm ci`, run `npm run typecheck`, `npm test` (Node.js) and `npm run test:workers` (local Cloudflare Workers runtime). The same nine [module-entry tests](../test/emoji-parser.test.ts) passed in Node.js 24.14.0 and local workerd 1.20261118.1. Each match was checked against its source slice. The cases include a sequence without an editorial card and a known emoji embedded in an unlisted ZWJ cluster followed by a valid occurrence. A separate release-data audit checked all 5,235 listed spellings and all nine standalone components in both runtimes.
 
-**Foundation acceptance.** A visitor can search by emoji or keyword and open a matching entry in the browser. An unknown query gives an empty state. Catalog requests and parser tests make zero model calls. Record the command and observed results when the implementation exists.
+**Browser acceptance.** Six [Playwright tests](../e2e/explorer.e2e.ts) passed in desktop Chromium against Vite's built assets and a local Wrangler Worker. Initial load, clearing and whitespace-only input issued zero blank searches. Searching for `beacon` returned two results. Keyboard selection opened lighthouse by its returned ID. The browser made no cross-origin requests on that path. Searching by the upside-down face symbol opened its CLDR fields and usage note, following a related emoji opened its own detail endpoint, compass opened with catalog fields alone, and an unmatched query showed the empty state.
+
+Keyboard inspection at 1366, 360 and 320 CSS pixels exposed a focus jump when showing more results. The browser now focuses the first added row and restores focus to the selected row on return. A regression test covers both transitions.
+
+The local demo uses English. The Worker still serves both catalog locales. Browser automation covers Chromium; the public deployment and model-backed modes are future milestones.
