@@ -55,3 +55,29 @@ Test through the parser's normal module entry point: all four fixtures in docs/s
 **Result**
 
 Implemented [parseEmoji](../../src/emoji-parser.ts) and bundled the verified release table. All nine contract tests passed in Node.js and local workerd. A separate release-wide check covered 5,235 accepted spellings and nine excluded standalone components. The [verification record](../status.md#explorer-foundation) gives the commands and runtime versions.
+
+## 005 · 2026-11-20
+
+**Prompt**
+
+Start a separate local branch from origin/main. The parser is on main at 1222f95. The contract and data sources are in docs/decisions.md.
+
+Build the catalog from Emoji 18.0 and CLDR 49 for both agreed locales. Use the parser's canonical keys. Implement two Hono Worker routes: GET /api/emojis to search by emoji, name or keyword, and GET /api/emojis/:id to open an entry. Bundle the catalog. Both routes must work without a model or external requests.
+
+Verify over HTTP in the local Workers runtime that searching for beacon finds lighthouse and opening its result ID returns the same entry; both red heart forms lead to one ID; switching locale preserves the ID and returns names and keywords from the selected locale; no matches return an empty list and an unknown ID returns 404; and at least one entry from CLDR derived annotations supports search and lookup.
+
+Limit the step to the catalog and HTTP API. Update the documentation in English. Return the local branch, commit hash, test results and two commands to find lighthouse and open the result. Check the user scenario, the suitability of the responses for a future list, detail and empty state, the HTTP behavior and the final changes. Fix confirmed defects, repeat the affected checks and report remaining limitations. Deliver a clean local commit.
+
+**Result**
+
+Implemented the [catalog HTTP API](../../src/worker.ts) on the local branch `feat/explorer-catalog-api`. All 3,963 canonical entries have names and keywords in both locales. Seven Worker HTTP tests and nine parser tests passed in local workerd. A separate comparison verified both full catalog responses against CLDR 49. The [two-command example](../../README.md) selects the lighthouse from two matches for beacon and opens the returned ID. Search returns results in release order, and a blank query returns the full catalog. The browser UI is pending.
+
+## 006 · 2026-11-20
+
+**Prompt**
+
+The author approved the Explorer API and specifically requested documenting the generator language decision, rationale, and alternatives. Same working branch feat/explorer-catalog-api at 43c0dd5, existing review [PR #3](https://github.com/infame/emoji-intelligence/pull/3) with the author's inline comment on scripts/generate-catalog.py. Add a concise English decision with a linkable heading in the existing docs/decisions.md next to catalog generation. Record the accepted trade-off: Python 3 standard-library zipfile and ElementTree handle the pinned CLDR XML ZIP with no extra package dependencies. Python is required only to regenerate the bundled catalog; the Worker and normal Node workflows use the committed data. Compare a Node generator with ZIP/XML dev dependencies (single toolchain, additional packages to maintain) and another credible alternative such as Node with system unzip (external command plus XML parsing). Frame alternatives as options, not claims about experiments. Reconsider if generation must run in a Node-only environment. Link the original review comment if convenient. Keep this docs-only and deliver a clean local commit on this same branch. Report head. No new product block.
+
+**Result**
+
+The [generator language decision](../decisions.md#why-the-catalog-generator-uses-python) records the accepted trade-off, two Node.js alternatives and the condition for reconsideration. The generator imports and the Worker's catalog import confirm where Python is used.
