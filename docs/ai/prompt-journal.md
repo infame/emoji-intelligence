@@ -51,3 +51,11 @@ The catalog uses the parser's fully-qualified sequence as its identity. Red hear
 I chose `beacon` as the visible example. It returns both police car light and lighthouse, so a browser test selects the second result by name and checks that its detail request uses the ID from search. The catalog supplies the name and keywords. Separately authored notes for lighthouse and upside-down face add a possible reading, a synthetic example and links to related entries.
 
 **Verification.** Six [browser scenarios](../../e2e/explorer.e2e.ts) passed against built assets and the local Worker. The initial and cleared search states made zero blank requests. Opening compass verified that the detail view also works with catalog fields alone. Keyboard testing exposed a skipped group of results after “Show more results.” Focus now moves to the first added row, and a regression test checks that opening it and returning preserves that position.
+
+## 007 · 2026-11-20 · Verify the lighthouse on the page
+
+**Brief (edited).** I could see the missing lighthouse in Safari. Keep U+1F6D9 selectable and verify the actual icon on the starter example, search result, card and inside the editorial sentence. [Full prompt and result](prompt-journal-raw.md#008--2026-11-20).
+
+The character still copied correctly from the broken page. In WebKit 27.2, hiding just that character left the original element screenshots unchanged at all four positions. Chromium painted a red tower and a gold beam. The [font generator](../../scripts/generate-lighthouse-font.py) now includes a bitmap of the same artwork alongside the original vector glyph.
+
+**Verification.** The new [pixel test](../../e2e/lighthouse.e2e.ts) failed on the original page in WebKit and passed with the replacement font. A hidden character and a visible monochrome square served as controls. In WebKit, copying the full editorial example into search preserved all 66 code points. The four Chromium glyph crops were identical before and after the fix.
