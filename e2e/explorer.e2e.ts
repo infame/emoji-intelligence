@@ -155,14 +155,22 @@ test("keyboard users can continue from the first newly revealed search result", 
   const results = page.getByRole("region", { name: "Search results" });
   const more = results.getByRole("button", { name: "Show more results" });
   await expect(more).toBeVisible();
-  const visible = await results.getByRole("button", { name: /^Open / }).count();
+  const rows = results.getByRole("button", { name: /^Open / });
+  const visible = await rows.count();
   const nextEntry = entries[visible];
   await more.focus();
   await page.keyboard.press("Enter");
   const nextButton = results.getByRole("button", { name: `Open ${nextEntry.name}`, exact: true });
   await expect(nextButton).toBeFocused();
+  const expanded = await rows.count();
+  expect(expanded).toBeGreaterThan(visible);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("article").getByRole("heading", { name: nextEntry.name, exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Back to results" }).click();
   await expect(nextButton).toBeFocused();
+  await expect(rows).toHaveCount(expanded);
+
+  const newEntries = await search(page, "hand");
+  expect(newEntries.length).toBeGreaterThan(visible);
+  await expect(rows).toHaveCount(visible);
 });

@@ -13,19 +13,14 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "./components/ui/button";
+import type { Entry } from "./catalog-entry";
+import { SearchResults } from "./search-results";
 import { usageNotes } from "./editorial";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./lighthouse-font.css";
 import "./styles.css";
-
-interface Entry {
-  id: string;
-  emoji: string;
-  name: string;
-  keywords: string[];
-}
 
 type Lookup<T> =
   | { state: "idle" }
@@ -181,7 +176,6 @@ function App() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Lookup<Entry[]>>({ state: "idle" });
   const [detail, setDetail] = useState<Lookup<Entry>>({ state: "idle" });
-  const [visibleCount, setVisibleCount] = useState(36);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const searchAbort = useRef<AbortController | undefined>(undefined);
   const entryAbort = useRef<AbortController | undefined>(undefined);
@@ -190,8 +184,6 @@ function App() {
   const focusDetailOnOpen = useRef(false);
   const resultsPanel = useRef<HTMLElement>(null);
   const focusResults = useRef(false);
-  const firstAddedResult = useRef<string | undefined>(undefined);
-  const previousResult = useRef<string | undefined>(undefined);
   const requestedEntry = useRef<string | undefined>(undefined);
 
   useEffect(
@@ -211,13 +203,6 @@ function App() {
   }, [detail]);
 
   useEffect(() => {
-    if (firstAddedResult.current) {
-      document.getElementById("result-" + firstAddedResult.current)?.focus();
-      firstAddedResult.current = undefined;
-    }
-  }, [visibleCount]);
-
-  useEffect(() => {
     if (focusResults.current && (results.state === "ready" || results.state === "error")) {
       resultsPanel.current?.focus();
       focusResults.current = false;
@@ -229,10 +214,8 @@ function App() {
     searchAbort.current?.abort();
     entryAbort.current?.abort();
     focusResults.current = delay === 0;
-    firstAddedResult.current = undefined;
     setQuery(value);
     setDetail({ state: "idle" });
-    setVisibleCount(36);
     const term = value.trim();
     if (!term) {
       setResults({ state: "idle" });
@@ -272,7 +255,6 @@ function App() {
   function backToResults() {
     entryAbort.current?.abort();
     setDetail({ state: "idle" });
-    requestAnimationFrame(() => document.getElementById("result-" + previousResult.current)?.focus());
   }
 
   return (
@@ -338,7 +320,7 @@ function App() {
             </div>
           </form>
         </section>
-        {detail.state !== "idle" ? (
+        {detail.state !== "idle" && (
           <div className="content-section detail-panel" ref={detailPanel} tabIndex={-1}>
             <Button variant="ghost" onClick={backToResults}>
               <ArrowLeft size={16} aria-hidden="true" />
@@ -360,10 +342,12 @@ function App() {
             )}
             {detail.state === "ready" && <Detail entry={detail.data} onRelated={openEntry} />}
           </div>
-        ) : results.state === "idle" ? (
+        )}
+        {results.state === "idle" ? (
           <Examples onSearch={search} />
         ) : (
           <section
+            hidden={detail.state !== "idle"}
             className="content-section results-panel"
             aria-label="Search results"
             ref={resultsPanel}
@@ -395,45 +379,11 @@ function App() {
             )}
             {results.state === "ready" &&
               (results.data.length ? (
-                <>
-                  <ul className="result-list">
-                    {results.data.slice(0, visibleCount).map((entry) => (
-                      <li key={entry.id}>
-                        <button
-                          type="button"
-                          id={"result-" + entry.id}
-                          className="result"
-                          aria-label={"Open " + entry.name}
-                          onClick={() => {
-                            previousResult.current = entry.id;
-                            openEntry(entry.id);
-                          }}
-                        >
-                          <span className="result-glyph glyph" aria-hidden="true">
-                            {entry.emoji}
-                          </span>
-                          <span className="result-copy">
-                            <strong>{entry.name}</strong>
-                            <small>{entry.keywords.slice(0, 4).join(" · ")}</small>
-                          </span>
-                          <ArrowRight size={18} aria-hidden="true" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  {visibleCount < results.data.length && (
-                    <Button
-                      className="show-more"
-                      variant="outline"
-                      onClick={() => {
-                        firstAddedResult.current = results.data[visibleCount].id;
-                        setVisibleCount((n) => n + 36);
-                      }}
-                    >
-                      Show more results
-                    </Button>
-                  )}
-                </>
+                <SearchResults
+                  entries={results.data}
+                  active={detail.state === "idle"}
+                  onOpen={openEntry}
+                />
               ) : (
                 <div className="empty">
                   <SearchX aria-hidden="true" />
