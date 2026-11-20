@@ -1,0 +1,30 @@
+{
+  "caseIds": ["en01", "ru08", "en09", "ru11", "en10", "ru05"],
+  "dailyCeiling": 9000,
+  "order": [
+    {"caseId": "en01", "modelIndex": 0, "cap": 640},
+    {"caseId": "en01", "modelIndex": 1, "cap": 640},
+    {"caseId": "en01", "modelIndex": 0, "cap": 1280},
+    {"caseId": "en01", "modelIndex": 1, "cap": 1280},
+    {"caseId": "ru08", "modelIndex": 0, "cap": 640},
+    {"caseId": "ru08", "modelIndex": 1, "cap": 1280},
+    {"caseId": "ru08", "modelIndex": 0, "cap": 1280},
+    {"caseId": "ru08", "modelIndex": 1, "cap": 640},
+    {"caseId": "en09", "modelIndex": 0, "cap": 1280},
+    {"caseId": "en09", "modelIndex": 1, "cap": 640},
+    {"caseId": "en09", "modelIndex": 0, "cap": 640},
+    {"caseId": "en09", "modelIndex": 1, "cap": 1280},
+    {"caseId": "ru11", "modelIndex": 1, "cap": 640},
+    {"caseId": "ru11", "modelIndex": 0, "cap": 1280},
+    {"caseId": "ru11", "modelIndex": 1, "cap": 1280},
+    {"caseId": "ru11", "modelIndex": 0, "cap": 640},
+    {"caseId": "en10", "modelIndex": 1, "cap": 1280},
+    {"caseId": "en10", "modelIndex": 0, "cap": 640},
+    {"caseId": "en10", "modelIndex": 1, "cap": 640},
+    {"caseId": "en10", "modelIndex": 0, "cap": 1280},
+    {"caseId": "ru05", "modelIndex": 1, "cap": 1280},
+    {"caseId": "ru05", "modelIndex": 0, "cap": 1280},
+    {"caseId": "ru05", "modelIndex": 1, "cap": 640},
+    {"caseId": "ru05", "modelIndex": 0, "cap": 640}
+  ]
+}

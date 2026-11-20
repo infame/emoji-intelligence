@@ -143,3 +143,15 @@ The [preregistered study](../../eval/context-checker/v1/protocol.md) froze 24 sc
 Qwen passed the schema on 20/24 cases and Gemma on 8/24. All 20 invalid responses ended at the length limit. One bilingual AI judge scored 8/24 complete pairs, all ordinary cases: three Qwen wins, one Gemma win and four ties. No human ratings were collected. Measured p95 was 38,807 ms for Qwen and 16,475 ms for Gemma. List-price estimates from actual token receipts were $1.4191 and $0.1982 per 1,000 attempted calls respectively. Invoiced cost is unknown. The [report](../../eval/context-checker/report.md) gives the per-locale denominators, case IDs, semantic errors, token counts, rates and limits. The predeclared decision rule leaves model selection open.
 
 Recompute with `node eval/context-checker/compare.mjs summary`. All 22 [offline harness and comparison checks](../../eval/context-checker/README.md#inspect-the-plan-offline) passed independently of inference.
+
+## 011 · 2026-11-20 · Completion-budget diagnostic
+
+**Prompt**
+
+Run a standalone Context Checker diagnostic to see whether raising the completion cap yields usable pairs on previously difficult v1 cases within 60 seconds. Preserve the v1 inputs and evidence byte-for-byte. Before inference, select six previously evaluated cases, three per locale, including ambiguous "Okay", an ordinary comparison, and examples of one-sided and two-sided truncation. Explain why this purposive sample is unsuitable for acceptance testing. Freeze a balanced order and decision rule. Run both original models at both 640 and 1,280 completion tokens, including a contemporary 640-token comparison. Keep messages, temperature, deadline, reasoning defaults and validation fixed. Use configuration for settings and allow one attempt per cell. Distinguish unobserved cells and timeouts. Keep the experiment outside the product.
+
+Compare valid responses per attempt, complete pairs, paired transitions, finish reasons, latency, token use and estimated cost. Examine a recovered answer for unsupported certainty and changes to facts. Limit conclusions to one draw per setting and reserve fresh cases for any later configuration validation. Retain only visible answers and numeric usage. Check account-wide usage before requests and reserve headroom within the free allocation. If necessary, freeze a smaller balanced subset before inference. Record settings, receipts, limitations and offline reproduction instructions in a standalone report.
+
+**Result**
+
+Pending.
