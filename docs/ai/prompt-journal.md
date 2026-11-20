@@ -27,3 +27,11 @@ My plan starts with Emoji Explorer. A writer should be able to search for an emo
 **Result.** The release files contain the fully qualified lighthouse and both localized names and keyword lists. I chose version-based recognition so a missing editorial card cannot hide a recognized occurrence.
 
 **Verification.** Codex repeated the documented lookup with fresh downloads and checked both SHA-256 digests. An independent QA pass confirmed the localized fields and the UTF-16 example. In Node.js, slicing two lighthouses separated by a space at `[0, 2)` and `[3, 5)` recovered each original substring. The [source pins and reproduction command](../decisions.md#catalog-data-and-recognition) cover release data and JavaScript string behavior. Parser implementation is pending.
+
+## 004 · 2026-11-20 · Recognize a whole grapheme before canonicalizing
+
+**Brief (edited).** Implement the parser using the pinned Emoji 18.0 release. Accept listed qualification variants, skip unknown graphemes whole and preserve each original UTF-16 range. [Full prompt and result](prompt-journal-raw.md#004--2026-11-20).
+
+I chose to keep both the original spelling and the fully-qualified key. That lets a bare red heart find the same catalog entry as one with a presentation selector while still highlighting exactly what the writer typed. The [parser](../../src/emoji-parser.ts) looks up an entire grapheme before emitting a match.
+
+**Verification.** Nine [contract tests](../../test/emoji-parser.test.ts) passed through the public module in Node.js and local workerd. An unlisted ZWJ cluster produced no partial matches, and the immediately following emoji retained its original range. A separate check against the pinned release verified every supported spelling in both runtimes.

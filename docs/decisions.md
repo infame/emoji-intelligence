@@ -13,7 +13,7 @@
 
 ## Catalog data and recognition
 
-Build the versioned catalog from Unicode and CLDR at build time. Keep editable conversational meanings and examples in a separate JSON source. The planned Emoji Core uses `Intl.Segmenter` and Unicode data. Segmenting into grapheme clusters also returns ordinary text, so the parser still needs catalog-based recognition. Preserve the exact original substring and position of each occurrence, as well as its canonical sequence for lookup. Normalization must allow the UI to highlight the original input.
+Build the versioned catalog from Unicode and CLDR at build time. Keep editable conversational meanings and examples in a separate JSON source. The parser uses `Intl.Segmenter` and Unicode data. Segmenting into grapheme clusters also returns ordinary text, so the parser still needs catalog-based recognition. Preserve the exact original substring and position of each occurrence, as well as its canonical sequence for lookup. Normalization must allow the UI to highlight the original input.
 
 ### Pinned build inputs
 
@@ -27,6 +27,10 @@ Join on the Unicode sequence in the CLDR annotation's `cp` attribute. For each l
 ### Occurrence contract
 
 Emoji 18.0 determines which sequences the parser can recognize. For each recognized occurrence, preserve its exact `original` substring and its zero-based, half-open range `[start, end)` in UTF-16 code units of the original message. The invariant is `text.slice(start, end) === original`, including after canonicalization for lookup. Return occurrences in source order, including repeats. For the JavaScript input `"\u{1F6D9} \u{1F6D9}"`, the expected ranges are `[0, 2)` and `[3, 5)`. Each lighthouse occupies two UTF-16 units.
+
+The [parser](../src/emoji-parser.ts) looks up each entire grapheme in a bundled Emoji 18.0 table. A listed fully-qualified, minimally-qualified or unqualified spelling maps to the fully-qualified sequence in `canonical`. An unlisted grapheme produces no occurrence. Scanning resumes at the next grapheme, even when parts of the skipped cluster are recognizable on their own. The nine standalone rows marked `component` have no fully-qualified form. They are excluded as standalone matches and retained inside listed sequences.
+
+The [generator](../scripts/generate-emoji-data.mjs) verifies the pinned file digest and groups only spellings present in the release. Run `npm run generate:emoji` to regenerate the committed table, or `npm run generate:emoji -- /path/to/emoji-test.txt` with a local copy of the pinned file. Normal parsing and testing read the bundled table. The host runtime supplies the grapheme boundaries through `Intl.Segmenter`; the table supplies recognition and canonicalization.
 
 ### Verified example · U+1F6D9
 
@@ -72,7 +76,7 @@ PYTHON
 | `POST /api/analyze` | `emoji-parser` locates occurrences. `context-analyzer` sends the whole message, audience/language settings and relevant entries in one normal model call, even with several emoji. Validate suggested replacements and references to the original text before highlighting. |
 | `POST /api/compose`, `POST /api/tone` | `emoji-composer` and `tone-analyzer` use the same provider boundary. Checker and Tone may reuse a structured analysis. |
 
-The sixth module, `ai-provider`, owns versioned prompts and validates structured responses. Before implementing recognition, decide how to handle qualification variants and unknown sequences. Use the [fixtures](status.md) to check the chosen contract against the intended Worker runtime.
+The sixth module, `ai-provider`, owns versioned prompts and validates structured responses. The [parser fixtures](../test/emoji-parser.test.ts) exercise recognition independently of these API routes.
 
 ## Privacy and operating budget
 
