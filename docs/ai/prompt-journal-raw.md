@@ -81,3 +81,19 @@ The author approved the Explorer API and specifically requested documenting the 
 **Result**
 
 The [generator language decision](../decisions.md#why-the-catalog-generator-uses-python) records the accepted trade-off, two Node.js alternatives and the condition for reconsideration. The generator imports and the Worker's catalog import confirm where Python is used.
+
+## 007 · 2026-11-20
+
+**Prompt**
+
+Build the first locally runnable Emoji Explorer browser demo on a new branch from origin/main (7de1d3c). Use the existing Worker search/detail API, React/Vite and the frontend decisions in docs/decisions.md. Read docs/specification.md for the first demo.
+
+The initial screen has a search input with beacon as a visible example. Initial load and clearing the input must not fetch the blank query that returns 3,963 entries. A user can enter beacon, choose lighthouse from the two actual matches and open its entry. Search by emoji also works. A no-match query displays an empty state; a result without editorial data still opens with its catalog fields. Keep the demo's authored UI and documentation in English. Display the actual symbol where needed in the product. Use the established canonical IDs and real Worker responses.
+
+Show the catalog name and keywords independently of optional, separately authored editorial data. Provide the lighthouse example and cover the specification's upside-down face (U+1F643) with a contextual reading, a clearly synthetic usage example and related emoji as appropriate. Keep editorial claims modest; distinguish possible readings from verified CLDR data. No AI calls. No external publication, deployment or new product modes.
+
+Check the intended user journey and inspect the rendered interface on desktop and mobile, including keyboard interaction. Independently exercise normal entry points in a browser, including initial request behavior, empty state and search-to-detail. Review the integrated changes for API compatibility and regressions. Correct and recheck confirmed issues. Run existing checks and appropriate browser tests against the real local Worker and built assets. Keep status and journals current in English. Deliver local commits, the branch and final HEAD, commands to run the demo and tests, relevant findings and any limitations.
+
+**Result**
+
+The [local demo](../../README.md#run-emoji-explorer-locally) shows two matches for `beacon` and opens lighthouse by the ID the Worker returned. Six [browser tests](../../e2e/explorer.e2e.ts) passed against built assets and local workerd, including symbol search, editorial and catalog-only entries, empty results and zero blank requests on load and clear. See [verification and scope](../status.md#explorer-foundation).
