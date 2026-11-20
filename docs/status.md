@@ -30,3 +30,7 @@ The local demo uses English. The Worker still serves both catalog locales. The p
 ### Lighthouse rendering in WebKit
 
 On macOS 26.6.2 the original font left U+1F6D9 invisible in WebKit 27.2, even though selecting and copying the editorial example preserved the character. With the [dual-format font](decisions.md#rendering-the-lighthouse-as-text), WebKit and Chromium display the same lighthouse artwork on the starter example, search result, entry and inside the editorial sentence. The [pixel regression](../e2e/lighthouse.e2e.ts) checks the built interface with both browser engines. A separate native macOS WKWebView check confirmed visible ink in all four positions.
+
+## Standalone Context Checker evaluation
+
+The [first model comparison](../eval/context-checker/report.md) collected 48 live responses on 24 balanced synthetic cases. Qwen met the JSON contract on 20/24 cases and Gemma on 8/24. Only eight ordinary cases produced two valid answers. Model selection remains open, particularly for ambiguous replies and fact-sensitive rewrites. The experiment runs separately from the application.

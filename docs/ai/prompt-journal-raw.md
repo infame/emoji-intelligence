@@ -144,4 +144,8 @@ Build the corpus, harness, rubric and offline checks while operator authorizatio
 
 **Result**
 
-Pending.
+The [preregistered study](../../eval/context-checker/v1/protocol.md) froze 24 scored cases, two controls, the prompt, settings, rubric and balanced A/B assignments in `0e989c1`. The standalone runner collected 48 actual HTTP 200 responses from the two Workers AI models. Each had one attempt per case. Two no-emoji controls bypassed inference. The [ledger and blind ratings](../../eval/context-checker/results/v1/) were recorded in `47911b3`. No settings or prompts were tuned on the scored cases.
+
+Qwen passed the schema on 20/24 cases and Gemma on 8/24. All 20 invalid responses ended at the length limit. One bilingual AI judge scored 8/24 complete pairs, all ordinary cases: three Qwen wins, one Gemma win and four ties. No human ratings were collected. Measured p95 was 38,807 ms for Qwen and 16,475 ms for Gemma. List-price estimates from actual token receipts were $1.4191 and $0.1982 per 1,000 attempted calls respectively. Invoiced cost is unknown. The [report](../../eval/context-checker/report.md) gives the per-locale denominators, case IDs, semantic errors, token counts, rates and limits. The predeclared decision rule leaves model selection open.
+
+Recompute with `node eval/context-checker/compare.mjs summary`. All 22 [offline harness and comparison checks](../../eval/context-checker/README.md#inspect-the-plan-offline) passed independently of inference.

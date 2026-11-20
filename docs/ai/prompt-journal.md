@@ -65,3 +65,11 @@ The character still copied correctly from the broken page. In WebKit 27.2, hidin
 **Brief (edited).** I found that opening lighthouse on a slow connection and clicking back into search could lose the next keystroke. Focus should move when the panel opens. The reader can then choose where to type while the request is pending. [Review report](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647222231) · [Full prompt and result](prompt-journal-raw.md#009--2026-11-20).
 
 The [browser regression](../../e2e/detail-focus.e2e.ts) holds the detail response, clicks back into search, releases the response and sends a key to the page. Sending the key directly to the search box would refocus it and mask the bug. On the reviewed build the box still read `beacon` after typing `x`. With the fix it reads `beaconx` after both a successful response and a controlled HTTP 503 in Chromium and WebKit.
+
+## 009 · 2026-11-20 · Count the cases that could not be compared
+
+**Brief (edited).** Compare two Context Checker candidates on a frozen bilingual corpus before connecting a model to the product. Capture actual responses and costs, and keep no-emoji controls out of the quality denominator. [Full prompt and result](prompt-journal-raw.md#010--2026-11-20).
+
+The [protocol](../../eval/context-checker/v1/protocol.md) fixed the checks and balanced the hidden A/B positions before inference. One bilingual AI judge rated the pairs for which both responses matched the output contract. A plausible answer from one candidate alone could not establish a preference.
+
+**Result.** All 48 live calls returned HTTP 200. Twenty completions reached the length limit without returning valid JSON. Only 8/24 pairs, all ordinary cases, reached the judge. Qwen offered several possible readings for the short “Okay” reply, but Gemma returned no final text on that case. The [report](../../eval/context-checker/report.md) keeps it in the operational count and leaves the model choice open.
