@@ -109,3 +109,17 @@ Change the asset/rendering so the actual icon is visible in WebKit and Chromium 
 **Result**
 
 The [local font](../decisions.md#rendering-the-lighthouse-as-text) now carries the same lighthouse artwork in two formats. The [DOM screenshot test](../../e2e/lighthouse.e2e.ts) failed in WebKit on commit `191870e` and passed on the repaired page in WebKit and Chromium. It checks the starter, search result, card and editorial example. Copying the example and pasting it into search preserved the complete text, including exactly one U+1F6D9.
+
+## 009 · 2026-11-20
+
+**Prompt**
+
+Test keyboard focus while a detail request is pending. A reader who returns to search should be able to keep typing when the request completes. Cover both success and failure. Check that opening a result beyond the initial batch and returning to the list preserves the expanded rows and the selected row's focus.
+
+**Result**
+
+On `821a348`, six of eight targeted checks failed across Chromium and WebKit. The [held-response tests](../../e2e/detail-focus.e2e.ts) release a real Worker response for HTTP 200 and substitute HTTP 503 for the error case. With `db0b5fe`, the panel takes focus when it opens. After a reader returns to search, the next keystroke reaches the input in both cases. All eight checks passed, including keyboard opening, retry, related entries and return.
+
+The [search results component](../../src/web/search-results.tsx) in `f415886` manages the visible row count and keyboard focus. Opening row 37 and returning restored all 72 expanded rows and focused row 37. A new search started with 36 rows.
+
+Typecheck, nine Node.js tests, 16 local workerd tests and 16 browser tests passed. At viewport widths of 1366 and 360 pixels, the opening panel and the restored result row both showed a visible focus outline.

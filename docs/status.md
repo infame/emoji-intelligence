@@ -23,7 +23,7 @@ The parser returns `original`, `canonical`, `start` and `end` for each matched g
 
 **Browser acceptance.** Six [Playwright tests](../e2e/explorer.e2e.ts) passed in desktop Chromium against Vite's built assets and a local Wrangler Worker. Initial load, clearing and whitespace-only input issued zero blank searches. Searching for `beacon` returned two results. Keyboard selection opened lighthouse by its returned ID. The browser made no cross-origin requests on that path. Searching by the upside-down face symbol opened its CLDR fields and usage note, following a related emoji opened its own detail endpoint, compass opened with catalog fields alone, and an unmatched query showed the empty state.
 
-Keyboard inspection at 1366, 360 and 320 CSS pixels exposed a focus jump when showing more results. The browser now focuses the first added row and restores focus to the selected row on return. A regression test covers both transitions.
+Keyboard inspection at 1366, 360 and 320 CSS pixels exposed a focus jump when showing more results. The browser now focuses the first added row and restores focus to the selected row on return. A regression test covers both transitions. The detail panel takes focus when it opens. If the reader returns to search during loading, the next keystroke enters search even when the request finishes in the meantime. The [held-response tests](../e2e/detail-focus.e2e.ts) cover HTTP 200 and 503 in Chromium and WebKit.
 
 The local demo uses English. The Worker still serves both catalog locales. The public deployment and model-backed modes are future milestones.
 
