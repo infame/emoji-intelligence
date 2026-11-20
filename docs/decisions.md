@@ -7,7 +7,7 @@
 | TypeScript modular monolith, one repository and deployment | The UI and API can ship together. Modules keep catalog operations and interpretation independently testable. |
 | React, Vite, Tailwind and shadcn/ui for the frontend. Hono on Cloudflare Workers for the backend. | Workers Static Assets serves the SPA in the same deployment. The browser handles drafting and presentation. The Worker owns validation, lookup and model calls. |
 | Versioned JSON derived from Unicode and CLDR | Parsing, catalog search and lookup run in ordinary code. The initial catalog can ship with the application without a database. Conversational readings need their own provenance beyond catalog names and keywords. |
-| Workers AI behind a provider boundary, with Zod validation | A model interprets tone and generates text. The service validates structured responses before displaying them. The provider boundary supports later comparison of Qwen and Llama candidates. |
+| Workers AI behind a provider boundary, with Zod validation | A model interprets tone and generates text. The service validates structured responses before displaying them. Model selection starts with the [pre-integration evaluation](#model-selection-and-evaluation). |
 | Vitest, Playwright and a separate AI evaluation set | Unit tests check exact sequences and failure handling. Browser tests check the user journey. Evaluation measures semantic quality, latency and inference cost. |
 | GitHub Actions and deployment to Cloudflare | The public release plan includes request validation, rate limits, error handling, AI budget controls and observability. Limits and telemetry are still to be defined. |
 
@@ -94,6 +94,20 @@ The generator verifies the archive digest and joins base and derived annotations
 
 Future model-backed routes are `POST /api/analyze`, `POST /api/compose` and `POST /api/tone`. The planned `ai-provider` module serves `context-analyzer`, `emoji-composer` and `tone-analyzer`. It owns versioned prompts and structured response validation. Context analysis will combine the whole message, audience/language settings and catalog entries in one normal model call, validate proposed replacements against the original text and preserve highlight offsets. Checker and Tone may reuse a structured analysis.
 
+## Explorer browser demo
+
+Vite builds the React interface into `dist/`. Wrangler serves those files and routes `/api/*` to Hono on the same origin. The browser sends only nonblank search terms, then opens the selected result through the detail route using the returned ID. Catalog data stays in the Worker bundle.
+
+Each optional usage note uses a canonical ID to attach a possible reading, a synthetic example and related entries. CLDR supplies the displayed short name and keywords.
+
+### Rendering the lighthouse as text
+
+The Explorer ships a [one-character font](../src/web/fonts/lighthouse.ttf) for U+1F6D9. The original Noto Color Emoji subset rendered in Chromium but left blank space in WebKit on macOS. The font now includes both the original COLRv1 vector artwork and an `sbix` table with a 256-pixel-per-em PNG of the same glyph. Both representations use the original character map and advance width. The search result, card and editorial sentence keep ordinary selectable text. The browser loads the font from the local build.
+
+The optional [generator](../scripts/generate-lighthouse-font.py) verifies the [Google Fonts source build](https://fonts.gstatic.com/l/font?kit=Yq6P-KqIXTD0t4D9z1ESnKM3-HpFab507yAtaBQ&skey=a373f7129eaba270&v=v50) against SHA-256 `a16902de420e97191c4dac88f7393949b1a9c637c741a997abe1476ba0e9df1a`. It subsets U+1F6D9, renders that subset onto a transparent background and embeds the bitmap at the font's descender. The modified font retains the [SIL Open Font License](../public/licenses/noto-color-emoji.txt).
+
+To reproduce the committed font, run `python3 scripts/generate-lighthouse-font.py` with HarfBuzz 14.2.0 (`hb-subset` and `hb-view` with PNG output) and Python fontTools 4.68.0. Use `--source path/to/source.ttf` for offline regeneration. The resulting file has SHA-256 `535eac9bed0a0fabe03466fcac42f43e084474bdbc1f2d1dcb07860eeb4d6d44`. Normal development and tests use the committed font.
+
 ## Privacy and operating budget
 
 Keep session history in the browser. By default the service does not persist submitted messages, including in application logs. AI-backed modes send text to the provider for inference. Feedback or aggregate quality statistics could justify D1 later. Keep the catalog usable when the daily AI allowance is exhausted and explain the limit in AI-backed modes. Enforce input length, request limits and a separate daily inference budget; a per-location rate limit alone cannot enforce the global ceiling.
@@ -102,7 +116,9 @@ The launch target is to operate within the free allowance. The original planning
 
 ## Model selection and evaluation
 
-The prototype shortlist in the discussion was Qwen3 30B A3B and Llama 3.1 8B Fast on Workers AI. Check availability before running the comparison. Benchmark the same versioned prompts on a proposed 100–200 messages across both catalog locales spanning workplace communication, formality, irony, slang and ambiguity. Include an interpretation rubric and a meaning-preservation check. Report schema pass rate, p95 latency, token usage and cost per 1,000 analyses. Track errors and quota refusals after launch. A model selection and measured results are still pending.
+Before connecting a model to Context Checker or another user-facing feature, run multiple available candidates in a standalone evaluation. Give each candidate the same messages, context and versioned prompt. Compare actual responses side by side with model names hidden. For an ambiguous message such as “Okay” with a slight smile, check whether the response acknowledges plausible readings and whether a suggested rewrite preserves the original meaning.
+
+The proposed benchmark covers 100–200 messages across both catalog locales, including workplace communication, irony and slang. Record the exact model IDs, schema pass rate, p95 latency, token usage and cost per 1,000 analyses alongside the quality review. Use the results to decide whether a candidate is ready for integration. The model choice remains open. Check availability before each comparison.
 
 ## Development workflow
 

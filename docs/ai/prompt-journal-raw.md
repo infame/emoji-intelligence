@@ -81,3 +81,45 @@ Document how the catalog generator reads the pinned CLDR archive, when regenerat
 **Result**
 
 The [generator language decision](../decisions.md#why-the-catalog-generator-uses-python) explains how Python's standard-library `zipfile` and `ElementTree` read the XML archive. The Worker uses the committed catalog. The decision compares two Node.js alternatives and identifies a Node-only regeneration environment as a reason to revisit the choice.
+
+## 007 · 2026-11-20
+
+**Prompt**
+
+Build the first locally runnable Emoji Explorer browser demo on a new branch from origin/main (aa79445). Use the existing Worker search/detail API, React/Vite and the frontend decisions in docs/decisions.md. Read docs/specification.md for the first demo.
+
+The initial screen has a search input with beacon as a visible example. Initial load and clearing the input must not fetch the blank query that returns 3,963 entries. A user can enter beacon, choose lighthouse from the two actual matches and open its entry. Search by emoji also works. A no-match query displays an empty state; a result without editorial data still opens with its catalog fields. Keep the demo's authored UI and documentation in English. Display the actual symbol where needed in the product. Use the established canonical IDs and real Worker responses.
+
+Show the catalog name and keywords independently of optional, separately authored editorial data. Provide the lighthouse example and cover the specification's upside-down face (U+1F643) with a contextual reading, a clearly synthetic usage example and related emoji as appropriate. Keep editorial claims modest; distinguish possible readings from verified CLDR data. No AI calls. No external publication, deployment or new product modes.
+
+Check the intended user journey and inspect the rendered interface on desktop and mobile, including keyboard interaction. Independently exercise normal entry points in a browser, including initial request behavior, empty state and search-to-detail. Review the integrated changes for API compatibility and regressions. Correct and recheck confirmed issues. Run existing checks and appropriate browser tests against the real local Worker and built assets. Keep status and journals current in English. Deliver local commits, the branch and final HEAD, commands to run the demo and tests, relevant findings and any limitations.
+
+**Result**
+
+The [local demo](../../README.md#run-emoji-explorer-locally) shows two matches for `beacon` and opens lighthouse by the ID the Worker returned. Six [browser tests](../../e2e/explorer.e2e.ts) passed against built assets and local workerd, including symbol search, editorial and catalog-only entries, empty results and zero blank requests on load and clear. See [verification and scope](../status.md#explorer-foundation).
+
+## 008 · 2026-11-20
+
+**Prompt**
+
+Fix the missing lighthouse on the Safari Explorer page on branch `feat/explorer-browser` at `191870e`. Apple Color Emoji on macOS 26.6.2 maps U+1F6D9 to .notdef. The bundled lighthouse.ttf is COLRv1. Chromium shows the Noto glyph. In local Playwright WebKit 27.2, a canvas draw with the specimen's computed font had zero ink. Verify from actual DOM-element screenshots, not just canvas, textContent or document.fonts.check.
+
+Change the asset/rendering so the actual icon is visible in WebKit and Chromium on the starter example, search result and card. Preserve U+1F6D9 in the DOM for real text and selection/copy including the editorial example. Prefer one local compatible font with a visible glyph, or a licensed local image fallback if more reliable. Keep the visual design and offline behavior, test the regression by observing visible pixels with appropriate controls. Do not change system fonts. Review the product flow, implementation, visual result, tests and integrated change. Record code/asset provenance, and keep docs in English. Return local commits, tests and limits for the existing PR.
+
+**Result**
+
+The [local font](../decisions.md#rendering-the-lighthouse-as-text) now carries the same lighthouse artwork in two formats. The [DOM screenshot test](../../e2e/lighthouse.e2e.ts) failed in WebKit on commit `191870e` and passed on the repaired page in WebKit and Chromium. It checks the starter, search result, card and editorial example. Copying the example and pasting it into search preserved the complete text, including exactly one U+1F6D9.
+
+## 009 · 2026-11-20
+
+**Prompt**
+
+Test keyboard focus while a detail request is pending. A reader who returns to search should be able to keep typing when the request completes. Cover both success and failure. Check that opening a result beyond the initial batch and returning to the list preserves the expanded rows and the selected row's focus.
+
+**Result**
+
+On `821a348`, six of eight targeted checks failed across Chromium and WebKit. The [held-response tests](../../e2e/detail-focus.e2e.ts) release a real Worker response for HTTP 200 and substitute HTTP 503 for the error case. With `db0b5fe`, the panel takes focus when it opens. After a reader returns to search, the next keystroke reaches the input in both cases. All eight checks passed, including keyboard opening, retry, related entries and return.
+
+The [search results component](../../src/web/search-results.tsx) in `f415886` manages the visible row count and keyboard focus. Opening row 37 and returning restored all 72 expanded rows and focused row 37. A new search started with 36 rows.
+
+Typecheck, nine Node.js tests, 16 local workerd tests and 16 browser tests passed. At viewport widths of 1366 and 360 pixels, the opening panel and the restored result row both showed a visible focus outline.

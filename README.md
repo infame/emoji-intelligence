@@ -2,16 +2,20 @@
 
 An emoji can change how a short message lands. Emoji Intelligence is a planned public web app for people who want to check how a message might sound before sending it. The product brief calls for four modes and access without a required account.
 
-**First demo · Emoji Explorer.** Search for 🙃 or a keyword, open the matching entry, and compare its standard name with a possible conversational use. The Worker serves the catalog without a model call. Context Checker follows once the catalog and parser work.
+## Run Emoji Explorer locally
 
-**Available locally.** The Worker serves the bundled catalog in both supported locales. You can search by emoji, localized name or keyword, then open a result by ID. The browser interface is planned.
-
-With Node.js 24 and npm, start the Worker:
+With Node.js 24 and npm, build the React interface and start the local Worker:
 
 ```sh
 npm ci
 npm run dev -- --port 8787
 ```
+
+Open [Emoji Explorer on localhost](http://127.0.0.1:8787). Search for `beacon` and choose **lighthouse** from the two results. Its CLDR name and keywords appear alongside a separately written usage note. Try the upside-down face for another note, or **police car light** for a catalog-only entry. An unmatched query shows an empty state. Clearing the field returns to the examples without loading the full catalog.
+
+The browser uses English catalog fields. The HTTP API also accepts `locale=ru`. Both use the bundled release data and make zero model calls. Restart the command after editing the frontend to build and serve the updated assets.
+
+## Try the HTTP API
 
 In a second terminal with `curl` and `jq`, find the lighthouse and open the matching entry. The keyword also matches another entry, so select the lighthouse from the results.
 
@@ -22,7 +26,19 @@ curl -fsS "http://127.0.0.1:8787/api/emojis/$id?locale=en" | jq '{id, name, keyw
 
 The first command prints `1f6d9`. The second displays the English short name and its nine keywords. The JSON response also includes the canonical emoji.
 
-**Tests.** Run `npm run typecheck`, `npm test` for the parser's Node.js tests, and `npm run test:workers` for the parser and HTTP contract tests in local workerd.
+## Run the checks
+
+```sh
+npm run typecheck
+npm test
+npm run test:workers
+npx playwright install chromium webkit
+npm run test:browser
+```
+
+Vitest exercises the parser in Node.js and local workerd, and the catalog API in workerd. Playwright builds the frontend, starts its own local Worker on port 8789 and drives the demo in Chromium. The [detail focus tests](e2e/detail-focus.e2e.ts) and [lighthouse rendering test](e2e/lighthouse.e2e.ts) also run in WebKit. The rendering test compares screenshots of the rendered character with the same area after hiding its ink. To run only this regression, use `npm run test:browser -- lighthouse`. The WebKit project accepts `WEBKIT_EXECUTABLE_PATH` to repeat the check with a specific Playwright WebKit build.
+
+## Project documents
 
 - [Product specification](docs/specification.md) — the four modes, the first demo and its acceptance criteria.
 - [Engineering decisions](docs/decisions.md) — the planned stack, the boundary between code and model, and the first technical choice.
