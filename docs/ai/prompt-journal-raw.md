@@ -71,3 +71,13 @@ Limit the step to the catalog and HTTP API. Update the documentation in English.
 **Result**
 
 Implemented the [catalog HTTP API](../../src/worker.ts) on the local branch `feat/explorer-catalog-api`. All 3,963 canonical entries have names and keywords in both locales. Seven Worker HTTP tests and nine parser tests passed in local workerd. A separate comparison verified both full catalog responses against CLDR 49. The [two-command example](../../README.md) selects the lighthouse from two matches for beacon and opens the returned ID. Search returns results in release order, and a blank query returns the full catalog. The browser UI is pending.
+
+## 006 · 2026-11-20
+
+**Prompt**
+
+Document how the catalog generator reads the pinned CLDR archive, when regeneration requires Python, and which dependencies a Node.js implementation would need.
+
+**Result**
+
+The [generator language decision](../decisions.md#why-the-catalog-generator-uses-python) explains how Python's standard-library `zipfile` and `ElementTree` read the XML archive. The Worker uses the committed catalog. The decision compares two Node.js alternatives and identifies a Node-only regeneration environment as a reason to revisit the choice.

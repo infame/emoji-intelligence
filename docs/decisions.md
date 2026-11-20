@@ -72,7 +72,15 @@ PYTHON
 
 The Worker bundles one localized record for each fully-qualified parser key. The ID is the sequence of lowercase hexadecimal code points joined with hyphens. It retains presentation selectors: both spellings of red heart find `2764-fe0f`. For the CLDR lookup alone the generator removes VS16, since CLDR can annotate the spelling without that selector. Switching locale preserves the ID and canonical emoji.
 
-The [generator](../scripts/generate-catalog.py) verifies the CLDR archive digest, then joins both base and derived annotation files to the parser data. Each locale supplies complete names and keywords for 3,963 entries, including 2,366 derived entries. A missing field stops the build. Run `npm run generate:catalog` with Python 3 to refresh the bundled file, or pass a local copy of the pinned ZIP with `npm run generate:catalog -- /path/to/cldr-common-49.zip`. Normal searches and detail requests use the bundled data.
+### Why the catalog generator uses Python
+
+CLDR 49 ships its annotations as XML files in a ZIP archive. The [generator](../scripts/generate-catalog.py) uses Python 3's standard-library `zipfile` to open the pinned archive and `ElementTree` to read the annotations. This adds a second language to the project but requires no extra packages. Only catalog regeneration needs Python. The Worker and normal Node.js development and test commands use the committed JSON. [Review decision](https://github.com/infame/emoji-intelligence/pull/3#discussion_r4640264605)
+
+A Node.js generator with ZIP and XML dev dependencies would keep one toolchain and add two packages to maintain. Calling the system `unzip` from Node.js would require that executable on every regeneration host and would still need an XML parser. Revisit the choice if catalog regeneration must run in a Node-only environment.
+
+The generator verifies the archive digest and joins base and derived annotations to the parser data. Each locale supplies names and keywords for 3,963 entries, including 2,366 derived entries. A missing field stops generation. Run `npm run generate:catalog` to refresh the bundled file, or supply the pinned ZIP with `npm run generate:catalog -- /path/to/cldr-common-49.zip`.
+
+### Requests and responses
 
 | Request | Response |
 | --- | --- |
