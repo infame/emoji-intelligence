@@ -25,7 +25,7 @@ The parser returns `original`, `canonical`, `start` and `end` for each matched g
 
 Keyboard inspection at 1366, 360 and 320 CSS pixels exposed a focus jump when showing more results. The browser now focuses the first added row and restores focus to the selected row on return. A regression test covers both transitions. The detail panel takes focus when it opens. If the reader returns to search during loading, the next keystroke enters search even when the request finishes in the meantime. The [held-response tests](../e2e/detail-focus.e2e.ts) cover HTTP 200 and 503 in Chromium and WebKit.
 
-The local demo uses English. The Worker still serves both catalog locales. The public deployment and model-backed modes are future milestones.
+The Explorer interface uses English. Its API serves both catalog locales. The four-mode public deployment is recorded below.
 
 ### Lighthouse rendering in WebKit
 
@@ -36,3 +36,9 @@ On macOS 26.6.2 the original font left U+1F6D9 invisible in WebKit 27.2, even th
 The [first model comparison](../eval/context-checker/report.md) collected 48 live responses on 24 balanced synthetic cases. Qwen met the JSON contract on 20/24 cases and Gemma on 8/24. Only eight ordinary cases produced two valid answers. Model selection remains open, particularly for ambiguous replies and fact-sensitive rewrites. The experiment runs separately from the application.
 
 The [completion-budget diagnostic](../eval/context-checker/completion-budget/report.md) repeated six selected cases at 640 and 1,280 completion tokens. Complete pairs rose from 2/6 to 4/6 and usable pairs from 1/6 to 3/6. No previously incomplete hard pair became usable. A configuration decision still needs fresh cases.
+
+## Public four-mode demo
+
+The [public Worker](https://emoji-intelligence.emoji-intelligence.workers.dev/) accepts arbitrary drafts. On November 20, 2026, anonymous HTTPS tests opened a real catalog record, checked an emoji-containing message, composed two variants retaining a room number and time, and compared a message for a chosen audience. A message without emoji bypassed model inference in Context Checker. Chromium at 1366 pixels and WebKit at 360 pixels submitted drafts through all three writing tools and opened lighthouse from the live catalog.
+
+The initial deployment labels its output as rule-based. The Worker keeps live model selection and the daily allowance configurable per deployment. A new release check covers all three writing modes with their actual public inputs. Candidate qualification and the enabled public configuration are reported separately.

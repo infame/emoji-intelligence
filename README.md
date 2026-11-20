@@ -2,6 +2,8 @@
 
 An emoji can change how a short message lands. Emoji Intelligence helps a writer explore emoji, check how a message might sound, add emoji to a draft, and compare how different readers might interpret it. The four tools share a browser interface and require no account.
 
+[Open the public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/).
+
 ## Run the demo locally
 
 With Node.js 24 and npm, build the React interface and start the local Worker:
