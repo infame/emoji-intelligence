@@ -4,7 +4,15 @@ import { readFileSync } from "node:fs";
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
 const design = read("design.json"), cases = read("cases.json");
 const { models, timeoutMs } = read("../v1/settings.json");
-const { slots } = read("run.json");
+const { slots, fingerprints } = read("run.json");
+const frozenFiles = { cases: "cases.json", design: "design.json", protocol: "protocol.md",
+  prompt: "../v1/prompt.txt", settings: "../v1/settings.json", collector: "runner.mjs" };
+for (const [key, path] of Object.entries(frozenFiles)) {
+  const bytes = readFileSync(new URL(path, import.meta.url));
+  if (createHash("sha256").update(bytes).digest("hex") !== fingerprints[key]) {
+    throw Error("The study files differ from the collected run.");
+  }
+}
 const variants = ["current", "concise"];
 const issueTypes = ["new_promise", "lost_condition", "facts_or_commitments", "ambiguity_or_intent", "locale"];
 const observed = s => !["pending", "in_flight"].includes(s.status);
