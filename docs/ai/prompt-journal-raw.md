@@ -159,3 +159,13 @@ The [preregistered design](../../eval/context-checker/completion-budget/protocol
 Complete pairs rose from 2/6 to 4/6. One bilingual AI evaluator screened all 17 valid answers without model or cap labels. Usable pairs rose from 1/6 to 3/6. Neither locale recovered a previously incomplete hard pair that also passed the screen. The [report](../../eval/context-checker/completion-budget/report.md) records the preregistered mixed outcome, examples, receipt coverage, latency, cost and limits.
 
 Reproduce the comparison with `node eval/context-checker/completion-budget/analyze.mjs summary`. All 33 offline evaluation checks passed. Every preexisting evaluation file matched the baseline byte-for-byte.
+
+## 012 · 2026-11-20 · Explain the collector's budget and resume checks
+
+**Prompt**
+
+Check whether the offline plan at `cfd0e7c` can read the completed run after a source-only annotation. Use an isolated copy and preserve the recorded ledger and collector fingerprints.
+
+**Result**
+
+The unmodified copy restored 17 valid and seven invalid responses. Adding a single source comment changed the collector's SHA-256. The same command then exited with code 1 and reported `Frozen diagnostic inputs or settings differ.` All 33 offline evaluation checks passed on the original source.
