@@ -10,7 +10,7 @@ export default defineConfig({
     { name: "chromium", use: { browserName: "chromium" } },
     {
       name: "webkit",
-      testMatch: "**/lighthouse.e2e.ts",
+      testMatch: ["**/lighthouse.e2e.ts", "**/detail-focus.e2e.ts"],
       use: {
         browserName: "webkit",
         launchOptions: { executablePath: process.env.WEBKIT_EXECUTABLE_PATH },

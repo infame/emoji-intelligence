@@ -544,9 +544,6 @@ h1 em {
 .show-more {
   margin-top: 18px;
 }
-.detail-panel:focus {
-  outline: none;
-}
 .detail-sheet {
   margin-top: 9px;
   border: 1px solid var(--line);

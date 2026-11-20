@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDown,
@@ -187,6 +187,7 @@ function App() {
   const entryAbort = useRef<AbortController | undefined>(undefined);
   const input = useRef<HTMLInputElement>(null);
   const detailPanel = useRef<HTMLDivElement>(null);
+  const focusDetailOnOpen = useRef(false);
   const resultsPanel = useRef<HTMLElement>(null);
   const focusResults = useRef(false);
   const firstAddedResult = useRef<string | undefined>(undefined);
@@ -202,8 +203,11 @@ function App() {
     [],
   );
 
-  useEffect(() => {
-    if (detail.state === "ready" || detail.state === "error") detailPanel.current?.focus();
+  useLayoutEffect(() => {
+    if (focusDetailOnOpen.current && detailPanel.current) {
+      focusDetailOnOpen.current = false;
+      detailPanel.current.focus();
+    }
   }, [detail]);
 
   useEffect(() => {
@@ -255,6 +259,7 @@ function App() {
     const controller = new AbortController();
     entryAbort.current = controller;
     requestedEntry.current = id;
+    focusDetailOnOpen.current = true;
     setDetail({ state: "loading" });
     try {
       const entry = await lookup<Entry>("/api/emojis/" + encodeURIComponent(id), controller.signal);
