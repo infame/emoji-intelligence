@@ -6,6 +6,9 @@ import design from "./design.json" with { type: "json" };
 
 const file = name => readFileSync(new URL(name, import.meta.url), "utf8");
 const hash = data => createHash("sha256").update(data).digest("hex");
+for (const [path, fingerprint] of Object.entries(design.fingerprints)) {
+  if (hash(readFileSync(new URL(path, import.meta.url))) !== fingerprint) throw Error("Frozen input differs: " + path);
+}
 const run = JSON.parse(file("run.json"));
 if (run.planSha256 !== hash(file("design.json")) || run.slots.length !== design.slots.length) {
   throw Error("Run does not match the frozen design.");
