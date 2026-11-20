@@ -2,13 +2,13 @@
 
 ## 2026-11-20
 
-The workspace contains the [product brief](specification.md), [engineering decisions](decisions.md), [project overview](../README.md) and [development journal](ai/prompt-journal.md). The application, catalog, tests, repository publication and deployment are pending. There is no application command to run yet.
+The [TypeScript parser](../src/emoji-parser.ts) and its bundled Emoji 18.0 table are implemented and ready for review. Explorer search, localized catalog entries, the Worker API and the browser interface are still pending.
 
 ## Explorer foundation
 
-The starter documentation was committed in `1bdc889`. The [catalog data and parser contract](decisions.md#catalog-data-and-recognition) pins Emoji 18.0 and CLDR 49. A release-data check found U+1F6D9 and its names and keywords in both catalog locales. This documentation block is ready for review.
+The parser returns `original`, `canonical`, `start` and `end` for each matched grapheme. A bare red heart occupies one UTF-16 unit and its fully-qualified spelling occupies two. Both resolve to the same fully-qualified key. The [contract and data sources](decisions.md#occurrence-contract) explain how the lookup handles qualification variants and unknown clusters.
 
-**Next engineering step.** Implement the agreed UTF-16 occurrence contract and check the fixtures below, including a recognized sequence with no editorial card. Qualification variants and unknown-sequence handling remain open for that step. The first user-visible milestone is a catalog search through the Worker to an Explorer entry.
+**Next step after review.** Use the canonical key to retrieve a localized catalog entry. The user-visible foundation milestone is a browser search through the Worker with zero model calls.
 
 | Synthetic input | Expected sequence of matched substrings |
 | --- | --- |
@@ -17,6 +17,6 @@ The starter documentation was committed in `1bdc889`. The [catalog data and pars
 | `🙂🙂` | `["🙂", "🙂"]` |
 | `Thanks for the fix` | `[]` |
 
-**Parser acceptance.** A reproducible test should produce all four expected lists, preserve repeated occurrences at distinct positions and reconstruct every match by slicing the original text with its reported range. Include a match after another multi-code-unit emoji to expose offset mistakes.
+**Verified.** After `npm ci`, run `npm run typecheck`, `npm test` (Node.js) and `npm run test:workers` (local Cloudflare Workers runtime). The same nine [module-entry tests](../test/emoji-parser.test.ts) passed in Node.js 24.14.0 and local workerd 1.20261118.1. Each match was checked against its source slice. The cases include a sequence without an editorial card and a known emoji embedded in an unlisted ZWJ cluster followed by a valid occurrence. A separate release-data audit checked all 5,235 listed spellings and all nine standalone components in both runtimes.
 
 **Foundation acceptance.** A visitor can search by emoji or keyword and open a matching entry in the browser. An unknown query gives an empty state. Catalog requests and parser tests make zero model calls. Record the command and observed results when the implementation exists.

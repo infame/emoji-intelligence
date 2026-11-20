@@ -1,0 +1,16 @@
+{
+  "name": "emoji-intelligence",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:workers": "vitest run --config vitest.workers.config.ts",
+    "typecheck": "tsc --noEmit",
+    "generate:emoji": "node scripts/generate-emoji-data.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.8.5",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

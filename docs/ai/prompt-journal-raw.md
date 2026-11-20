@@ -41,3 +41,17 @@ Did we capture everything important from this project discussion?
 **Result**
 
 The starter documents missed the agreed order. Updated them to put Emoji Explorer first and Context Checker second. Restored the parser position requirement, browser-only session history, API responsibilities, budget assumptions and bilingual evaluation plan. All 12 relative links resolved, and the overview, specification and status agreed on the first demo. See the [Explorer-first correction](prompt-journal.md#002--2026-11-20--restore-the-explorer-first-plan).
+
+## 004 · 2026-11-20
+
+**Prompt**
+
+Emoji Intelligence. PR #1 is merged into main at eae5d40. Implement the Emoji Explorer foundation's TypeScript parser in a new branch and PR from the current origin/main. Read docs/decisions.md and docs/status.md.
+
+Accept qualification variants listed in Unicode Emoji 18.0, mapping the variants to the same fully-qualified canonical sequence. Match the entire grapheme. If a grapheme is an unknown composite sequence, skip it whole and continue scanning. Preserve the original text, source order, repeats and exact half-open UTF-16 range for each recognized occurrence. Recognition must work without an editorial card, an AI call or a runtime network request. Use the pinned release data and the agreed Intl.Segmenter approach. Keep the change scoped to parser, data and supporting tests and project documentation. Search UI and Worker routes are later milestones.
+
+Test through the parser's normal module entry point: all four fixtures in docs/status.md, the two red heart spellings U+2764 and U+2764 U+FE0F mapping to the same key with distinct original lengths, a recognized occurrence without an editorial card, and an unlisted whole grapheme containing a known emoji followed by a separate recognized occurrence. Check text.slice(start,end) exactly reproduces each match. Verify in the intended Worker runtime if practical, and distinguish exactly what ran where. Update status and journal in English. Return the PR URL, head, test command and results, and one concrete code location for review. Leave the PR open for the author's review.
+
+**Result**
+
+Implemented [parseEmoji](../../src/emoji-parser.ts) and bundled the verified release table. All nine contract tests passed in Node.js and local workerd. A separate release-wide check covered 5,235 accepted spellings and nine excluded standalone components. The [verification record](../status.md#explorer-foundation) gives the commands and runtime versions.
