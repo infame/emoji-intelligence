@@ -9,7 +9,7 @@ Each locale contributes one hard case where only one model truncated in v1, one 
 | v1 stratum | English case and fact to preserve | Second-locale case and fact to preserve |
 | --- | --- | --- |
 | Hard, one truncated | en01, "Okay" with U+1F642 leaves the sender's intent open | ru11, a positive comment leaves approval undecided |
-| Hard, both truncated | en09, acknowledging a draft neither accepts nor rejects it | ru05, three places until Wednesday depend on the application |
+| Hard, both truncated | en09, acknowledging a proposed change neither accepts nor rejects it | ru05, three places until Wednesday depend on the application |
 | Ordinary, both valid | en10, a train delay of eight minutes | ru08, qualifying for the final differs from winning it |
 
 The [dispatch manifest](design.json) specifies every cell in execution order. Locale alternates between case blocks and model alternates within each block. Each model goes first three times and each cap goes first three times. For each model, the lower cap precedes the higher on three cases. Each model/cap combination appears once or twice at each ordinal position within a block.
