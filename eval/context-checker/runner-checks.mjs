@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { appendFile, cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { appendFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -24,6 +25,13 @@ async function workspace(t) {
   const temp = await mkdtemp(join(tmpdir(), "context-checker-test-"));
   t.after(() => rm(temp, { recursive: true, force: true }));
   const outDir = join(temp, "run");
+  await mkdir(outDir);
+  const cases = JSON.parse(await readFile(join(version, "cases.json"), "utf8")).filter(c => c.difficulty !== "control");
+  const key = {};
+  for (const locale of ["en", "ru"]) {
+    cases.filter(c => c.locale === locale).forEach((c, i) => { key[c.id] = models[i % 2]; });
+  }
+  await writeAssignment(outDir, key);
   return {
     temp, outDir,
     manifest: () => readFile(join(outDir, "run.json"), "utf8").then(JSON.parse),
@@ -35,6 +43,46 @@ async function workspace(t) {
     }),
   };
 }
+
+async function writeAssignment(dir, key) {
+  const text = JSON.stringify(key) + "\n";
+  await writeFile(join(dir, "orientation.json"), text);
+  await writeFile(join(dir, "orientation.sha256"), createHash("sha256").update(text).digest("hex") + "\n");
+}
+
+test("the live CLI requires a complete balanced assignment before creating a ledger", async t => {
+  const w = await workspace(t);
+  const path = join(w.outDir, "orientation.json");
+  const key = JSON.parse(await readFile(path, "utf8"));
+  const cli = () => promisify(execFile)(process.execPath,
+    [runner, "live", "--out", w.outDir, "--available-neurons", "0"], { env: {} });
+  await rm(path);
+  await assert.rejects(cli(), error => /missing blind assignment/i.test(error.stderr));
+  await writeAssignment(w.outDir, key);
+  await rm(join(w.outDir, "orientation.sha256"));
+  await assert.rejects(cli(), error => /missing blind assignment/i.test(error.stderr));
+  const incomplete = { ...key };
+  delete incomplete.en01;
+  await writeAssignment(w.outDir, incomplete);
+  await assert.rejects(cli(), error => /every scored case/i.test(error.stderr));
+  await writeAssignment(w.outDir, { ...key, en01: "unknown" });
+  await assert.rejects(cli(), error => /candidate ID/i.test(error.stderr));
+  await writeAssignment(w.outDir, { ...key, en01: key.en02 });
+  await assert.rejects(cli(), error => /six times per locale/i.test(error.stderr));
+  await assert.rejects(w.manifest, { code: "ENOENT" });
+});
+
+test("resume rejects a different balanced assignment before dispatch", async t => {
+  const w = await workspace(t);
+  await w.run({ fetchImpl: () => completion() });
+  const original = await w.manifest();
+  const path = join(w.outDir, "orientation.json");
+  const key = JSON.parse(await readFile(path, "utf8"));
+  [key.en01, key.en02] = [key.en02, key.en01];
+  await writeFile(path, JSON.stringify(key) + "\n");
+  await assert.rejects(w.run({ fetchImpl: () => assert.fail("Unexpected inference request") }), /checksum/i);
+  assert.deepEqual(await w.manifest(), original);
+});
 
 test("the locked corpus contains 24 distinct scored cases and two deterministic controls", async () => {
   const raw = await readFile(join(version, "cases.json"), "utf8");
