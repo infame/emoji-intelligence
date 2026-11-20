@@ -31,6 +31,7 @@ if (command === "packet") {
   if (new Set(grades.map(g => g.id)).size !== grades.length || grades.length !== answers.filter(x => x.answer).length) {
     throw Error("Each usable response needs one blind grade.");
   }
+  const completeBlock = answers.every(({ slot }) => !["pending", "in_flight"].includes(slot.status));
   const rows = [];
   for (const mode of ["composer", "tone"]) {
     for (const model of new Set(design.slots.map(s => s.modelId))) {
@@ -49,7 +50,7 @@ if (command === "packet") {
       const times = cells.map(c => c.slot.latencyMs).filter(Number.isFinite).sort((a,b) => a-b);
       rows.push({ mode, model, planned: cells.length, observed, valid, pass, material,
         p95Ms: times[Math.ceil(times.length * 0.95) - 1] ?? null,
-        eligible: observed === cells.length && pass >= 3 && passedLocales.size === 2 && material === 0 });
+        eligible: completeBlock && observed === cells.length && pass >= 3 && passedLocales.size === 2 && material === 0 });
     }
   }
   print(rows);
