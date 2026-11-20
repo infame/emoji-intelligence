@@ -30,12 +30,17 @@ function createKey() {
     }
     group.forEach((c, i) => { key[c.id] = positions[i]; });
   }
-  writeFileSync(file("orientation.json"), ascii(key) + "\n", { flag: "wx" });
+  const serialized = ascii(key) + "\n";
+  writeFileSync(file("orientation.json"), serialized, { flag: "wx" });
+  writeFileSync(file("orientation.sha256"), createHash("sha256").update(serialized).digest("hex") + "\n", { flag: "wx" });
 }
 
 function loadStudy() {
   const run = json(file("run.json"));
-  const key = json(file("orientation.json"));
+  const keyBytes = readFileSync(file("orientation.json"));
+  assert.equal(createHash("sha256").update(keyBytes).digest("hex"),
+    readFileSync(file("orientation.sha256"), "utf8").trim(), "Blind orientation drift");
+  const key = JSON.parse(keyBytes);
   for (const name of ["cases.json", "prompt.txt", "protocol.md", "settings.json"]) {
     const hash = createHash("sha256").update(readFileSync(join(here,"v1",name))).digest("hex");
     assert.equal(hash, run.fingerprints[name], "Frozen file differs: " + name);

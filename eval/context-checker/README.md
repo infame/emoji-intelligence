@@ -8,7 +8,7 @@ From the repository root:
 
 ```sh
 node eval/context-checker/runner.mjs dry-run
-node --test eval/context-checker/*.test.mjs
+node --test eval/context-checker/*-checks.mjs
 ```
 
 The dry run validates the cases and identifies the two controls locally. [Cases and English scoring anchors](v1/cases.json), [prompt](v1/prompt.txt), [settings](v1/settings.json) and [rubric](v1/protocol.md) were fixed before inference. Only locale, message, audience and context from each row enter the user message. JSON Unicode escapes preserve the original localized inputs and outputs when decoded.
