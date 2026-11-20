@@ -55,3 +55,19 @@ Test through the parser's normal module entry point: all four fixtures in docs/s
 **Result**
 
 Implemented [parseEmoji](../../src/emoji-parser.ts) and bundled the verified release table. All nine contract tests passed in Node.js and local workerd. A separate release-wide check covered 5,235 accepted spellings and nine excluded standalone components. The [verification record](../status.md#explorer-foundation) gives the commands and runtime versions.
+
+## 005 · 2026-11-20
+
+**Prompt**
+
+Start a separate local branch from origin/main. The parser is on main at 1222f95. The contract and data sources are in docs/decisions.md.
+
+Build the catalog from Emoji 18.0 and CLDR 49 for both agreed locales. Use the parser's canonical keys. Implement two Hono Worker routes: GET /api/emojis to search by emoji, name or keyword, and GET /api/emojis/:id to open an entry. Bundle the catalog. Both routes must work without a model or external requests.
+
+Verify over HTTP in the local Workers runtime that searching for beacon finds lighthouse and opening its result ID returns the same entry; both red heart forms lead to one ID; switching locale preserves the ID and returns names and keywords from the selected locale; no matches return an empty list and an unknown ID returns 404; and at least one entry from CLDR derived annotations supports search and lookup.
+
+Limit the step to the catalog and HTTP API. Update the documentation in English. Return the local branch, commit hash, test results and two commands to find lighthouse and open the result. Check the user scenario, the suitability of the responses for a future list, detail and empty state, the HTTP behavior and the final changes. Fix confirmed defects, repeat the affected checks and report remaining limitations. Deliver a clean local commit.
+
+**Result**
+
+Implemented the [catalog HTTP API](../../src/worker.ts) on the local branch `feat/explorer-catalog-api`. All 3,963 canonical entries have names and keywords in both locales. Seven Worker HTTP tests and nine parser tests passed in local workerd. A separate comparison verified both full catalog responses against CLDR 49. The [two-command example](../../README.md) selects the lighthouse from two matches for beacon and opens the returned ID. Search returns results in release order, and a blank query returns the full catalog. The browser UI is pending.

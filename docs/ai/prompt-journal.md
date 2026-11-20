@@ -35,3 +35,11 @@ My plan starts with Emoji Explorer. A writer should be able to search for an emo
 I chose to keep both the original spelling and the fully-qualified key. That lets a bare red heart find the same catalog entry as one with a presentation selector while still highlighting exactly what the writer typed. The [parser](../../src/emoji-parser.ts) looks up an entire grapheme before emitting a match.
 
 **Verification.** Nine [contract tests](../../test/emoji-parser.test.ts) passed through the public module in Node.js and local workerd. An unlisted ZWJ cluster produced no partial matches, and the immediately following emoji retained its original range. A separate check against the pinned release verified every supported spelling in both runtimes.
+
+## 005 · 2026-11-20 · Open a localized search result by its canonical ID
+
+**Brief (edited).** Bundle a bilingual catalog and serve search and detail over HTTP in the local Worker. The same emoji must open under the same ID in either locale, including entries from CLDR's derived annotations. [Full prompt and result](prompt-journal-raw.md#005--2026-11-20).
+
+The catalog uses the parser's fully-qualified sequence as its identity. Red heart keeps its presentation selector in the public ID. The generator removes that selector only to look up annotations in CLDR. This allows both typed spellings to open one entry while preserving each locale's name and keywords.
+
+**Verification.** Searching for `beacon` returned two entries. Selecting `lighthouse` by name and opening its returned ID recovered the same record. The [HTTP tests](../../test/catalog.worker.test.ts) also opened a flag whose translations came from the derived files. The full [catalog check](../status.md#explorer-foundation) matched all 3,963 entries in each locale against the pinned release.
