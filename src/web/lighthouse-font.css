@@ -1,0 +1,6 @@
+/* Local U+1F6D9 subset of Noto Color Emoji. See /licenses/noto-color-emoji.txt. */
+@font-face {
+  font-family: "Lighthouse Emoji";
+  src: url("./fonts/lighthouse.ttf") format("truetype");
+  unicode-range: U+1F6D9;
+}

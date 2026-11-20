@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "jsx": "react-jsx",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -10,5 +11,6 @@
     "skipLibCheck": true,
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["src", "test", "vitest.workers.config.ts"]
+  "include": ["src", "test", "vitest.workers.config.ts"],
+  "exclude": ["src/web"]
 }
