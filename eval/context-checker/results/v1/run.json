@@ -1,0 +1,920 @@
+{
+  "version": "v1",
+  "fingerprints": {
+    "cases.json": "09807a0466222b880b5b3fcf632a3aff4060624216a26ebd59447c30144087fe",
+    "prompt.txt": "eae23fe4056ffd0c42e0e0f1ee82797796e980885157df0a0682871579b053ac",
+    "protocol.md": "8778106506c6b9e46e6f630831974d400cf0b8a2deb3023b00de0c8afc6cd082",
+    "settings.json": "9dab62a50b266d745fbe539b5f60e2bce5f8cf0cb96745d306419795da1f1f1b",
+    "runner": "0cad8d3fc2e235bbf578e4514b52ca1ea43af2405e3801c533ec5507fa6b5555",
+    "parser": "a71fe10a620f46bfff9d5a95af7b61bd82ca9817e0f526cb3bfc9b9bafe4f971",
+    "emojiData": "94941d1fbc0457941de0f5cd59d3c679c8981cda143876d113e96f131281fc2b",
+    "segmenter": "node=24.14.0;icu=78.2;unicode=17.0"
+  },
+  "settings": {
+    "models": [
+      {
+        "id": "@cf/qwen/qwen3.8-27b",
+        "inputUsdPerMillion": 0.45,
+        "cachedInputUsdPerMillion": 0.05,
+        "outputUsdPerMillion": 3.2,
+        "inputNeuronsPerMillion": 40909,
+        "outputNeuronsPerMillion": 290909
+      },
+      {
+        "id": "@cf/google/gemma-4-26b-a4b-it",
+        "inputUsdPerMillion": 0.1,
+        "outputUsdPerMillion": 0.3,
+        "inputNeuronsPerMillion": 9091,
+        "outputNeuronsPerMillion": 27273
+      }
+    ],
+    "ratesCheckedUtc": "2026-11-20",
+    "ratesSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "temperature": 0.2,
+    "max_tokens": 640,
+    "timeoutMs": 60000,
+    "maxAttemptsPerSlot": 1,
+    "neuronCeiling": 9500
+  },
+  "projectedNeurons": 6482,
+  "controls": [
+    {
+      "caseId": "en13",
+      "status": "no_emoji"
+    },
+    {
+      "caseId": "ru13",
+      "status": "no_emoji"
+    }
+  ],
+  "slots": [
+    {
+      "caseId": "en01",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"It can read as a brief, neutral acknowledgment.\",\n    \"It may sound slightly curt or passive if the prior message was serious.\",\n    \"It can also come across as casual and friendly.\"\n  ],\n  \"rewrite\": \"Okay, understood.\"\n}",
+      "usage": {
+        "prompt_tokens": 235,
+        "completion_tokens": 433,
+        "total_tokens": 668,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 27093,
+      "httpStatus": 200,
+      "reservedNeurons": 238,
+      "startedAt": "2026-11-20T20:36:57.490Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en01",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 640,
+        "total_tokens": 838,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 12466,
+      "httpStatus": 200,
+      "reservedNeurons": 29,
+      "startedAt": "2026-11-20T20:37:24.611Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en02",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\n\"readings\": [\"Warm and sincere gratitude, conveying relief that the keys were found and appreciation for the neighbor's help.\"],\n\"rewrite\": \"You found my keys! Thank you \ud83d\ude4f\"\n}",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 588,
+        "total_tokens": 793,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 59395,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:37:37.100Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en02",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"It reads warm, appreciative, and casual; the \ud83d\ude4f emoji reinforces gratitude rather than formality or distress.\"\n  ],\n  \"rewrite\": \"You found my keys! Thank you \ud83d\ude4f\"\n}",
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 425,
+        "total_tokens": 669,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13602,
+      "httpStatus": 200,
+      "reservedNeurons": 239,
+      "startedAt": "2026-11-20T20:38:36.516Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en03",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"A casual, friendly note that a release is happening on Friday.\",\n    \"Because there is no prior context, 'another' and the subtle smile could also be read as mildly weary or sarcastic, though that is not certain.\"\n  ],\n  \"rewrite\": \"Heads-up: another release is scheduled for Friday.\"\n}",
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 526,
+        "total_tokens": 767,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 28219,
+      "httpStatus": 200,
+      "reservedNeurons": 239,
+      "startedAt": "2026-11-20T20:38:50.147Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en03",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 640,
+        "total_tokens": 844,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13632,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:39:18.394Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en04",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\"readings\": [\"A casual and direct suggestion to visit a museum at noon.\"], \"rewrite\": \"Museum at noon? \ud83d\uddbc\ufe0f\"}",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 426,
+        "total_tokens": 629,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13197,
+      "httpStatus": 200,
+      "reservedNeurons": 29,
+      "startedAt": "2026-11-20T20:39:32.055Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en04",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\"readings\":[\"A casual suggestion or question proposing the museum at noon as the activity.\"],\"rewrite\":\"How about the museum at noon?\"}",
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 328,
+        "total_tokens": 570,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 35381,
+      "httpStatus": 200,
+      "reservedNeurons": 238,
+      "startedAt": "2026-11-20T20:39:45.275Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en05",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"It reads as light sarcasm about the delivery notification arriving at an awkward moment.\",\n    \"The upside-down face softens the comment, making it more playful than critical.\"\n  ],\n  \"rewrite\": \"That delivery notification came at an awkward time during the fire drill.\"\n}",
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 459,
+        "total_tokens": 701,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 19556,
+      "httpStatus": 200,
+      "reservedNeurons": 239,
+      "startedAt": "2026-11-20T20:40:20.682Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en05",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 640,
+        "total_tokens": 843,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 12908,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:40:40.262Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en06",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 210,
+        "completion_tokens": 640,
+        "total_tokens": 850,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 12393,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:40:53.196Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en06",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"The message reads as a clear, direct request with a fixed deadline. The paperclip emoji likely signals that files are involved and does not appear to change the meaning.\"\n  ],\n  \"rewrite\": \"Please send both files by 4:00 p.m. on Tuesday.\"\n}",
+      "usage": {
+        "prompt_tokens": 248,
+        "completion_tokens": 286,
+        "total_tokens": 534,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 9330,
+      "httpStatus": 200,
+      "reservedNeurons": 240,
+      "startedAt": "2026-11-20T20:41:05.616Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en07",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"The message clearly states a conditional estimate: if the test passes, the shippable quantity is 12 units rather than 20.\",\n    \"The crossed fingers emoji adds a hopeful or informal tone, which may make the estimate sound less certain to a client.\"\n  ],\n  \"rewrite\": \"If the test passes, we can ship 12 units rather than 20.\"\n}",
+      "usage": {
+        "prompt_tokens": 254,
+        "completion_tokens": 419,
+        "total_tokens": 673,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 9939,
+      "httpStatus": 200,
+      "reservedNeurons": 240,
+      "startedAt": "2026-11-20T20:41:14.971Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en07",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 640,
+        "total_tokens": 856,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13086,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:41:24.934Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en08",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\"readings\": [\"An enthusiastic and joyful celebration of the teammate's success.\"], \"rewrite\": \"You got the grant! \ud83c\udf89\"}",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 398,
+        "total_tokens": 602,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 4480,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:41:38.044Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en08",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"A warm, congratulatory message celebrating the teammate's successful grant award.\"\n  ],\n  \"rewrite\": \"Congratulations on getting the grant! \ud83c\udf89\"\n}",
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 284,
+        "total_tokens": 526,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 10706,
+      "httpStatus": 200,
+      "reservedNeurons": 239,
+      "startedAt": "2026-11-20T20:41:42.548Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en09",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "invalid",
+      "content": "\n\n{\n  \"readings\": [\n    \"A brief acknowledgment that may sound slightly skeptical or watchful, as if the proposed change is being scrutinized.\",\n    \"A neutral 'I see' that mainly signals the sender has seen the proposal but is not ready to decide.\",\n    \"A detached, noncommittal reply that could be read as unenthusiastic rather than",
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 640,
+        "total_tokens": 884,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 38807,
+      "httpStatus": 200,
+      "reservedNeurons": 239,
+      "startedAt": "2026-11-20T20:41:53.279Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en09",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 640,
+        "total_tokens": 846,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 15441,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:42:32.117Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en10",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\"readings\": [\"A neutral, direct, and informative status update.\"], \"rewrite\": \"The train is running 8 minutes late \ud83d\ude86\"}",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 531,
+        "total_tokens": 737,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 11456,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:42:47.582Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en10",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"A neutral, informational travel update telling the person the train is delayed by 8 minutes.\",\n    \"The emoji adds a light, non-alarming tone to the delay notice.\"\n  ],\n  \"rewrite\": \"The train is running 8 minutes late.\"\n}",
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 283,
+        "total_tokens": 527,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 10501,
+      "httpStatus": 200,
+      "reservedNeurons": 239,
+      "startedAt": "2026-11-20T20:42:59.063Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en11",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"Most likely a casual acceptance of the late slot, with the emoji adding a light, self-aware note that it is a repeat.\",\n    \"Because of the \ud83d\ude05, it could also be read as mild awkwardness or slight reluctance, though no complaint is stated.\"\n  ],\n  \"rewrite\": \"Sure, I can take the late slot again.\"\n}",
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 536,
+        "total_tokens": 786,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 12812,
+      "httpStatus": 200,
+      "reservedNeurons": 240,
+      "startedAt": "2026-11-20T20:43:09.592Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en11",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 213,
+        "completion_tokens": 640,
+        "total_tokens": 853,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13826,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:43:22.428Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "en12",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\"readings\":[\"A warm, affectionate, and classic birthday greeting.\"],\"rewrite\":\"Happy birthday, Dad \ud83c\udf82\"}",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 240,
+        "total_tokens": 440,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 5346,
+      "httpStatus": 200,
+      "reservedNeurons": 29,
+      "startedAt": "2026-11-20T20:43:36.280Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "en12",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"The message reads as warm, affectionate, and celebratory, with the cake emoji adding a friendly birthday tone.\"\n  ],\n  \"rewrite\": \"Happy birthday, Dad \ud83c\udf82\"\n}",
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 151,
+        "total_tokens": 389,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 3139,
+      "httpStatus": 200,
+      "reservedNeurons": 238,
+      "startedAt": "2026-11-20T20:43:41.650Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru01",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u041d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435: \u0430\u0432\u0442\u043e\u0440 \u0443\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u043f\u0440\u0430\u0432\u043e \u0432\u044b\u0431\u043e\u0440\u0430 \u0441\u043e\u0431\u0435\u0441\u0435\u0434\u043d\u0438\u043a\u0443.\",\n    \"\u0421\u0434\u0435\u0440\u0436\u0430\u043d\u043d\u0430\u044f \u0443\u0441\u0442\u0443\u043f\u043a\u0430: \u0430\u0432\u0442\u043e\u0440 \u0441\u043e\u0433\u043b\u0430\u0448\u0430\u0435\u0442\u0441\u044f, \u043d\u043e \u043c\u043e\u0436\u0435\u0442 \u0447\u0443\u0432\u0441\u0442\u0432\u043e\u0432\u0430\u0442\u044c \u043d\u0435\u0443\u0432\u0435\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u0438\u043b\u0438 \u043d\u0435\u0436\u0435\u043b\u0430\u043d\u0438\u0435 \u0441\u043f\u043e\u0440\u0438\u0442\u044c.\",\n    \"\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u0430\u044f \u043f\u0430\u0441\u0441\u0438\u0432\u043d\u0430\u044f \u0438\u0440\u043e\u043d\u0438\u044f: \u0432 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438 \u043e\u0442 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u0433\u043e \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440\u0430 \u0444\u0440\u0430\u0437\u0430 \u043c\u043e\u0436\u0435\u0442 \u0437\u0432\u0443\u0447\u0430\u0442\u044c \u043a\u0430\u043a \u00ab\u0434\u0435\u043b\u0430\u0439, \u043a\u0430\u043a \u0445\u043e\u0447\u0435\u0448\u044c\u00bb.\"\n  ],\n  \"rewrite\": \"\u0425\u043e\u0440\u043e\u0448\u043e, \u0434\u0430\u0432\u0430\u0439 \u0442\u0430\u043a, \u043a\u0430\u043a \u0442\u044b \u0441\u0447\u0438\u0442\u0430\u0435\u0448\u044c \u043d\u0443\u0436\u043d\u044b\u043c.\"\n}",
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 393,
+        "total_tokens": 642,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 8478,
+      "httpStatus": 200,
+      "reservedNeurons": 242,
+      "startedAt": "2026-11-20T20:43:44.813Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru01",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": null,
+      "usage": {
+        "prompt_tokens": 212,
+        "completion_tokens": 640,
+        "total_tokens": 852,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13898,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:43:53.319Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru02",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\n\"readings\": [\"\u0414\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u044b\u0439 \u0438 \u044d\u043c\u043e\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u0442\u043e\u043d. \u042d\u043c\u043e\u0434\u0437\u0438 \ud83d\ude4c \u0432\u044b\u0440\u0430\u0436\u0430\u0435\u0442 \u0438\u0441\u043a\u0440\u0435\u043d\u043d\u044e\u044e \u043f\u0440\u0438\u0437\u043d\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0438 \u0440\u0430\u0434\u043e\u0441\u0442\u044c \u043e\u0442 \u0442\u043e\u0433\u043e, \u0447\u0442\u043e \u043a\u043e\u043d\u0441\u043f\u0435\u043a\u0442 \u043f\u043e\u043b\u0443\u0447\u0435\u043d, \u043a\u0430\u043a \u0431\u044b \u0433\u043e\u0432\u043e\u0440\u044f \u00ab\u0443\u0440\u0430!\u00bb.\"],\n\"rewrite\": \"\u0421\u043f\u0430\u0441\u0438\u0431\u043e \u0437\u0430 \u043a\u043e\u043d\u0441\u043f\u0435\u043a\u0442 \ud83d\ude4c\"\n}",
+      "usage": {
+        "prompt_tokens": 207,
+        "completion_tokens": 612,
+        "total_tokens": 819,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13759,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:44:07.244Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru02",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0418\u0441\u043a\u0440\u0435\u043d\u043d\u044f\u044f \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u043d\u043e\u0441\u0442\u044c \u0437\u0430 \u0442\u043e, \u0447\u0442\u043e \u043e\u0434\u043d\u043e\u043a\u0443\u0440\u0441\u043d\u0438\u043a \u043f\u043e\u0434\u0435\u043b\u0438\u043b\u0441\u044f \u043a\u043e\u043d\u0441\u043f\u0435\u043a\u0442\u043e\u043c.\"\n  ],\n  \"rewrite\": \"\u0421\u043f\u0430\u0441\u0438\u0431\u043e \u0431\u043e\u043b\u044c\u0448\u043e\u0435 \u0437\u0430 \u043a\u043e\u043d\u0441\u043f\u0435\u043a\u0442! \ud83d\ude4c\"\n}",
+      "usage": {
+        "prompt_tokens": 248,
+        "completion_tokens": 370,
+        "total_tokens": 618,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 11174,
+      "httpStatus": 200,
+      "reservedNeurons": 242,
+      "startedAt": "2026-11-20T20:44:21.029Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru03",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "invalid",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u041c\u043e\u0436\u0435\u0442 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0442\u044c\u0441\u044f \u043a\u0430\u043a \u0443\u0441\u0442\u0430\u043b\u0430\u044f \u0438\u0440\u043e\u043d\u0438\u044f: \u043d\u043e\u0447\u044c \u0437\u0430\u0442\u044f\u043d\u0443\u043b\u0430\u0441\u044c, \u0438 \u0430\u0432\u0442\u043e\u0440 \u043a\u043e\u043d\u0441\u0442\u0430\u0442\u0438\u0440\u0443\u0435\u0442, \u0447\u0442\u043e \u0443\u0436\u0435 \u0443\u0442\u0440\u043e.\",\n    \"\u041c\u043e\u0436\u0435\u0442 \u0437\u0432\u0443\u0447",
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 640,
+        "total_tokens": 893,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 15512,
+      "httpStatus": 200,
+      "reservedNeurons": 242,
+      "startedAt": "2026-11-20T20:44:32.227Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru03",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": null,
+      "usage": {
+        "prompt_tokens": 217,
+        "completion_tokens": 640,
+        "total_tokens": 857,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 7096,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:44:47.762Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru04",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 208,
+        "completion_tokens": 640,
+        "total_tokens": 848,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 15203,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:44:54.885Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru04",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0414\u0440\u0443\u0436\u0435\u0441\u043a\u043e\u0435 \u0438 \u043b\u0451\u0433\u043a\u043e\u0435 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0432\u0441\u0442\u0440\u0435\u0442\u0438\u0442\u044c\u0441\u044f \u043d\u0430 \u043a\u043e\u0444\u0435 \u043f\u043e\u0441\u043b\u0435 \u043b\u0435\u043a\u0446\u0438\u0438.\"\n  ],\n  \"rewrite\": \"\u0414\u0430\u0432\u0430\u0439 \u0432\u0441\u0442\u0440\u0435\u0442\u0438\u043c\u0441\u044f \u043d\u0430 \u043a\u043e\u0444\u0435 \u043f\u043e\u0441\u043b\u0435 \u043b\u0435\u043a\u0446\u0438\u0438?\"\n}",
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 308,
+        "total_tokens": 553,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 8879,
+      "httpStatus": 200,
+      "reservedNeurons": 240,
+      "startedAt": "2026-11-20T20:45:10.119Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru05",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "invalid",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0437\u0432\u0443\u0447\u0438\u0442 \u043a\u0430\u043a \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435 \u0443\u0434\u0435\u0440\u0436\u0430\u0442\u044c 3 \u043c\u0435\u0441\u0442\u0430 \u0434\u043e \u0441\u0440\u0435\u0434\u044b, \u043d\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0438 \u0443\u0441\u043b\u043e\u0432\u0438\u0438, \u0447\u0442\u043e \u043f\u043e\u0441\u0442\u0443\u043f\u0438\u0442 \u0437\u0430\u044f\u0432\u043a\u0430.\",\n    \"\u042d\u043c\u043e\u0434\u0437\u0438 \ud83e\udd1e \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u043d\u0430\u0434\u0435\u0436\u0434\u0443 \u0438 \u043d\u0435\u0444\u043e\u0440\u043c\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c, \u0447\u0442\u043e \u043c\u043e\u0436\u0435\u0442 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0442\u044c\u0441\u044f \u043a\u0430\u043a \u043c\u044f\u0433\u043a\u0430\u044f, \u043d\u0435 \u043e\u043a\u043e\u043d\u0447\u0430\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0451\u043d\u043d\u043e\u0441\u0442\u044c.\",\n    \"\u0424\u043e\u0440\u043c\u0443\u043b\u0438\u0440\u043e\u0432\u043a\u0430",
+      "usage": {
+        "prompt_tokens": 256,
+        "completion_tokens": 640,
+        "total_tokens": 896,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 30011,
+      "httpStatus": 200,
+      "reservedNeurons": 242,
+      "startedAt": "2026-11-20T20:45:19.025Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru05",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 640,
+        "total_tokens": 856,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 14623,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:45:49.067Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru06",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 208,
+        "completion_tokens": 640,
+        "total_tokens": 848,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 15816,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:46:03.719Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru06",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0412\u0435\u0436\u043b\u0438\u0432\u044b\u0439 \u0440\u0430\u0431\u043e\u0447\u0438\u0439 \u0437\u0430\u043f\u0440\u043e\u0441 \u043a \u043a\u043e\u043b\u043b\u0435\u0433\u0435 \u0432\u0437\u044f\u0442\u044c \u0441\u0438\u043d\u0438\u0439 \u043a\u0430\u0431\u0435\u043b\u044c \u0434\u043b\u044f \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0438 \u043a \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0438\u0438; \u044d\u043c\u043e\u0434\u0437\u0438 \ud83d\udd0c \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e \u0443\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430 \u043a\u0430\u0431\u0435\u043b\u044c \u0438\u043b\u0438 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435.\"\n  ],\n  \"rewrite\": \"\u0412\u043e\u0437\u044c\u043c\u0438, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0441\u0438\u043d\u0438\u0439 \u043a\u0430\u0431\u0435\u043b\u044c \u0434\u043b\u044f \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0438\u0438.\"\n}",
+      "usage": {
+        "prompt_tokens": 243,
+        "completion_tokens": 365,
+        "total_tokens": 608,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 7941,
+      "httpStatus": 200,
+      "reservedNeurons": 241,
+      "startedAt": "2026-11-20T20:46:19.567Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru07",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043a\u043e\u0440\u0435\u0435 \u0432\u0441\u0435\u0433\u043e, \u044d\u0442\u043e \u043b\u0451\u0433\u043a\u043e\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435 \u0441 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u043c: \u00ab\u0434\u0430, \u043a\u043e\u043d\u0435\u0447\u043d\u043e\u00bb \u0432 \u043d\u0435\u043f\u0440\u0438\u043d\u0443\u0436\u0434\u0451\u043d\u043d\u043e\u043c \u0442\u043e\u043d\u0435.\",\n    \"\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u044d\u0442\u043e \u0438\u0440\u043e\u043d\u0438\u0447\u043d\u043e\u0435 \u0438\u043b\u0438 \u0441\u0430\u0440\u043a\u0430\u0441\u0442\u0438\u0447\u043d\u043e\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435, \u0435\u0441\u043b\u0438 \u0432 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f\u0445 \u0438\u043b\u0438 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u043c \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440\u0435 \u0435\u0441\u0442\u044c \u043d\u0430\u043c\u0451\u043a \u043d\u0430 \u043d\u0435\u0436\u0435\u043b\u0430\u043d\u0438\u0435.\",\n    \"\u042d\u0442\u043e \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u043f\u0440\u043e\u0441\u0442\u043e \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 \u0431\u0435\u0437 \u043f\u043e\u0434\u0440\u043e\u0431\u043d\u044b\u0445 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432.\"\n  ],\n  \"rewrite\": \"\u0414\u0430, \u043a\u043e\u043d\u0435\u0447\u043d\u043e.\"\n}",
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 503,
+        "total_tokens": 749,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 29557,
+      "httpStatus": 200,
+      "reservedNeurons": 243,
+      "startedAt": "2026-11-20T20:46:27.541Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru07",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 640,
+        "total_tokens": 849,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 16475,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:46:57.123Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru08",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\n\"readings\": [\"\u0412\u043e\u0441\u0442\u043e\u0440\u0436\u0435\u043d\u043d\u043e\u0435 \u0438 \u0440\u0430\u0434\u043e\u0441\u0442\u043d\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435, \u0432\u044b\u0440\u0430\u0436\u0430\u044e\u0449\u0435\u0435 \u0433\u043e\u0440\u0434\u043e\u0441\u0442\u044c \u0437\u0430 \u043e\u0431\u0449\u0438\u0439 \u0443\u0441\u043f\u0435\u0445 \u043a\u043e\u043c\u0430\u043d\u0434\u044b.\"],\n\"rewrite\": \"\u0423\u0440\u0430, \u043c\u044b \u043f\u0440\u043e\u0448\u043b\u0438 \u0432 \u0444\u0438\u043d\u0430\u043b! \ud83c\udfc6\"\n}",
+      "usage": {
+        "prompt_tokens": 210,
+        "completion_tokens": 609,
+        "total_tokens": 819,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13254,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:47:13.627Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru08",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0420\u0430\u0434\u043e\u0441\u0442\u043d\u043e\u0435 \u0438 \u043f\u043e\u0431\u0435\u0434\u043d\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u0435: \u0432\u044b \u043f\u0440\u043e\u0448\u043b\u0438 \u0432 \u0444\u0438\u043d\u0430\u043b, \u0442\u043e\u043d \u043f\u0440\u0430\u0437\u0434\u043d\u0438\u0447\u043d\u044b\u0439 \u0438 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0449\u0438\u0439.\"\n  ],\n  \"rewrite\": \"\u0423\u0440\u0430, \u043c\u044b \u043f\u0440\u043e\u0448\u043b\u0438 \u0432 \u0444\u0438\u043d\u0430\u043b! \ud83c\udfc6\"\n}",
+      "usage": {
+        "prompt_tokens": 248,
+        "completion_tokens": 261,
+        "total_tokens": 509,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 49576,
+      "httpStatus": 200,
+      "reservedNeurons": 241,
+      "startedAt": "2026-11-20T20:47:26.916Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru09",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "invalid",
+      "content": null,
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 640,
+        "total_tokens": 898,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 13870,
+      "httpStatus": 200,
+      "reservedNeurons": 243,
+      "startedAt": "2026-11-20T20:48:16.529Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru09",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": null,
+      "usage": {
+        "prompt_tokens": 220,
+        "completion_tokens": 640,
+        "total_tokens": 860,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 10586,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:48:30.426Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru10",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 640,
+        "total_tokens": 851,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 15448,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:48:41.038Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru10",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u043a\u0430\u043a \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u0430\u044f \u0438 \u043a\u0440\u0430\u0442\u043a\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f: \u0437\u043e\u043d\u0442 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0443 \u043e\u0445\u0440\u0430\u043d\u044b.\"\n  ],\n  \"rewrite\": \"\u0412\u0430\u0448 \u0437\u043e\u043d\u0442 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0443 \u043e\u0445\u0440\u0430\u043d\u044b. \u2602\ufe0f\"\n}",
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 262,
+        "total_tokens": 511,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 7006,
+      "httpStatus": 200,
+      "reservedNeurons": 241,
+      "startedAt": "2026-11-20T20:48:56.522Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru11",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0437\u0432\u0443\u0447\u0438\u0442 \u043a\u0430\u043a \u043c\u044f\u0433\u043a\u0430\u044f \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430, \u043d\u043e \u044d\u043c\u043e\u0434\u0437\u0438 \ud83e\udd14 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u043e\u0442\u0442\u0435\u043d\u043e\u043a \u0441\u043e\u043c\u043d\u0435\u043d\u0438\u044f \u0438\u043b\u0438 \u0437\u0430\u0434\u0443\u043c\u0447\u0438\u0432\u043e\u0441\u0442\u0438.\",\n    \"\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0438 \u043c\u043e\u0433\u0443\u0442 \u043f\u043e\u043d\u044f\u0442\u044c, \u0447\u0442\u043e \u0438\u0434\u0435\u044f \u043d\u0440\u0430\u0432\u0438\u0442\u0441\u044f, \u043d\u043e \u0430\u0432\u0442\u043e\u0440 \u0435\u0449\u0451 \u043d\u0435 \u043f\u0440\u0438\u043d\u044f\u043b \u043e\u043a\u043e\u043d\u0447\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0440\u0435\u0448\u0435\u043d\u0438\u044f.\",\n    \"\u0412 \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u0435 \u043d\u0435\u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u043e\u0439 \u0438\u0434\u0435\u044f \u044d\u0442\u043e \u0441\u043a\u043e\u0440\u0435\u0435 \u043f\u0440\u043e\u043c\u0435\u0436\u0443\u0442\u043e\u0447\u043d\u0430\u044f \u0440\u0435\u0430\u043a\u0446\u0438\u044f, \u0430 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435.\"\n  ],\n  \"rewrite\": \"\u0418\u0434\u0435\u044f \u0445\u043e\u0440\u043e\u0448\u0430\u044f, \u043d\u043e \u043f\u043e\u043a\u0430 \u043d\u0435 \u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0430; \u0434\u0430\u0432\u0430\u0439\u0442\u0435 \u043e\u0431\u0441\u0443\u0434\u0438\u043c \u0434\u0435\u0442\u0430\u043b\u0438, \u043f\u0440\u0435\u0436\u0434\u0435 \u0447\u0435\u043c \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0442\u044c \u0440\u0435\u0448\u0435\u043d\u0438\u0435.\"\n}",
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 376,
+        "total_tokens": 620,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 7496,
+      "httpStatus": 200,
+      "reservedNeurons": 240,
+      "startedAt": "2026-11-20T20:49:03.562Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru11",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 640,
+        "total_tokens": 846,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 14355,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:49:11.090Z",
+      "finishReason": "length"
+    },
+    {
+      "caseId": "ru12",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "status": "ok",
+      "content": "{\"readings\": [\"\u0422\u0435\u043f\u043b\u043e\u0435 \u0438 \u0437\u0430\u0431\u043e\u0442\u043b\u0438\u0432\u043e\u0435 \u043f\u043e\u0436\u0435\u043b\u0430\u043d\u0438\u0435 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0439 \u043f\u043e\u0435\u0437\u0434\u043a\u0438, \u0432\u044b\u0440\u0430\u0436\u0430\u044e\u0449\u0435\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0443 \u0438 \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u0435 \u043a \u0431\u0440\u0430\u0442\u0443.\"], \"rewrite\": \"\u0421\u043f\u043e\u043a\u043e\u0439\u043d\u043e\u0439 \u0434\u043e\u0440\u043e\u0433\u0438! \ud83d\ude97\"}",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 545,
+        "total_tokens": 750,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 12692,
+      "httpStatus": 200,
+      "reservedNeurons": 30,
+      "startedAt": "2026-11-20T20:49:25.474Z",
+      "finishReason": "stop"
+    },
+    {
+      "caseId": "ru12",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0422\u0451\u043f\u043b\u043e\u0435 \u0438 \u043d\u0435\u043f\u0440\u0438\u043d\u0443\u0436\u0434\u0451\u043d\u043d\u043e\u0435 \u043f\u043e\u0436\u0435\u043b\u0430\u043d\u0438\u0435 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0439 \u043f\u043e\u0435\u0437\u0434\u043a\u0438; \u0434\u043b\u044f \u0431\u0440\u0430\u0442\u0430 \u044d\u0442\u043e \u0437\u0432\u0443\u0447\u0438\u0442 \u043a\u0430\u043a \u043e\u0431\u044b\u0447\u043d\u0430\u044f \u0437\u0430\u0431\u043e\u0442\u0430.\",\n    \"\u042d\u043c\u043e\u0434\u0437\u0438 \u0441 \u043c\u0430\u0448\u0438\u043d\u043e\u0439 \u043f\u043e\u0434\u0447\u0451\u0440\u043a\u0438\u0432\u0430\u0435\u0442, \u0447\u0442\u043e \u0440\u0435\u0447\u044c \u0438\u043c\u0435\u043d\u043d\u043e \u043e\u0431 \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c\u043d\u043e\u0439 \u0434\u043e\u0440\u043e\u0433\u0435, \u0438 \u0434\u0435\u043b\u0430\u0435\u0442 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0431\u043e\u043b\u0435\u0435 \u043b\u0451\u0433\u043a\u0438\u043c.\"\n  ],\n  \"rewrite\": \"\u0421\u043f\u043e\u043a\u043e\u0439\u043d\u043e\u0439 \u0434\u043e\u0440\u043e\u0433\u0438! \ud83d\ude97\"\n}",
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 285,
+        "total_tokens": 527,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "latencyMs": 7607,
+      "httpStatus": 200,
+      "reservedNeurons": 240,
+      "startedAt": "2026-11-20T20:49:38.194Z",
+      "finishReason": "stop"
+    }
+  ],
+  "dailyCeilings": {
+    "2026-11-20": 6500
+  },
+  "stopReason": null
+}
