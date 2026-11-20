@@ -129,3 +129,19 @@ Check the user journey, keyboard accessibility and integrated changes independen
 - [Font coverage](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647188784) — the [author's reply](https://github.com/infame/emoji-intelligence/pull/4#discussion_r4647240666) accepts the current font until another rendering failure appears. The [existing backlog item](../specification.md#optional-backlog) already covers a shared font, release-based subsets, download size and sequence rendering.
 
 On the integrated changes, `npm run typecheck` passed, `npm test` passed 9 Node.js tests, `npm run test:workers` passed 16 local workerd tests, and `npm run test:browser` passed 16 browser tests. Keyboard inspection on 1366- and 360-pixel-wide viewports confirmed a visible outline on the opening panel and the restored result row.
+
+## 010 · 2026-11-20
+
+**Prompt**
+
+Start the approved standalone Context Checker model evaluation on a new local branch from origin/main 173bb66840f6e7c548b944d72c42c609087913b5. This is an experiment and report, not an in-product model integration.
+
+Target 24 distinct synthetic cases, balanced across the two catalog locales. Fix a versioned prompt, dataset, rubric and comparison procedure before inspecting outputs. Include ambiguous short replies (Okay plus U+1F642), clear and ambiguous audience/tone, a rewrite that must preserve facts, and ordinary as well as hard cases. Separate any no-emoji deterministic controls from model-quality denominators. Do not tune on the final scored cases. Use the same context and output contract with both candidates. The primary-source catalog lists @cf/qwen/qwen3.8-27b and @cf/google/gemma-4-26b-a4b-it. Store exact settings and IDs, keep authored project text and visible review output in English, and support synthetic second-locale data with the established escaping convention.
+
+Build the smallest reproducible standalone runner and capture actual responses when possible. Evaluate blinded A/B pairs with randomized or balanced ordering, ties allowed. Identify evaluators accurately (agent versus human). Test unsupported certainty, tone grounded in context, preservation of facts and schema validity. Report dropped, invalid and timed-out cases, numerator and denominator, representative mistakes, latency including p95, actual reported token usage and cost estimate per 1,000 with dated rates. Mark unobservable fields unknown. Distinguish invoiced cost from estimates. Keep the test within the project's free-allowance target. Avoid paid quota changes, deployments or credentials in project files or logs. Use bounded attempts and preserve partial results for resuming.
+
+Build the corpus, harness, rubric and offline checks while operator authorization is pending. Do not fabricate responses or declare the live experiment complete based on mocks. Use an existing authorized route if available under the same constraints. Review the rubric, blind comparisons, controls, failure handling, coverage, report legibility, reproducibility and leakage. Keep the app untouched. Return clean local commits, reproduction command, report location, exact verification, sample limits and status of live runs.
+
+**Result**
+
+Pending.
