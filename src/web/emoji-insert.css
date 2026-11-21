@@ -1,0 +1,8 @@
+.emoji-insert-trigger { display: inline-flex; align-items: center; gap: .4rem; color: var(--green); min-height: 44px; padding-inline: .35rem; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.emoji-insert-trigger:hover { text-decoration: underline; }
+.emoji-insert-panel { padding: 12px; border-radius: 8px; background: #f1f3eb; border: 1px solid var(--line); }
+.emoji-insert-panel input { width: 100%; padding: .45rem .65rem; border: 1px solid #9aa391; border-radius: 6px; background: #fffefb; font-size: 16px; }
+.emoji-insert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px,1fr)); margin-top: 8px; }
+.emoji-insert-grid button { min-height: 44px; font-size: 24px; border-radius: 6px; cursor: pointer; }
+.emoji-insert-grid button:hover, .emoji-insert-grid button:focus-visible { background: #dce5d5; }
+.emoji-insert-panel p { color: var(--muted); font-size: .83rem; margin-top: .45rem; }

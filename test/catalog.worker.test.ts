@@ -85,6 +85,14 @@ describe("Explorer catalog over HTTP", () => {
     }
   });
 
+  it("finds whole emoji in pasted text, once per identity in reading order", async () => {
+    const canada = "\u{1f1e8}\u{1f1e6}";
+    const unlisted = "\u{1f600}\u200d\u{1f680}";
+    const text = `Check ${canada}, \u2764, ${unlisted}, \u2764\ufe0f or ${canada}`;
+    const entries = await search(text);
+    expect(entries.map(entry => entry.id)).toEqual(["1f1e8-1f1e6", "2764-fe0f"]);
+  });
+
   it("finds and opens a CLDR derived entry by its localized name", async () => {
     // Both short names come from annotationsDerived; each locale supplies a single keyword.
     const flag = { id: "1f1e8-1f1e6", emoji: "\u{1f1e8}\u{1f1e6}" };

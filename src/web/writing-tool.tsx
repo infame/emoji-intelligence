@@ -1,6 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Copy, LoaderCircle } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from "react";
+import { flushSync } from "react-dom";
+import { ArrowRight, ClipboardPaste, LoaderCircle } from "lucide-react";
 import type { AnalysisResult as Analysis } from "../analysis-rules";
+import { isEmojiReaction } from "../emoji-reaction";
+import { CopyButton } from "./copy-button";
+import { EmojiInsert } from "./emoji-insert";
 import { Button } from "./components/ui/button";
 import "./writing-tool.css";
 
@@ -67,53 +71,31 @@ function Original({ original, occurrences }: Pick<Analysis, "original" | "occurr
   return <blockquote className="analysis-original" dir="auto">{pieces}</blockquote>;
 }
 
-function Variant({ value, index }: { value: string; index: number }) {
-  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
-  async function copyVariant() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopy("copied");
-    } catch {
-      setCopy("failed");
-    }
-  }
-  return (
-    <li className="tool-variant">
-      <span dir="auto">{value}</span>
-      <Button type="button" variant="ghost" aria-label={`Copy variant ${index + 1}`} onClick={copyVariant}>
-        {copy === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-        <span>{copy === "copied" ? "Copied" : "Copy"}</span>
-      </Button>
-      <span role="status" className={copy === "failed" ? "copy-error" : "sr-only"}>
-        {copy === "copied" && "Copied to clipboard."}
-        {copy === "failed" && "Select the text and copy it manually."}
-      </span>
-    </li>
-  );
-}
-
 function AnalysisResult({ data, language, audience }: { data: Analysis; language: string; audience: string }) {
+  const reactionOnly = isEmojiReaction(data.original, data.occurrences);
   if (data.mode === "tone" && data.overall) {
     return (
       <section aria-label="Analysis result" className="tool-result tone-result">
         <section aria-labelledby="overall-tone-title">
           <div className="tool-result-heading">
             <h2 id="overall-tone-title">Overall tone</h2>
-            <span className="source-tag">Local wording rules</span>
+            <span className="source-tag">{reactionOnly ? "Local emoji rules" : "Local wording rules"}</span>
           </div>
           {data.overall.quote && <p className="tone-cue"><q dir="auto">{data.overall.quote}</q></p>}
           <p className="tone-reading" lang={language}>{data.overall.reading}</p>
+          <CopyButton value={data.overall.reading} label="Copy tone reading" text="Copy reading" />
         </section>
         <section aria-labelledby="audience-tone-title">
           <div className="tone-secondary-heading">
-            <h3 id="audience-tone-title">How a {audience} might read it</h3>
+            <h3 id="audience-tone-title">{reactionOnly ? "Emoji in this message" : `How a ${audience} might read it`}</h3>
             <span className="source-tag">{sources[data.source]}</span>
           </div>
           {data.notice && <p className="analysis-notice" lang={language}>{data.notice}</p>}
           <ul className="tool-readings" lang={language}>{data.readings.map((reading, index) => <li key={index}>{reading}</li>)}</ul>
         </section>
         <section aria-labelledby="original-tone-title">
-          <h3 id="original-tone-title">Original message</h3>
+          <div className="original-heading"><h3 id="original-tone-title">Original message</h3>
+            <CopyButton value={data.original} label="Copy original message" /></div>
           <Original original={data.original} occurrences={data.occurrences} />
           {data.occurrences.length > 0 && (
             <p className="detected-count">{data.occurrences.length} emoji detected in the original.</p>
@@ -122,10 +104,12 @@ function AnalysisResult({ data, language, audience }: { data: Analysis; language
       </section>
     );
   }
+  const variants = data.variants.filter(variant => variant !== data.original);
   return (
     <section aria-label="Analysis result" className="tool-result">
       <div className="tool-result-heading"><h2>Result</h2><span className="source-tag">{sources[data.source]}</span></div>
-      <h3>Original message</h3>
+      <div className="original-heading"><h3>Original message</h3>
+        <CopyButton value={data.original} label="Copy original message" /></div>
       <Original original={data.original} occurrences={data.occurrences} />
       {data.occurrences.length > 0 && (
         <p className="detected-count">{data.occurrences.length} emoji detected in the original.</p>
@@ -135,15 +119,24 @@ function AnalysisResult({ data, language, audience }: { data: Analysis; language
         <h3>{data.mode === "composer" ? "Style notes" : "Possible readings"}</h3>
         <ul className="tool-readings" lang={language}>{data.readings.map((reading, index) => <li key={index}>{reading}</li>)}</ul>
       </>}
-      {data.variants.length > 0 && <>
+      {variants.length > 0 && <>
         <h3>{data.mode === "composer" ? "Variants" : "Suggested wording"}</h3>
-        <ul className="tool-variants">{data.variants.map((variant, index) => (
-          <Variant value={variant} key={index} index={index} />
+        <ul className="tool-variants">{variants.map((variant, index) => (
+          <li key={variant} className="tool-variant"><span dir="auto">{variant}</span>
+            <CopyButton value={variant} label={`Copy variant ${index + 1}`} /></li>
         ))}</ul>
       </>}
     </section>
   );
 }
+
+type EditSide = "before" | "after";
+type InsertedEdit = {
+  before: { text: string; start: number; end: number };
+  after: { text: string; start: number; end: number };
+  side: EditSide;
+  pending?: EditSide;
+};
 
 type WritingToolProps = {
   mode: WritingMode;
@@ -153,15 +146,22 @@ type WritingToolProps = {
 
 export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
   const tool = tools[mode];
+  const overLimit = text.length > 1000;
   const [audience, setAudience] = useState("colleague");
   const [language, setLanguage] = useState("en");
   const [style, setStyle] = useState("professional");
   const [density, setDensity] = useState("moderate");
   const [request, setRequest] = useState<RequestState>({ kind: "idle" });
   const inFlight = useRef<AbortController | null>(null);
+  const pendingPaste = useRef<symbol | null>(null);
+  const [pasteNotice, setPasteNotice] = useState("");
   const editor = useRef<HTMLTextAreaElement>(null);
+  const lastInsert = useRef<InsertedEdit | null>(null);
   const output = useRef<HTMLDivElement>(null);
-  useEffect(() => () => inFlight.current?.abort(), []);
+  useEffect(() => () => {
+    inFlight.current?.abort();
+    pendingPaste.current = null;
+  }, []);
   useLayoutEffect(() => {
     if (request.kind !== "loading") return;
     // Move to the output on submission only. A late reply must not interrupt editing.
@@ -171,6 +171,8 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
   }, [request.kind]);
 
   function invalidate() {
+    pendingPaste.current = null;
+    setPasteNotice("");
     inFlight.current?.abort();
     setRequest({ kind: "idle" });
   }
@@ -180,8 +182,86 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
     onTextChange(value);
   }
 
+  function handleDraftInput(event: ChangeEvent<HTMLTextAreaElement>) {
+    const field = event.currentTarget;
+    const edit = lastInsert.current;
+    const type = (event.nativeEvent as InputEvent).inputType;
+    const side = type === "historyUndo" ? "before" : type === "historyRedo" ? "after" : undefined;
+    changeText(field.value);
+    if (!edit || !side || (edit.side === side && edit.pending !== side)) {
+      lastInsert.current = null;
+      return;
+    }
+    // WebKit can undo adjacent typing and a picker/paste replacement in the same transaction.
+    // Let its history run first, then restore the single edit the visitor asked to undo or redo.
+    edit.side = edit.pending = side;
+    requestAnimationFrame(() => {
+      if (lastInsert.current !== edit || edit.pending !== side || editor.current !== field) return;
+      delete edit.pending;
+      const target = edit[side];
+      if (field.value === target.text) return;
+      flushSync(() => changeText(target.text));
+      field.setSelectionRange(target.start, target.end);
+    });
+  }
+
+  function insertAtSelection(value: string) {
+    const field = editor.current;
+    if (!field) return;
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const edited = text.slice(0, start) + value + text.slice(end);
+    field.focus();
+    field.setSelectionRange(start, end);
+    // A native edit keeps replacement, undo and redo in the textarea's editing history.
+    let inserted = false;
+    try {
+      inserted = document.execCommand("insertText", false, value) && field.value === edited;
+    } catch {
+      // Browsers without insertText can still replace the exact selection.
+    }
+    const caret = start + value.length;
+    if (!inserted) {
+      flushSync(() => changeText(edited));
+      field.setSelectionRange(caret, caret);
+    }
+    lastInsert.current = {
+      before: { text, start, end },
+      after: { text: edited, start: caret, end: caret },
+      side: "after",
+    };
+  }
+
+  async function pasteDraft() {
+    const field = editor.current;
+    if (!field) return;
+    const ticket = Symbol();
+    pendingPaste.current = ticket;
+    const focused = document.activeElement;
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const stillCurrent = () => pendingPaste.current === ticket && document.activeElement === focused &&
+      field.selectionStart === start && field.selectionEnd === end;
+    setPasteNotice("");
+    try {
+      const contents = await navigator.clipboard.readText();
+      if (!stillCurrent()) return;
+      if (contents) {
+        insertAtSelection(contents.replace(/\r\n?/g, "\n"));
+        return;
+      }
+      setPasteNotice("The clipboard has no text to paste.");
+    } catch {
+      if (!stillCurrent()) return;
+      setPasteNotice("Use your device’s Paste command in the message field (Ctrl+V or Cmd+V).");
+    }
+    field.focus();
+    field.setSelectionRange(start, end);
+  }
+
   async function analyze() {
-    if (!text.trim() || (inFlight.current && !inFlight.current.signal.aborted)) return;
+    if (overLimit || !text.trim() || (inFlight.current && !inFlight.current.signal.aborted)) return;
+    pendingPaste.current = null;
     const controller = new AbortController();
     inFlight.current = controller;
     setRequest({ kind: "loading" });
@@ -218,6 +298,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
   }
 
   function useExample() {
+    lastInsert.current = null;
     changeText(tool.example);
     editor.current?.focus();
   }
@@ -230,10 +311,28 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
         <form className="draft-form" onSubmit={(event) => { event.preventDefault(); void analyze(); }}>
           <div className="message-label">
             <label htmlFor="message">Message</label>
-            <span>{text.length.toLocaleString("en")} / 1,000</span>
+            <span title="The API limit is 1,000 UTF-16 units. Some emoji use more than one.">{text.length.toLocaleString("en")} / 1,000 units</span>
           </div>
-          <textarea id="message" ref={editor} value={text} rows={5} maxLength={1000} dir="auto" autoComplete="off"
-            placeholder="Type or paste your message…" onChange={(event) => changeText(event.currentTarget.value)} />
+          <textarea id="message" ref={editor} value={text} rows={5} dir="auto" autoComplete="off"
+            enterKeyHint="send" aria-invalid={overLimit || undefined}
+            aria-describedby={overLimit ? "draft-length-error draft-keys" : "draft-keys"}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+              event.preventDefault();
+              event.currentTarget.form?.requestSubmit();
+            }}
+            placeholder="Type or paste your message…" onChange={handleDraftInput} />
+          <div className="draft-tools">
+            <div className="draft-input-actions">
+              <EmojiInsert onPick={insertAtSelection} />
+              <button type="button" className="paste-action" onClick={pasteDraft}>
+                <ClipboardPaste size={16} aria-hidden="true" /> Paste
+              </button>
+            </div>
+            <span id="draft-keys">Enter to send · Shift+Enter for a new line</span>
+          </div>
+          <p className="paste-notice" role="status">{pasteNotice}</p>
+          {overLimit && <p role="alert" id="draft-length-error">Your full message is here. Shorten it to 1,000 units to send. Some emoji count as more than one.</p>}
           <div className="tool-options">
             {mode === "composer" ? <>
               <Choice label="Style" options={["professional", "casual", "friendly", "playful"]} value={style}
@@ -252,7 +351,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
               </select>
             </label>
           </div>
-          <Button type="submit" disabled={!text.trim() || request.kind === "loading"}>
+          <Button type="submit" disabled={overLimit || !text.trim() || request.kind === "loading"}>
             {tool.action}{request.kind === "loading"
               ? <LoaderCircle size={16} className="spin" aria-hidden="true" />
               : <ArrowRight size={16} aria-hidden="true" />}

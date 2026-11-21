@@ -1,6 +1,6 @@
 # Emoji Intelligence
 
-[Open the public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/) · [Engineering case study](public/engineering/index.html)
+[Open the public demo](https://infame.dev/emoji) · [Engineering case study](public/engineering/index.html)
 
 Emoji Intelligence helps writers look up an emoji, try it in a message and see how different readers might interpret it. All four modes work without an account.
 
@@ -26,6 +26,8 @@ Open [Emoji Explorer on localhost](http://127.0.0.1:8787). Search for `beacon` a
 
 The browser uses English catalog fields. The HTTP API also accepts `locale=ru`. Both use the bundled release data and make zero model calls. Restart the command after editing the frontend to build and serve the updated assets.
 
+In any writing tool, type a message, paste one, or use **Add emoji** to insert a symbol at the cursor. Press **Enter** to submit and **Shift+Enter** to add a line. A single emoji is enough to try all three tools. Over-limit drafts stay in the editor so you can shorten them before sending.
+
 The default local configuration uses rules for all three writing tools.
 
 ## Try the HTTP API
@@ -49,7 +51,7 @@ npx playwright install chromium webkit
 npm run test:browser
 ```
 
-Vitest exercises the parser in Node.js and local workerd, and the catalog API in workerd. Playwright builds the frontend, starts its own local Worker on port 8789 and drives the demo in Chromium. The [detail focus tests](e2e/detail-focus.e2e.ts) and [lighthouse rendering test](e2e/lighthouse.e2e.ts) also run in WebKit. The rendering test compares screenshots of the rendered character with the same area after hiding its ink. To run only this regression, use `npm run test:browser -- lighthouse`. The WebKit project accepts `WEBKIT_EXECUTABLE_PATH` to repeat the check with a specific Playwright WebKit build.
+Vitest exercises the parser in Node.js and local workerd, and the catalog API in workerd. Playwright builds the frontend, starts its own local Worker on port 8789 and drives the demo in Chromium. The [detail focus tests](e2e/detail-focus.e2e.ts), [lighthouse rendering test](e2e/lighthouse.e2e.ts), and emoji input and clipboard tests also run in WebKit. The rendering test compares screenshots of the rendered character with the same area after hiding its ink. To run only this regression, use `npm run test:browser -- lighthouse`. The WebKit project accepts `WEBKIT_EXECUTABLE_PATH` to repeat the check with a specific Playwright WebKit build.
 
 ## Project documents
 

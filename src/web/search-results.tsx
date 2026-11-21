@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { CopyButton } from "./copy-button";
 import type { Entry } from "./catalog-entry";
 import { Button } from "./components/ui/button";
 
@@ -54,6 +55,7 @@ export function SearchResults({ entries, active, onOpen }: SearchResultsProps) {
               </span>
               <ArrowRight size={18} aria-hidden="true" />
             </button>
+            <CopyButton value={entry.emoji} label={`Copy ${entry.name} emoji`} />
           </li>
         ))}
       </ul>

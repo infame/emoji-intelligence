@@ -327,3 +327,13 @@ Check English and Russian descriptions of a percentage change and a current stat
 **Result**
 
 A fresh local Worker built from `b491422` returned HTTP 200 on all five requests. The four descriptive messages received the localized inconclusive reading with no excerpt. The slide request retained an exact excerpt containing “by 17:00” and a reading about the cutoff. The existing rules already distinguished these inputs. Added [Worker regressions](../../test/overall-tone.worker.test.ts) for the exact messages and positive control. Type checking and all 49 Worker tests passed.
+
+## 025 · 2026-11-21 · Send and copy an emoji through the public interface
+
+**Prompt**
+
+Exercise the demo with a single emoji, a multi-line draft and a copied emoji sequence. Check the browser clipboard, the insertion point and the result after submission across the writing tools and Explorer.
+
+**Result**
+
+A single reaction now gets a local response in each writing mode. The editor accepts Enter to send and Shift+Enter for a new line. The picker and Paste insert at the current selection. The full draft remains editable when a paste exceeds the API limit. Explorer can find several emoji in a pasted message and copy an individual catalog entry. Browser checks cover native paste, clipboard refusal and preserving compound emoji. [Writing input](../../e2e/writing-input.e2e.ts) · [Explorer input](../../e2e/explorer-input.e2e.ts) · [Worker reaction tests](../../test/emoji-reaction.worker.test.ts)
