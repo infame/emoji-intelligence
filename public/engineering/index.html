@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f2">
+    <meta name="description" content="How Emoji Intelligence tested two models on Cloudflare Workers AI and chose which writing tool would use one.">
+    <title>Why only Tone Simulator calls a model · Emoji Intelligence</title>
+    <style>
+      :root { color-scheme: light; background: #f8f7f2; color: #243126; font: 100%/1.6 system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      header { border-bottom: 1px solid #c9cbbf; }
+      nav, main, footer { width: min(calc(100% - 2rem), 44rem); margin-inline: auto; }
+      nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+      nav a:first-child { font-weight: 700; }
+      main { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
+      h1, h2 { font-family: Georgia, serif; font-weight: 400; color: #244b38; text-wrap: balance; }
+      h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 4.5rem); letter-spacing: -.045em; line-height: 1.06; }
+      h2 { margin: 2rem 0 .6rem; font-size: clamp(1.65rem, 4vw, 2.1rem); line-height: 1.15; }
+      p { margin: .7rem 0 1rem; }
+      .lead { margin-block: 1.35rem 2rem; font-size: 1.15rem; }
+      a { color: #244b38; text-underline-offset: .18em; }
+      a:focus-visible { outline: 3px solid #506623; outline-offset: 3px; }
+      code { font-size: .93em; }
+      table { width: 100%; border-collapse: collapse; margin-block: 1.2rem; font-variant-numeric: tabular-nums; }
+      caption { text-align: left; font-weight: 600; padding-bottom: .45rem; }
+      th, td { text-align: left; padding: .48rem; border-bottom: 1px solid #c9cbbf; }
+      thead { background: #e9eee1; }
+      tbody th { font-weight: 500; }
+      footer { border-top: 1px solid #c9cbbf; padding-block: 1rem 2rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Project"><a href="/">Emoji Intelligence</a><a href="/?mode=tone">Try Tone Simulator</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>Why only Tone Simulator calls a model</h1>
+        <p class="lead">A writer said they would sign after a review. A model rewrote that as an agreement between two people. The answer was valid JSON, but it changed what the writer had agreed to. That example helped decide which parts of Emoji Intelligence would use a model.</p>
+
+        <h2>One Worker, two ways to answer</h2>
+        <p>A Cloudflare Worker serves the React interface and a Hono API. Explorer searches a bundled catalog built from Unicode Emoji 18.0 and CLDR 49. All 3,963 entries have English and Russian names and keywords. A keyword like <code>beacon</code> matches two entries. Opening the lighthouse by its ID retrieves the same emoji in either language. <a href="/api/emojis/1f6d9?locale=en">See the lighthouse record.</a></p>
+
+        <p>The writing tools post drafts to <code>/api/analyze</code>. The Worker recognizes each emoji, keeps its original spelling and position for highlighting, and computes a rule-based answer. Composer can insert emoji while preserving the writer’s words. Tone asks how a friend or a client might read the same message. That interpretation was worth testing with a model.</p>
+
+        <h2>What the models got right</h2>
+        <p>Qwen and Gemma each received twelve synthetic messages through Workers AI. Each writing mode had four cases, two in English and two in Russian. Before the run, the release rule required three usable answers out of four, including one in each language, with no material error. One bilingual AI evaluator graded the seven answers that met the output contract. Model names were hidden during grading.</p>
+
+        <table>
+          <caption>Usable answers on four cases per mode</caption>
+          <thead><tr><th scope="col">Mode</th><th scope="col">Qwen</th><th scope="col">Gemma</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Context Checker</th><td>1 of 4</td><td>0 of 4</td></tr>
+            <tr><th scope="row">Composer</th><td>1 of 4</td><td>0 of 4</td></tr>
+            <tr><th scope="row">Tone Simulator</th><td>3 of 4</td><td>0 of 4</td></tr>
+          </tbody>
+        </table>
+
+        <p>Of the 24 attempts, 15 ran out of completion tokens and two timed out. Gemma produced no contract-valid answers under these settings. Qwen qualified for Tone alone. Checker and Composer use rules in the public demo. Four cases per mode supported that release decision. Estimating how often the model helps real writers would take a larger sample and independent human ratings.</p>
+
+        <h2>Who gets the last model call?</h2>
+        <p>Visitors share a daily budget of 1,000 Neurons for inference. Before calling Qwen, the Worker asks a single Durable Object to reserve enough for the prompt and the maximum answer. A storage transaction checks the balance and records the reservation together. If two visitors arrive when only one request fits, one gets the model and the other gets the rule-based reading.</p>
+
+        <p>The full reservation counts for the UTC day even if the visitor leaves or the provider times out. That choice gives up some capacity to keep the spending limit predictable. The same fallback handles a malformed model answer. In each case the original draft stays visible and the UI labels the source of the reading.</p>
+      </article>
+    </main>
+    <footer><a href="/">Explore the four tools</a></footer>
+  </body>
+</html>

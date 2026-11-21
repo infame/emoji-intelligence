@@ -46,3 +46,11 @@ The [public Worker](https://emoji-intelligence.emoji-intelligence.workers.dev/) 
 The initial deployment labels its output as rule-based. The Worker keeps live model selection and the daily allowance configurable per deployment. The [completed release check](../eval/demo-modes/report.md) evaluated 24 attempts and enabled Qwen for Tone Simulator only. An anonymous visitor received a live model answer through the public Worker. Context Checker and Composer continue to serve labeled rules.
 
 The [release and monitoring guide](release.md) describes the manual main-only release, post-release checks and structured Worker events. The earlier [public release receipt](ai/prompt-journal-raw.md#016--2026-11-20--verify-the-deployed-checker-rules) records the deployed Checker fix.
+
+### Portfolio hostname
+
+The published demo uses the workers.dev address above. The planned hostname is `emoji.infame.dev`. Merging the portfolio page leaves DNS and the running Worker under the release operator's control.
+
+At release time, confirm that the hostname is covered by an active zone in the Worker's Cloudflare account. The parent domain currently uses external authoritative nameservers. If activating the zone would require moving the parent domain's DNS, keep serving the demo on workers.dev and review the existing Fly.io site, mail records and DNSSEC before scheduling that separate change.
+
+Once the zone is active, attach only `emoji.infame.dev` to the existing Worker under **Settings → Domains & Routes → Add → Custom Domain**. Cloudflare provisions the record and certificate. Keep the workers.dev address available. Check HTTPS, the engineering page at `/engineering/` and both Checker examples on the new hostname. Switch the README's public link after those checks pass. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
