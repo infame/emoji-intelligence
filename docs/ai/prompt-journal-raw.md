@@ -207,3 +207,15 @@ Deliver a public Emoji Intelligence demo today with all four modes in the specif
 **Result**
 
 The four-mode interface and Worker passed local checks. Twelve Node tests, 27 local Worker tests and 20 browser tests passed. The [public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/) passed anonymous Chromium and WebKit smoke checks in all four modes. The first release identifies deterministic suggestions as rule-based. The [release check](../../eval/demo-modes/report.md) qualified Qwen for Tone Simulator. An anonymous browser received a real model answer after deployment.
+
+## 016 · 2026-11-20 · Verify the deployed Checker rules
+
+**Prompt**
+
+Deploy the accepted Context Checker fix from a clean checkout of `c0b30e2` to the existing public Worker. Preserve its bindings, enabled modes and 1,000-Neuron daily allowance. Build and verify the release, then check the public homepage and two Checker requests over HTTPS. With U+1F642 after "Please reply with", preserve the original and offer no variants. With the same symbol after "Okay", preserve the original and offer "Okay" as the neutral variant. Both responses must return HTTP 200 and identify the rules as their source. Record the deployed version and the observed results.
+
+**Result**
+
+Worker version `5f45d1ff-c248-4eb8-888b-0b6ab687317a` serves 100% of traffic. The clean `c0b30e2` checkout passed the build, type checking, 12 Node tests and 28 Worker tests. All five live binding definitions matched the previous version, including the budget namespace, Tone-only model setting and 1,000-Neuron daily allowance.
+
+Anonymous Chromium rendered Explorer and curl fetched the homepage with HTTP 200. Both public Checker POSTs returned HTTP 200, `source: rules` and the exact input text. The reply instruction returned an empty variants array; the acknowledgment returned `["Okay"]`. Cloudflare returned HTTP 403 (1010) to the default Python urllib homepage request.
