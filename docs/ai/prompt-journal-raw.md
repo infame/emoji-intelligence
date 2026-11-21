@@ -303,3 +303,15 @@ In the [cross-repository regression](../../test/proxy-wire.mjs), a real local Wo
 Both mounted Checker examples acknowledged the throwaway key with `v2` through the local portfolio image. Chromium and mobile WebKit passed the eight mounted browser checks. The tests used no live inference.
 
 The [public key](../../src/proxy-public-key.ts) is now pinned. The release smoke check ran locally against the default Worker export with that pin. An invalid assertion returned the expected Checker rules result without a verification acknowledgement. Valid proof of the production pair is checked through the mounted route after release.
+
+## 023 · 2026-11-21 · Read the whole message in Tone Simulator
+
+**Prompt**
+
+Implement additive whole-message tone analysis in Tone Simulator. A visitor can paste any supported message, including one without emoji, and get an overall reading with a concrete quote and its possible effect, or an honest statement when the wording is inconclusive. Keep the selected-audience perspective. Preserve the locale, original text, uncertainty, constraints, existing readings and API callers, source attribution, budget, privacy and fallback. Distinguish a plain statement about waiting for a reply from one that stresses the wait continues, in English and Russian. Include fresh cases involving hedging, polite requests, urgency and neutral or ambiguous wording. Avoid assuming intent or a work relationship.
+
+Consider a locally grounded reading alongside the previously evaluated model. If changing the prompt, compare it with the current prompt on matched synthetic cases within the free allowance. For a deterministic addition, compare the two product renderings using the same saved model answers and hold back fresh inputs for verification. Exercise the browser and API, including the mounted Tone page. Deliver the feature and evaluation together and preserve both entry points and the other modes.
+
+**Result**
+
+Pending.
