@@ -273,3 +273,17 @@ The Worker keys the minute limit by the address that connects to Cloudflare. Two
 A local test composed the portfolio proxy, Worker handler and real Durable Object with simulated edge addresses and a stub model. With a 222-Neuron reservation per draft, visitor A received three admissions through Fly. Visitor B's first request through the same egress received the rate fallback. B's direct request was admitted. The next direct and mounted requests both received the budget fallback: four admissions had reserved 888 of 1,000 Neurons. The proxy discarded forwarding headers. No live inference ran.
 
 Preserving separate IP limits behind the proxy would require a trusted assertion from Fly. A Fly-held signing key and a public verification key shipped with the Worker could preserve the existing binding set. A Worker-side secret binding would require an explicit migration of the [five-binding release guard](../../scripts/release-checks.mjs). No runtime configuration changed.
+
+## 021 · 2026-11-21 · Preserve per-visitor reservations across the two entry points
+
+**Prompt**
+
+Implement and verify per-client reservations through the mounted demo while preserving the direct Worker entry, three admissions per minute and the shared daily allowance of 1,000 Neurons. Verify release credentials and existing bindings through the transition. Compare retained portfolio output, static assets and the retired resource with the deployed image. Specify the release inputs, ordering and rollback, and test changes locally.
+
+**Result**
+
+The Fly proxy signs the daily client identifier and exact analysis request. The Worker checks the signature before reservation and uses the same client identifier on its direct route. The [release guide](../release.md#provision-the-portfolio-signing-key) describes the transition from five bindings to six and the signed Checker probe that requires no inference.
+
+The [cross-repository test](../../test/proxy-wire.mjs) ran the portfolio signer, local Worker and SQLite Durable Object with a stub provider. One IP used three reservations across the two routes; its next request received the minute fallback. A second IP behind the same proxy received a reservation. Four reservations of 222 Neurons left 112. Both routes used the same object, which accepted those last 112 and refused one more. Invalid signatures, changed request bytes and changed queries made zero provider calls. Limits apply per IP, so visitors sharing an address share a counter.
+
+The retained portfolio build returned 410 for the retired URL, but its HTML differed on all six compared pages and one referenced JavaScript file was absent from the deployed v20 image. A local overlay of the exact v20 image preserved all six pages, the retired response, an image and all eight referenced JavaScript and CSS assets byte-for-byte. Mounted browser checks passed in Chromium and mobile WebKit. Both signed Checker examples returned HTTP 200, verified the original and variants, and acknowledged the signature.
