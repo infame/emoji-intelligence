@@ -78,15 +78,18 @@ function symbolReading(input: AnalysisInput, occurrences: EmojiOccurrence[]) {
   return phrases.symbols.replace("{symbols}", () => `${glyph.original} (${name})`);
 }
 
-// A face at the end can be omitted without cutting a word or deleting a factual pictogram.
-function neutralEnding(text: string, occurrences: EmojiOccurrence[]) {
+function neutralVariants(text: string, occurrences: EmojiOccurrence[]) {
   let end = text.length;
   for (let i = occurrences.length - 1; i >= 0; i--) {
     const glyph = occurrences[i];
     if (!smileCue(glyph) || text.slice(glyph.end, end).trim()) break;
     end = glyph.start;
   }
-  return end === text.length ? text : text.slice(0, end).trimEnd() || text;
+  if (end === text.length) return [text];
+  const wording = text.slice(0, end).trimEnd();
+  // In a request like "reply with", the trailing face is the content to send.
+  if (/\b(?:with|using|send|type|insert|include)(?:\s+(?:only|just))?\s*:?$/iu.test(wording)) return [];
+  return [wording || text];
 }
 
 const palettes = {
@@ -131,5 +134,5 @@ export function localAnalysis(input: AnalysisInput): AnalysisResult {
     readings.unshift(phrases[`reader_${input.audience}`].replace("{cue}", () => quote(cue)));
     return { ...result, readings };
   }
-  return { ...result, readings, variants: [neutralEnding(input.text, occurrences)] };
+  return { ...result, readings, variants: neutralVariants(input.text, occurrences) };
 }

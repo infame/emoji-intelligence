@@ -33,6 +33,14 @@ describe("analysis over HTTP", () => {
     expect((await analyze({ mode: "checker", text: factual })).variants).toEqual([factual]);
   });
 
+  it("keeps a requested reply symbol but can neutralize an acknowledgment", async () => {
+    const instruction = "Please reply with " + grin;
+    const reply = await analyze({ mode: "checker", text: instruction });
+    expect(reply).toMatchObject({ source: "rules", original: instruction, variants: [] });
+    const acknowledgment = await analyze({ mode: "checker", text: "Okay " + grin });
+    expect(acknowledgment).toMatchObject({ source: "rules", original: "Okay " + grin, variants: ["Okay"] });
+  });
+
   it("recognizes the no-emoji bypass even with inference explicitly eligible", async () => {
     const result = await app.request(origin, init({ mode: "checker", text: "Thanks for the fix" }), {
       AI_MODES: "checker", AI_MODEL: "@cf/qwen/qwen3.8-27b",
