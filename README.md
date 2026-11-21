@@ -54,3 +54,5 @@ Vitest exercises the parser in Node.js and local workerd, and the catalog API in
 - [Engineering decisions](docs/decisions.md) — the planned stack, the boundary between code and model, and the first technical choice.
 - [Current status](docs/status.md) — what has been verified and what comes next.
 - [AI development journal](docs/ai/prompt-journal.md) — requests, decisions and checks recorded during development.
+
+See the [release and monitoring guide](docs/release.md) for pull-request checks, manual deployment, version verification and Worker logs.

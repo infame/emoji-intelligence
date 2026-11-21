@@ -219,3 +219,19 @@ Deploy the accepted Context Checker fix from a clean checkout of `c0b30e2` to th
 Worker version `5f45d1ff-c248-4eb8-888b-0b6ab687317a` serves 100% of traffic. The clean `c0b30e2` checkout passed the build, type checking, 12 Node tests and 28 Worker tests. All five live binding definitions matched the previous version, including the budget namespace, Tone-only model setting and 1,000-Neuron daily allowance.
 
 Anonymous Chromium rendered Explorer and curl fetched the homepage with HTTP 200. Both public Checker POSTs returned HTTP 200, `source: rules` and the exact input text. The reply instruction returned an empty variants array; the acknowledgment returned `["Okay"]`. Cloudflare returned HTTP 403 (1010) to the default Python urllib homepage request.
+
+## 017 · 2026-11-20 · Prepare release checks and Worker monitoring
+
+**Prompt**
+
+Prepare Node 24 pull-request checks with a clean installation, type checking, unit and local Worker tests, supported Playwright browsers and offline evaluation checks. Keep production credentials out of these checks. Prepare a manual, main-only release that verifies the intended revision, validates and builds the app before deployment, records the deployed version, and checks the public homepage and both rules-based Checker examples. Document credential setup.
+
+Monitor Worker failures, latency and Tone fallback causes with fixed fields. Exclude user content, IP addresses and query strings from application logs. Test normal and fallback responses and the privacy boundary. Preserve live bindings and the daily allowance. Keep deployment, DNS and portfolio work outside this preparation.
+
+**Result**
+
+The [PR checks](../../.github/workflows/checks.yml) and [manual release](../../.github/workflows/release.yml) share the same validation job. The release checks the current main SHA and public bindings before upload, verifies the serving version and budget namespace afterwards, and records each smoke check. The [operator guide](../release.md) covers setup and recovery.
+
+On Node 24.14.0 a clean install, type checks and public bundle dry run passed. All 12 unit, 35 local Worker, 20 browser, 48 offline evaluation and three release guard tests passed. Both Checker examples returned HTTP 200 with the expected original, source and variants against the locally built Worker. The earlier production receipt is in entry 016. This preparation was verified locally.
+
+A baseline test reproduced private exception text in Hono's default logger. The [monitoring tests](../../test/monitoring.worker.test.ts) now cover safe HTTP 500 responses, fixed log fields, latency and eight fallback causes with injected providers.
