@@ -55,6 +55,7 @@ jobs:
       - name: Check bindings, deploy reviewed main and verify active version
         env:
           GH_TOKEN: ${{ github.token }}
+          EMOJI_PROXY_KEY: ${{ secrets.EMOJI_PROXY_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: bash scripts/release-worker.sh

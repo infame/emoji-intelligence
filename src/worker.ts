@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { routePath } from "hono/route";
-import { bodyLimit } from "hono/body-limit";
+import { analysisBytes, visitorIdentity } from "./proxy-identity";
 import { readInput, type AnalysisInput } from "./analysis-input";
 import { localAnalysis, type AnalysisResult } from "./analysis-rules";
 import { analyzeWithModel, type AnalysisBindings, type ModelFallback } from "./model-adapter";
@@ -66,21 +66,25 @@ app.get("/api/emojis/:id", (c) => {
 });
 
 app.post("/api/analyze",
-  bodyLimit({ maxSize: 16 * 1024, onError: c => c.json({ error: "Message body is too large." }, 413) }),
   async c => {
     c.header("Cache-Control", "no-store");
+    const bytes = await analysisBytes(c.req.raw);
+    if (!bytes) return c.json({ error: "Message body is too large." }, 413);
     if (c.req.header("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
       return c.json({ error: "Send application/json." }, 415);
     }
+    const identity = await visitorIdentity(c.req.raw, bytes, c.env.EMOJI_PROXY_KEY);
+    if (identity.kind === "invalid") return c.json({ error: "Invalid proxy assertion." }, 403);
     let payload: unknown;
-    try { payload = await c.req.json(); }
+    try { payload = JSON.parse(new TextDecoder().decode(bytes)); }
     catch { return c.json({ error: "Invalid JSON." }, 400); }
     const input = readInput(payload);
     if (typeof input === "string") return c.json({ error: input }, 400);
     c.set("mode", input.mode);
-    const result = await analyzeWithModel(input, localAnalysis(input), c.env, c.req.header("CF-Connecting-IP"),
+    const result = await analyzeWithModel(input, localAnalysis(input), c.env, identity.clientKey,
       cause => c.set("fallback", cause));
     c.set("source", result.source);
+    if (identity.kind === "verified" && input.mode === "checker") c.header("X-Emoji-Proxy-Verified", "v1");
     return c.json(result);
   },
 );
