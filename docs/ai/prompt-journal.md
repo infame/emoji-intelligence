@@ -97,3 +97,12 @@ The bread case asked a first-time baker to let a loaf cool before slicing. Both 
 The baseline returned HTTP 500 but also logged a synthetic private marker from the exception. The Worker now emits a single event with the route category, status, duration, mode, source and fallback cause. A Tone response can return HTTP 200 after its provider times out, so the cause is recorded separately from the HTTP status.
 
 **Verification.** The [local Worker tests](../../test/monitoring.worker.test.ts) exercised both kinds of failure with injected providers and checked the exact event fields. The [operator guide](../release.md#monitor-worker-requests) explains how to distinguish a policy limit from a provider failure.
+
+
+## 013 · 2026-11-21 · Hold the audience answer fixed
+
+**Brief (edited)** Add a reading of the whole message to Tone Simulator while preserving the selected audience's perspective. Compare the old and new experience with the same stored model responses.
+
+“Please call right away if the side door is locked” contains a timing cue and a condition. Tone now quotes those words together. A separate section still shows how the selected reader might take the message. Keeping the stored audience response fixed let us test the value of the extra explanation without making another model call.
+
+Across twelve fresh messages the evaluator preferred the added reading on six. On three completed model responses and one archived fallback, the comparison produced four ties. A Russian request with conditional timing exposed a limit: recognizing the condition did not mean the rules also understood its urgency. [Cases and results](../../eval/whole-message-tone/report.md)

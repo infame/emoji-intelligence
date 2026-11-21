@@ -11,7 +11,7 @@ A writer drafting a chat message, post or email wants to understand how an emoji
 | Emoji Explorer | Look up an emoji. | A catalog entry with its available localized name and keywords. An editorial card adds informal meanings, examples and alternatives when available. |
 | Context Checker | Paste a message containing emoji. | The emoji in context, possible ambiguity or sarcasm, and suggestions for keeping or replacing them. |
 | Emoji Composer | Supply text, a style (professional, casual, friendly or playful) and an intensity. | A version with emoji that preserves the original meaning. |
-| Tone Simulator | Examine the same message from different audiences’ perspectives. | Possible readings by colleagues, managers, clients and friends. |
+| Tone Simulator | Read the overall tone of a message, with or without emoji, and explore a selected audience’s perspective. | A wording-based reading with an excerpt when supported, followed by a possible reading for a colleague, manager, client or friend. |
 
 The owner’s release brief includes all four modes in a public interface without mandatory registration, backed by a tested API, model integration, monitoring and CI/CD. The intended portfolio artifacts are a live demo, an open repository, architecture decisions, a model evaluation report and an engineering case study. Performance, cost and quality claims require measurements.
 

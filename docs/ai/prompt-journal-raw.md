@@ -303,3 +303,27 @@ In the [cross-repository regression](../../test/proxy-wire.mjs), a real local Wo
 Both mounted Checker examples acknowledged the throwaway key with `v2` through the local portfolio image. Chromium and mobile WebKit passed the eight mounted browser checks. The tests used no live inference.
 
 The [public key](../../src/proxy-public-key.ts) is now pinned. The release smoke check ran locally against the default Worker export with that pin. An invalid assertion returned the expected Checker rules result without a verification acknowledgement. Valid proof of the production pair is checked through the mounted route after release.
+
+## 023 · 2026-11-21 · Read the whole message in Tone Simulator
+
+**Prompt**
+
+Implement additive whole-message tone analysis in Tone Simulator. A visitor can paste any supported message, including one without emoji, and get an overall reading with a concrete quote and its possible effect, or an honest statement when the wording is inconclusive. Keep the selected-audience perspective. Preserve the locale, original text, uncertainty, constraints, existing readings and API callers, source attribution, budget, privacy and fallback. Distinguish a plain statement about waiting for a reply from one that stresses the wait continues, in English and Russian. Include fresh cases involving hedging, polite requests, urgency and neutral or ambiguous wording. Avoid assuming intent or a work relationship.
+
+Consider a locally grounded reading alongside the previously evaluated model. If changing the prompt, compare it with the current prompt on matched synthetic cases within the free allowance. For a deterministic addition, compare the two product renderings using the same saved model answers and hold back fresh inputs for verification. Exercise the browser and API, including the mounted Tone page. Deliver the feature and evaluation together and preserve both entry points and the other modes.
+
+**Result**
+
+The [Tone response](../decisions.md#separate-the-overall-tone-from-the-selected-audience) now adds a locally grounded overall reading above the audience perspective. A plain waiting statement can read as a status update; drawing attention to the continued wait can sound like a reminder. The original message and audience readings stay intact. The feature works with either response language, without emoji and during model fallback.
+
+The [offline comparison](../../eval/whole-message-tone/report.md) submitted the same sixteen inputs through both interfaces, replaying the four historical Qwen outcomes and testing twelve fresh inputs with rules. The evaluator preferred six of the new results and judged ten ties. Exploratory tests found false urgency in reported, retracted and negated wording; independent checks confirmed the corrections. No live inference was used.
+
+## 024 · 2026-11-21 · Distinguish quantities and descriptions from timing requests
+
+**Prompt**
+
+Check English and Russian descriptions of a percentage change and a current state through the Tone API. A quantity alone does not establish a cutoff, and describing the present does not put time pressure on the reader. Preserve the deadline in “Please update the slides by 17:00.” Add regressions for these cases.
+
+**Result**
+
+A fresh local Worker built from `b491422` returned HTTP 200 on all five requests. The four descriptive messages received the localized inconclusive reading with no excerpt. The slide request retained an exact excerpt containing “by 17:00” and a reading about the cutoff. The existing rules already distinguished these inputs. Added [Worker regressions](../../test/overall-tone.worker.test.ts) for the exact messages and positive control. Type checking and all 49 Worker tests passed.

@@ -9,6 +9,7 @@ interface Analysis {
   occurrences: Array<{ original: string; start: number; end: number }>;
   readings: string[];
   variants: string[];
+  overall?: { source: "rules"; reading: string; quote?: string };
   notice?: string;
 }
 
@@ -130,10 +131,44 @@ test("Tone Simulator changes its visible reading when the same conditional messa
   await page.getByRole("combobox", { name: "Audience", exact: true }).selectOption({ label: "Friend" });
   const friend = await submit(page, "tone");
   expect(friend.original).toBe(draft);
+  expect(client.overall?.source).toBe("rules");
+  expect(friend.overall).toEqual(client.overall);
+  const audience = result.getByRole("region", { name: "How a friend might read it" });
+  await expect(audience.getByText("Rule-based suggestions", { exact: true })).toBeVisible();
+  await expect(audience.getByRole("listitem")).toHaveText(friend.readings);
   const different = friend.readings.filter(reading => !client.readings.includes(reading));
   expect(different.length).toBeGreaterThan(0);
   await expect(result.getByText(different[0], { exact: true })).toBeVisible();
   await expect(messageBox(page)).toHaveValue(draft);
+});
+
+test("Tone distinguishes a continuing wait from a plain statement and handles inconclusive text", async ({ page }) => {
+  await page.goto("/?mode=tone");
+  const result = resultRegion(page);
+  const overall = result.getByRole("region", { name: "Overall tone" });
+  const original = result.getByRole("region", { name: "Original message" }).getByRole("blockquote");
+  const readings: string[] = [];
+  for (const draft of ["I'm waiting for a reply.", "I'm still waiting for a reply."]) {
+    await messageBox(page).fill(draft);
+    const data = await submit(page, "tone");
+    expect(data).toMatchObject({ original: draft, occurrences: [], overall: { source: "rules" } });
+    const { quote, reading } = data.overall!;
+    expect(quote).toBeTruthy();
+    expect(draft).toContain(quote);
+    if (draft.includes("still")) expect(quote).toMatch(/still/i);
+    await expect(original).toHaveText(draft);
+    await expect(overall.locator("q")).toHaveText(quote!);
+    await expect(overall.getByText(reading, { exact: true })).toHaveAttribute("lang", "en");
+    await expect(overall.getByText("Local wording rules", { exact: true })).toBeVisible();
+    readings.push(reading);
+  }
+  expect(readings[0]).not.toBe(readings[1]);
+  await messageBox(page).fill("The archive box is under the stairs.");
+  const ambiguous = await submit(page, "tone");
+  expect(ambiguous.overall?.quote).toBeUndefined();
+  expect(ambiguous.overall?.reading).toMatch(/context|conversation|unclear|alone|open/i);
+  await expect(overall.locator("q")).toHaveCount(0);
+  await expect(overall).toContainText(ambiguous.overall!.reading);
 });
 
 test("a failed HTTP request keeps the draft available and a manual retry reaches the local Worker", async ({ page }) => {
