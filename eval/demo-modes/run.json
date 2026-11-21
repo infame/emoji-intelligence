@@ -1,0 +1,435 @@
+{
+  "planSha256": "bd6353b9037bab75984d9a7f786da79c95ba213a456a3b612cd46c51ec75b2bf",
+  "slots": [
+    {
+      "caseId": "c1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "087077a35a0a755cd6bc648ffa5448f232db00caee30ee40861ac4696cb303f5",
+      "reservedNeurons": 227,
+      "status": "received",
+      "at": "2026-11-21T00:06:00.400Z",
+      "observed": 851.681812286377,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"variants\": [\n    \"We can hold the samples through Thursday if the form arrives. \ud83d\udce6\",\n    \"We can hold the samples through Thursday if the form arrives. \ud83d\udccb\"\n  ]\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 181,
+        "output": 372,
+        "cached": 0
+      },
+      "latencyMs": 46298
+    },
+    {
+      "caseId": "c1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "b48610113bfb4e7bcecf260635ce049f3ba49272a8fb1611e0a804135010ed57",
+      "reservedNeurons": 27,
+      "status": "received",
+      "at": "2026-11-21T00:06:46.958Z",
+      "observed": 871.3272666931152,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 145,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 16795
+    },
+    {
+      "caseId": "t3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "888849b03762b8e197edd3e76aac5861818d6840ba5ce666c7c14c06ad04d4fa",
+      "reservedNeurons": 26,
+      "status": "received",
+      "at": "2026-11-21T00:07:04.034Z",
+      "observed": 871.3272666931152,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 126,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 13464
+    },
+    {
+      "caseId": "t3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "10a865641b2c97c00205535dd25415fad1642d668e6cfa4eb6c38a0f57c8e631",
+      "reservedNeurons": 225,
+      "status": "received",
+      "at": "2026-11-21T00:07:17.928Z",
+      "observed": 969.6590843200684,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0414\u043b\u044f \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440\u0430 \u0444\u0440\u0430\u0437\u0430 \u00ab\u041c\u043e\u0436\u043d\u043e \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043f\u043e\u0441\u043b\u0435 \u0441\u043e\u0433\u043b\u0430\u0441",
+      "finishReason": "length",
+      "usage": {
+        "input": 168,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 16439
+    },
+    {
+      "caseId": "k2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "892d26e1a5a28f179caf19f5a72f6611e7b4fa543e05606ea80f19da058be28a",
+      "reservedNeurons": 238,
+      "status": "received",
+      "at": "2026-11-21T00:07:34.614Z",
+      "observed": 1158.6681804656982,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"It can read as playful praise, with the upside-down face softening the compliment and making it sound light.\",\n    \"It could also sound sarcastic or backhanded, especially if the handoff was not actually smooth or if the relationship is not close.\",\n    \"Without more context, it is ambiguous: the wording is positive, but the emoji adds a teasing or deadpan tone.\"\n  ],\n  \"rewrite\": \"Another excellent handoff\u2014thanks.\"\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 235,
+        "output": 339,
+        "cached": 0
+      },
+      "latencyMs": 9527
+    },
+    {
+      "caseId": "k2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "82c1008535b890a1f996c3178ec3d46c745abd8b852de9a433d75830bf6a7f72",
+      "reservedNeurons": 29,
+      "status": "received",
+      "at": "2026-11-21T00:07:44.383Z",
+      "observed": 1158.6681804656982,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 197,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 17297
+    },
+    {
+      "caseId": "c4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "64c55b0e5cc12ddb8f4f2012211bcd5c5129adf60d83254f7efb5758784dd1cd",
+      "reservedNeurons": 27,
+      "status": "received",
+      "at": "2026-11-21T00:08:01.948Z",
+      "observed": 1158.6681804656982,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 149,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 15903
+    },
+    {
+      "caseId": "c4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "45a5d653452fe699b26587b21a12dbdf6b501d57440485ad1d2e3047d30d42d6",
+      "reservedNeurons": 229,
+      "status": "received",
+      "at": "2026-11-21T00:08:18.074Z",
+      "observed": 1158.6681804656982,
+      "httpStatus": 200,
+      "content": null,
+      "finishReason": "length",
+      "usage": {
+        "input": 184,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 45089
+    },
+    {
+      "caseId": "t1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "7650edf733990d99bc31686288f1d23ab30197f0fcbe0d912d5764b9f33c3801",
+      "reservedNeurons": 223,
+      "status": "received",
+      "at": "2026-11-21T00:09:03.441Z",
+      "observed": 1612.9499816894531,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"A client might read 'I saw your proposed deadline.' as a neutral acknowledgment that the deadline has been noticed, with the period making it sound brief and matter-of-fact rather than an explicit approval or rejection.\",\n    \"The \ud83d\ude42 emoji could soften the message and make it seem friendly, but because it is ambiguous, the client may still be uncertain whether the deadline is accepted, needs discussion, or is being gently flagged.\"\n  ]\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 165,
+        "output": 398,
+        "cached": 0
+      },
+      "latencyMs": 25797
+    },
+    {
+      "caseId": "t1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "65e01b8953224e2f5ba648fc15d5ea62ae728eba0b68037792ed9d2a5cce0062",
+      "reservedNeurons": 26,
+      "status": "received",
+      "at": "2026-11-21T00:09:29.669Z",
+      "observed": 1612.9499816894531,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 126,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 15136
+    },
+    {
+      "caseId": "k3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "6c5982920b9dc625c7b619bcef3e38d3aa7189881d7d3ed64feb18a0628a6088",
+      "reservedNeurons": 29,
+      "status": "received",
+      "at": "2026-11-21T00:09:45.029Z",
+      "observed": 1612.9499816894531,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 197,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 17408
+    },
+    {
+      "caseId": "k3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "f08f1b4e60551ba60100d645ec9cd57d4aa32785e5514c2732ddbef3150863fc",
+      "reservedNeurons": 238,
+      "status": "received",
+      "at": "2026-11-21T00:10:02.682Z",
+      "observed": 1651.0045280456543,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u043a\u0430\u043a \u0441\u043f\u043e\u043a\u043e\u0439\u043d\u043e\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435: \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0438\u043b\u0438\u0441\u044c \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u0442\u044c \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438.\",\n    \"\u042d\u043c\u043e\u0434\u0437\u0438 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u043b\u0451\u0433\u043a\u0438\u0439 \u043f\u043e\u0437\u0438\u0442\u0438\u0432\u043d\u044b\u0439 \u0438\u043b\u0438 \u0434\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u044b\u0439 \u043e\u0442\u0442\u0435\u043d\u043e\u043a, \u043d\u043e \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442 \u0441\u0443\u0442\u044c.\",\n    \"\u0414\u043b\u044f \u0440\u0443\u043a\u043e\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f \u044d\u0442\u043e \u043c\u043e\u0436\u0435\u0442 \u0432\u044b\u0433\u043b\u044f\u0434\u0435\u0442\u044c \u043a\u0430\u043a \u043a\u0440\u0430\u0442\u043a\u0438\u0439 \u0441\u0442\u0430\u0442\u0443\u0441 \u0431\u0435\u0437 \u043b\u0438\u0448\u043d\u0438\u0445 \u0434\u0435\u0442\u0430\u043b\u0435\u0439.\"\n  ],\n  \"rewrite\": \"\u041f\u043e\u0434\u043f\u0438\u0448\u0435\u043c \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438.\"\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 234,
+        "output": 329,
+        "cached": 0
+      },
+      "latencyMs": 24591
+    },
+    {
+      "caseId": "c2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "da7b6f0901443864c46c2df9c1ce517b001797db099eef17ed92cc40d7451c35",
+      "reservedNeurons": 227,
+      "status": "received",
+      "at": "2026-11-21T00:10:27.831Z",
+      "observed": 1651.0045280456543,
+      "httpStatus": 200,
+      "content": null,
+      "finishReason": "length",
+      "usage": {
+        "input": 187,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 37006
+    },
+    {
+      "caseId": "c2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "6151b4ea21f9d97f19716dac0fb14cbafe8e90021d10f3473654a1024cd4d8fd",
+      "reservedNeurons": 27,
+      "status": "received",
+      "at": "2026-11-21T00:11:05.163Z",
+      "observed": 1844.7136039733887,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 150,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 20205
+    },
+    {
+      "caseId": "t4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "364883cbc2f8cd5aaf35662232e0364c2b59f640e1de8fc6c8582918419d23e3",
+      "reservedNeurons": 26,
+      "status": "received",
+      "at": "2026-11-21T00:11:26.092Z",
+      "observed": 1844.7136039733887,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 125,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 24705
+    },
+    {
+      "caseId": "t4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "362c651ac390fbeb774fb145a21f00acc63f8c400111b8bc8c9435b29c9d3198",
+      "reservedNeurons": 223,
+      "status": "received",
+      "at": "2026-11-21T00:11:51.085Z",
+      "observed": 1844.7136039733887,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"\u041a\u043e\u043b\u043b\u0435\u0433\u0430 \u043c\u043e\u0436\u0435\u0442 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u044f\u0442\u044c \u00ab\u041f\u043e\u043d\u044f\u0442\u043d\u043e.\u00bb \u043a\u0430\u043a \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435, \u0430 \u0442\u043e\u0447\u043a\u0430 \u043f\u043e\u0441\u043b\u0435 \u0441\u043b\u043e\u0432\u0430 \u043c\u043e\u0436\u0435\u0442 \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0441\u0443\u0445\u043e\u0441\u0442\u0438 \u0438\u043b\u0438 \u0444\u043e\u0440\u043c\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u0438; \ud83d\ude42 \u0441\u043c\u044f\u0433\u0447\u0430\u0435\u0442, \u043d\u043e \u043d\u0435 \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u0440\u0443\u0435\u0442 \u0434\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u0438\u044f.\",\n    \"\u0414\u043b\u044f \u043a\u043e\u043b\u043b\u0435\u0433\u0438 \u0441\u043e\u0447\u0435\u0442\u0430\u043d\u0438\u0435 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u00ab\u041f\u043e\u043d\u044f\u0442\u043d\u043e\u00bb \u0441 \u0442\u043e\u0447\u043a\u043e\u0439 \u0438 \u0441\u043c\u0430\u0439\u043b\u0438\u043a\u043e\u043c \u043c\u043e\u0436\u0435\u0442 \u0432\u044b\u0433\u043b\u044f\u0434\u0435\u0442\u044c \u043a\u0430\u043a \u0432\u0435\u0436\u043b\u0438\u0432\u043e\u0435, \u043d\u043e \u0441\u0434\u0435\u0440\u0436\u0430\u043d\u043d\u043e\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435; \u0432\u0430\u0436\u043d\u043e, \u0447\u0442\u043e \u0441\u043c\u0430\u0439\u043b\u0438\u043a \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d \u043a\u0430\u043a \u043f\u043e\u043f\u044b\u0442\u043a\u0430 \u0441\u043c\u044f\u0433\u0447\u0438\u0442\u044c, \u043d\u043e \u0431\u0435\u0437 \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u0430 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043d\u0435\u043e\u0434\u043d\u043e\u0437\u043d\u0430\u0447\u043d\u044b\u043c.\"\n  ]\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 165,
+        "output": 464,
+        "cached": 0
+      },
+      "latencyMs": 9638
+    },
+    {
+      "caseId": "k1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "46e3d77aa2bd7418f8f21d94230f666130be1f93069b3358ba12eb965249f0ce",
+      "reservedNeurons": 238,
+      "status": "timeout",
+      "at": "2026-11-21T00:12:01.016Z",
+      "observed": 1844.7136039733887,
+      "latencyMs": 60005
+    },
+    {
+      "caseId": "k1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "2e6369a25b91642eb2c56bec66eadbe351c96d4abb3112fef0175f0f18b5826e",
+      "reservedNeurons": 29,
+      "status": "received",
+      "at": "2026-11-21T00:13:02.029Z",
+      "observed": 2110.372688293457,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 198,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 17092
+    },
+    {
+      "caseId": "c3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "cb4957e53fb3dbc718de94d36cc2a6f780504460197c0591c455cf22f175b370",
+      "reservedNeurons": 27,
+      "status": "timeout",
+      "at": "2026-11-21T00:13:19.672Z",
+      "observed": 2322.795400619507,
+      "latencyMs": 60002
+    },
+    {
+      "caseId": "c3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "445bd4818ca94aa48c1d9a7f7c8e743262537cbf40a5be2829b75d625b1df7a8",
+      "reservedNeurons": 229,
+      "status": "received",
+      "at": "2026-11-21T00:18:03.576Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": null,
+      "finishReason": "length",
+      "usage": {
+        "input": 186,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 19581
+    },
+    {
+      "caseId": "t2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "713c59e695d2dda5e8186b865f38245ebc07dd08c6da711158a04383aa1feecf",
+      "reservedNeurons": 223,
+      "status": "received",
+      "at": "2026-11-21T00:18:23.619Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"A friend might read quiet and the upside-down face emoji as a light, self-aware way to say the launch was low-key or anticlimactic, not necessarily bad; the lack of a period and the emoji make it feel casual and open to teasing.\",\n    \"The same friend might also hear quiet as a subtle complaint that the launch lacked excitement or attention, with the upside-down face cue signaling irony or mild disappointment rather than anger; this remains uncertain without more context.\"\n  ]\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 166,
+        "output": 627,
+        "cached": 0
+      },
+      "latencyMs": 17437
+    },
+    {
+      "caseId": "t2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "3dcc4308fafd259a0050dfd563fdbea77660ac4ccda15ab37fce3245a04773d8",
+      "reservedNeurons": 26,
+      "status": "received",
+      "at": "2026-11-21T00:18:41.284Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 126,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 13643
+    },
+    {
+      "caseId": "k4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "requestHash": "279776277a1c9102578281687e213c02c8a023e9efa67e1415249dbd7ec687c7",
+      "reservedNeurons": 29,
+      "status": "received",
+      "at": "2026-11-21T00:18:55.130Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 195,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 15108
+    },
+    {
+      "caseId": "k4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "requestHash": "1863d67c0288e7d31b2eb32c448e5afa87996fc6a3866f1fc654de16d83f6aab",
+      "reservedNeurons": 238,
+      "status": "received",
+      "at": "2026-11-21T00:19:10.461Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0414\u0440\u0443\u0436\u0435\u0441\u043a\u043e\u0435 \u0443\u0434\u0438\u0432\u043b\u0435\u043d\u0438\u0435: \u00ab\u041e\u0433\u043e, \u043a\u0430\u043a \u0431\u044b\u0441\u0442\u0440\u043e!\u00bb\",\n    \"\u0418\u0440\u043e\u043d\u0438\u0447\u043d\u0430\u044f \u0438\u043b\u0438 \u0448\u0443\u0442\u043b\u0438\u0432\u0430\u044f \u0440\u0435\u0430\u043a\u0446\u0438\u044f \u043d\u0430 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c\",\n    \"\u041b\u0451\u0433\u043a\u043e\u0435 \u043d\u0435\u0434\u043e\u0443\u043c\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0441\u0430\u0440\u043a\u0430\u0437\u043c, \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e \u0435\u0441\u043b\u0438 \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u044f \u0431\u044b\u043b\u0430 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e\u0439\"\n  ],\n  \"rewrite\": \"\u041e\u0433\u043e, \u043a\u0430\u043a \u0431\u044b\u0441\u0442\u0440\u043e!\"\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 233,
+        "output": 311,
+        "cached": 0
+      },
+      "latencyMs": 8787
+    }
+  ],
+  "blockCheck": {
+    "at": "2026-11-21T00:05:59.986Z",
+    "accountNeurons": 851.681812286377,
+    "accountFloor": 3053.681812286377,
+    "projection": 6139.681812286377
+  },
+  "resumeChecks": [
+    {
+      "at": "2026-11-21T00:18:03.196Z",
+      "accountNeurons": 2502.5999393463135,
+      "accountFloor": 7045.5999393463135,
+      "projection": 7790.5999393463135
+    }
+  ]
+}

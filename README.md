@@ -1,8 +1,10 @@
 # Emoji Intelligence
 
-An emoji can change how a short message lands. Emoji Intelligence is a planned public web app for people who want to check how a message might sound before sending it. The product brief calls for four modes and access without a required account.
+An emoji can change how a short message lands. Emoji Intelligence helps a writer explore emoji, check how a message might sound, add emoji to a draft, and compare how different readers might interpret it. The four tools share a browser interface and require no account.
 
-## Run Emoji Explorer locally
+[Open the public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/).
+
+## Run the demo locally
 
 With Node.js 24 and npm, build the React interface and start the local Worker:
 
@@ -14,6 +16,14 @@ npm run dev -- --port 8787
 Open [Emoji Explorer on localhost](http://127.0.0.1:8787). Search for `beacon` and choose **lighthouse** from the two results. Its CLDR name and keywords appear alongside a separately written usage note. Try the upside-down face for another note, or **police car light** for a catalog-only entry. An unmatched query shows an empty state. Clearing the field returns to the examples without loading the full catalog.
 
 The browser uses English catalog fields. The HTTP API also accepts `locale=ru`. Both use the bundled release data and make zero model calls. Restart the command after editing the frontend to build and serve the updated assets.
+
+## Try the writing tools
+
+Select **Context Checker**, paste a sentence containing an emoji, and analyze it. The result keeps the original text and highlights the matched sequences. A message with no emoji skips inference.
+
+In **Composer**, enter a draft with a concrete condition, such as “Bring two folders to Room 17 after nine.” Change the style and density, generate the variants and copy the one you prefer. In **Tone Simulator**, compare possible readings of the same draft for a client and a friend. Changing tools keeps the draft in browser memory until the page reloads.
+
+The result labels its source. On the public demo, Tone Simulator uses Qwen within a daily allowance of 1,000 Neurons. Context Checker, Composer and the default local configuration use rules. The [release check](eval/demo-modes/report.md) records which candidates were tested and which qualified. Quota or provider failure leaves the original and rule-based suggestions available. Submitting a message to a model-enabled mode sends it to Cloudflare Workers AI. The application does not write drafts to server storage.
 
 ## Try the HTTP API
 

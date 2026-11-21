@@ -197,3 +197,13 @@ Compare prompts within each model. Count all attempts. Report how many answers f
 The [protocol](../../eval/context-checker/prompt-length/protocol.md), eight fresh cases, order and length instruction were frozen in `ab5c771`. The full reservation of 4,404 Neurons exceeded the remaining daily headroom. Two balanced blocks of 16 ran across the UTC reset; the budget check deferred the second block intact. All 32 [attempts](../../eval/context-checker/prompt-length/run.json) were recorded in `6cab635`. There were 12 normal stops with valid JSON, 19 length-limited invalid answers and one timeout.
 
 One bilingual AI judge [screened all 12 valid answers](../../eval/context-checker/prompt-length/ratings.json) blind to model and prompt. Qwen improved from 5/8 to 7/8 schema-valid answers with the concise instruction, but usable answers fell from 5/8 to 4/8. No hard case gained a usable answer. One ordinary bread instruction acquired an unsupported readiness threshold. Gemma produced no valid answers with either prompt. Neither model qualified for adoption. The [report](../../eval/context-checker/prompt-length/report.md) gives the paired transitions, client latency, token coverage and estimated cost. Reproduce it with `node eval/context-checker/prompt-length/analyze.mjs summary`.
+
+## 015 · 2026-11-20 · A public demo with four working modes
+
+**Prompt**
+
+Deliver a public Emoji Intelligence demo today with all four modes in the specification. A visitor should be able to enter their own message. Preserve the Explorer, add Context Checker, Composer and Tone Simulator, and compare candidates before enabling live inference. Keep the original text visible and let visitors distinguish a model answer from a rule-based suggestion. Verify the desktop and mobile browser journeys and the public Worker.
+
+**Result**
+
+The four-mode interface and Worker passed local checks. Twelve Node tests, 27 local Worker tests and 20 browser tests passed. The [public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/) passed anonymous Chromium and WebKit smoke checks in all four modes. The first release identifies deterministic suggestions as rule-based. The [release check](../../eval/demo-modes/report.md) qualified Qwen for Tone Simulator. An anonymous browser received a real model answer after deployment.
