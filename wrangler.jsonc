@@ -13,7 +13,7 @@
     "public": {
       "name": "emoji-intelligence",
       "ai": { "binding": "AI" },
-      "vars": { "AI_MODES": "", "AI_DAILY_NEURONS": "0" },
+      "vars": { "AI_MODES": "tone", "AI_TONE_MODEL": "@cf/qwen/qwen3.8-27b", "AI_DAILY_NEURONS": "1000" },
       "durable_objects": { "bindings": [{ "name": "ANALYSIS_BUDGET", "class_name": "AnalysisBudget" }] }
     }
   },
