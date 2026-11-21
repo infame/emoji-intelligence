@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRight, ClipboardPaste, LoaderCircle } from "lucide-react";
 import type { AnalysisResult as Analysis } from "../analysis-rules";
@@ -130,6 +130,14 @@ function AnalysisResult({ data, language, audience }: { data: Analysis; language
   );
 }
 
+type EditSide = "before" | "after";
+type InsertedEdit = {
+  before: { text: string; start: number; end: number };
+  after: { text: string; start: number; end: number };
+  side: EditSide;
+  pending?: EditSide;
+};
+
 type WritingToolProps = {
   mode: WritingMode;
   text: string;
@@ -148,6 +156,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
   const pendingPaste = useRef<symbol | null>(null);
   const [pasteNotice, setPasteNotice] = useState("");
   const editor = useRef<HTMLTextAreaElement>(null);
+  const lastInsert = useRef<InsertedEdit | null>(null);
   const output = useRef<HTMLDivElement>(null);
   useEffect(() => () => {
     inFlight.current?.abort();
@@ -173,6 +182,29 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
     onTextChange(value);
   }
 
+  function handleDraftInput(event: ChangeEvent<HTMLTextAreaElement>) {
+    const field = event.currentTarget;
+    const edit = lastInsert.current;
+    const type = (event.nativeEvent as InputEvent).inputType;
+    const side = type === "historyUndo" ? "before" : type === "historyRedo" ? "after" : undefined;
+    changeText(field.value);
+    if (!edit || !side || (edit.side === side && edit.pending !== side)) {
+      lastInsert.current = null;
+      return;
+    }
+    // WebKit can undo adjacent typing and a picker/paste replacement in the same transaction.
+    // Let its history run first, then restore the single edit the visitor asked to undo or redo.
+    edit.side = edit.pending = side;
+    requestAnimationFrame(() => {
+      if (lastInsert.current !== edit || edit.pending !== side || editor.current !== field) return;
+      delete edit.pending;
+      const target = edit[side];
+      if (field.value === target.text) return;
+      flushSync(() => changeText(target.text));
+      field.setSelectionRange(target.start, target.end);
+    });
+  }
+
   function insertAtSelection(value: string) {
     const field = editor.current;
     if (!field) return;
@@ -181,14 +213,23 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
     const edited = text.slice(0, start) + value + text.slice(end);
     field.focus();
     field.setSelectionRange(start, end);
-    // A native edit keeps replacement, undo and redo together in the textarea's editing history.
+    // A native edit keeps replacement, undo and redo in the textarea's editing history.
+    let inserted = false;
     try {
-      if (document.execCommand("insertText", false, value) && field.value === edited) return;
+      inserted = document.execCommand("insertText", false, value) && field.value === edited;
     } catch {
       // Browsers without insertText can still replace the exact selection.
     }
-    flushSync(() => changeText(edited));
-    field.setSelectionRange(start + value.length, start + value.length);
+    const caret = start + value.length;
+    if (!inserted) {
+      flushSync(() => changeText(edited));
+      field.setSelectionRange(caret, caret);
+    }
+    lastInsert.current = {
+      before: { text, start, end },
+      after: { text: edited, start: caret, end: caret },
+      side: "after",
+    };
   }
 
   async function pasteDraft() {
@@ -257,6 +298,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
   }
 
   function useExample() {
+    lastInsert.current = null;
     changeText(tool.example);
     editor.current?.focus();
   }
@@ -279,7 +321,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
               event.preventDefault();
               event.currentTarget.form?.requestSubmit();
             }}
-            placeholder="Type or paste your message…" onChange={(event) => changeText(event.currentTarget.value)} />
+            placeholder="Type or paste your message…" onChange={handleDraftInput} />
           <div className="draft-tools">
             <div className="draft-input-actions">
               <EmojiInsert onPick={insertAtSelection} />

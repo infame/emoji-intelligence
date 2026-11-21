@@ -49,3 +49,28 @@ test("clipboard denial leaves the complete requested text selected for copying",
   expect(await manual.evaluate((element: HTMLTextAreaElement) =>
     element.value.slice(element.selectionStart, element.selectionEnd))).toBe("Okay");
 });
+
+test("a delayed clipboard rejection does not copy after the user leaves the result", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+      writeText: () => new Promise((_resolve, reject) => {
+        window.addEventListener("deny-copy", () => reject(new Error("Denied")), { once: true });
+      }),
+    } });
+    document.execCommand = () => {
+      document.documentElement.dataset.staleCopy = "yes";
+      return false;
+    };
+  });
+  await page.goto("/?mode=checker");
+  const message = page.getByRole("textbox", { name: "Message", exact: true });
+  await message.fill("Okay \u{1f642}");
+  await message.press("Enter");
+  await tap(page.getByRole("button", { name: "Copy variant 1" }));
+  await tap(page.getByRole("link", { name: "Composer", exact: true }));
+  await message.fill("New draft");
+  await page.evaluate(() => { window.dispatchEvent(new Event("deny-copy")); });
+  await expect(message).toBeFocused();
+  await expect(message).toHaveValue("New draft");
+  expect(await page.locator("html").getAttribute("data-stale-copy")).toBeNull();
+});
