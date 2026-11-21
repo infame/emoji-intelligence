@@ -190,4 +190,4 @@ Deliver a public Emoji Intelligence demo today with all four modes in the specif
 
 **Result**
 
-The four-mode interface and Worker passed local checks. Twelve Node tests, 27 local Worker tests and 20 browser tests passed. The [public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/) passed anonymous Chromium and WebKit smoke checks in all four modes. The first release identifies deterministic suggestions as rule-based. The [release protocol](../../eval/demo-modes/protocol.md) defines the separate model screen.
+The four-mode interface and Worker passed local checks. Twelve Node tests, 27 local Worker tests and 20 browser tests passed. The [public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/) passed anonymous Chromium and WebKit smoke checks in all four modes. The first release identifies deterministic suggestions as rule-based. The [release check](../../eval/demo-modes/report.md) qualified Qwen for Tone Simulator. An anonymous browser received a real model answer after deployment.

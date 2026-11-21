@@ -23,7 +23,7 @@ Select **Context Checker**, paste a sentence containing an emoji, and analyze it
 
 In **Composer**, enter a draft with a concrete condition, such as “Bring two folders to Room 17 after nine.” Change the style and density, generate the variants and copy the one you prefer. In **Tone Simulator**, compare possible readings of the same draft for a client and a friend. Changing tools keeps the draft in browser memory until the page reloads.
 
-The result labels its source. The local configuration uses rules. On a deployed Worker, each mode can enable a separately evaluated model. Quota or provider failure leaves the original and rule-based suggestions available. Submitting a message to a model-enabled mode sends it to Cloudflare Workers AI. The application does not write drafts to server storage.
+The result labels its source. On the public demo, Tone Simulator uses Qwen within a daily allowance of 1,000 Neurons. Context Checker, Composer and the default local configuration use rules. The [release check](eval/demo-modes/report.md) records which candidates were tested and which qualified. Quota or provider failure leaves the original and rule-based suggestions available. Submitting a message to a model-enabled mode sends it to Cloudflare Workers AI. The application does not write drafts to server storage.
 
 ## Try the HTTP API
 
