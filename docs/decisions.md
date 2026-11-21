@@ -123,3 +123,12 @@ The proposed benchmark covers 100–200 messages across both catalog locales, in
 ## Development workflow
 
 I defined the four modes and the boundary between catalog logic and model interpretation in the project brief. I work through engineering choices before handing a decision or an open question to the implementation agent. The journal records that brief, what the agent contributed and what was checked. I review each step.
+
+
+## Separate the overall tone from the selected audience
+
+Tone Simulator first offers a reading of the wording itself, then shows how the selected audience might read the message. The Worker looks for evidence anywhere in the original English or Russian text, independently of the chosen response language. A supported cue produces a verbatim excerpt and a possible effect. If the supported cues do not justify a reading, the response says so. The rules do not need an emoji.
+
+A successful Tone response adds `overall`, with `source: "rules"`, a localized `reading`, and an optional `quote` from `original`. This field is independent of `audience`. The existing `readings` and top-level `source` still describe the audience result. The same overall reading accompanies a model answer, a rules-only answer or a model fallback. Checker and Composer keep their original response shapes.
+
+Keeping the existing audience prompt preserves its evaluated behavior and adds no model calls, token budget or new logging fields. The trade-off is coverage: the local rules recognize a limited set of English and Russian cues. The [offline product comparison](../eval/whole-message-tone/report.md) replays stored model answers in both interfaces and checks fresh messages without an inference request.

@@ -54,3 +54,8 @@ The release target is `https://infame.dev/emoji`. The existing Fly portfolio pro
 The [mounted browser suite](../e2e/mounted.browser.ts) passed locally in Chromium and mobile WebKit through a production build of the portfolio and a local Worker with inference disabled. It opens a catalog record, submits drafts to each writing tool, refreshes, and follows the engineering links. The shared daily reservation limit stays at 1,000 Neurons. Fly signs a short-lived request with Ed25519. The Worker verifies the daily client identifier with its bundled public key before model admission. Mounted requests with unavailable identity or verification return labeled rules. Requests from the same client IP share three reservations per minute across the portfolio and direct Worker. To reproduce the reservation checks with Node 24, run `node test/proxy-wire.mjs /path/to/matching/portfolio-checkout` from this repository after `npm ci`. The check uses a local Worker and Durable Object with a stub model.
 
 Keep the direct demo link until the mounted application passes external HTTPS checks after both releases.
+
+
+### Whole-message Tone Simulator
+
+The local implementation at `/?mode=tone` and `/emoji?mode=tone` shows a wording-based overall reading above the audience perspective. English and Russian explanations can quote either input language. The original message stays visible and editable. The [response contract](decisions.md#separate-the-overall-tone-from-the-selected-audience) and [offline evaluation](../eval/whole-message-tone/report.md) cover the addition and its limits.

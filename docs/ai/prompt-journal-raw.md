@@ -314,4 +314,6 @@ Consider a locally grounded reading alongside the previously evaluated model. If
 
 **Result**
 
-Pending.
+The [Tone response](../decisions.md#separate-the-overall-tone-from-the-selected-audience) now adds a locally grounded overall reading above the audience perspective. A plain waiting statement can read as a status update; drawing attention to the continued wait can sound like a reminder. The original message and audience readings stay intact. The feature works with either response language, without emoji and during model fallback.
+
+The [offline comparison](../../eval/whole-message-tone/report.md) submitted the same sixteen inputs through both interfaces, replaying the four historical Qwen outcomes and testing twelve fresh inputs with rules. The evaluator preferred six of the new results and judged ten ties. Exploratory tests found false urgency in reported, retracted and negated wording; independent checks confirmed the corrections. No live inference was used.
