@@ -33,6 +33,31 @@ describe("the whole-message reading in the public Tone response", () => {
     expect(result.overall?.reading).toMatch(/condition/i);
   });
 
+  it("leaves changes in quantity and descriptions of the present open in both languages", async () => {
+    const descriptions = [
+      ["The build got faster by 20 percent.", "en"],
+      ["\u041f\u0440\u0438\u0431\u044b\u043b\u044c \u0432\u044b\u0440\u043e\u0441\u043b\u0430 \u0434\u043e 20 \u043f\u0440\u043e\u0446\u0435\u043d\u0442\u043e\u0432.", "ru"],
+      ["I am in a meeting right now.", "en"],
+      ["\u041f\u0440\u044f\u043c\u043e \u0441\u0435\u0439\u0447\u0430\u0441 \u0443 \u043d\u0430\u0441 \u0441\u043e\u043b\u043d\u0435\u0447\u043d\u043e.", "ru"],
+    ] as const;
+    const inconclusive = {
+      en: "The wording alone leaves the tone open.",
+      ru: "\u041f\u043e \u043e\u0434\u043d\u043e\u0439 \u0444\u043e\u0440\u043c\u0443\u043b\u0438\u0440\u043e\u0432\u043a\u0435 \u0442\u0440\u0443\u0434\u043d\u043e \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u0442\u044c \u0442\u043e\u043d.",
+    };
+    for (const [text, locale] of descriptions) {
+      const { overall } = await post(text, locale);
+      expect(overall).toMatchObject({ source: "rules", reading: expect.stringContaining(inconclusive[locale]) });
+      expect(overall).not.toHaveProperty("quote");
+    }
+  });
+
+  it("grounds a deadline in the explicit clock time of a request", async () => {
+    const { overall } = await post("Please update the slides by 17:00.");
+    expect(overall?.source).toBe("rules");
+    expect(overall?.quote).toContain("by 17:00");
+    expect(overall?.reading).toContain("cutoff");
+  });
+
   it("does not read quoted or negated wording as the writer's urgency", async () => {
     for (const text of ['The label says "urgent".', "I never said it was urgent.", "The voltage increased by 2.",
       "They wrote: reply immediately.", "Urgent is the title of the novel.", "An urgent care center opened."]) {

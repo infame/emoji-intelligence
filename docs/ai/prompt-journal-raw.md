@@ -317,3 +317,13 @@ Consider a locally grounded reading alongside the previously evaluated model. If
 The [Tone response](../decisions.md#separate-the-overall-tone-from-the-selected-audience) now adds a locally grounded overall reading above the audience perspective. A plain waiting statement can read as a status update; drawing attention to the continued wait can sound like a reminder. The original message and audience readings stay intact. The feature works with either response language, without emoji and during model fallback.
 
 The [offline comparison](../../eval/whole-message-tone/report.md) submitted the same sixteen inputs through both interfaces, replaying the four historical Qwen outcomes and testing twelve fresh inputs with rules. The evaluator preferred six of the new results and judged ten ties. Exploratory tests found false urgency in reported, retracted and negated wording; independent checks confirmed the corrections. No live inference was used.
+
+## 024 · 2026-11-21 · Distinguish quantities and descriptions from timing requests
+
+**Prompt**
+
+Check English and Russian descriptions of a percentage change and a current state through the Tone API. A quantity alone does not establish a cutoff, and describing the present does not put time pressure on the reader. Preserve the deadline in “Please update the slides by 17:00.” Add regressions for these cases.
+
+**Result**
+
+A fresh local Worker built from `b491422` returned HTTP 200 on all five requests. The four descriptive messages received the localized inconclusive reading with no excerpt. The slide request retained an exact excerpt containing “by 17:00” and a reading about the cutoff. The existing rules already distinguished these inputs. Added [Worker regressions](../../test/overall-tone.worker.test.ts) for the exact messages and positive control. Type checking and all 49 Worker tests passed.
