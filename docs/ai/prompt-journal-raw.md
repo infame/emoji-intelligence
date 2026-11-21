@@ -259,3 +259,17 @@ Use the active portfolio image as the baseline for the mounted demo. Its Next.js
 A local candidate inherits the nine filesystem layers of the deployed portfolio image and adds the mount handler outside the Next application directory. The original and candidate had the same Next build ID and the same application files, ownership, modes and symlink targets.
 
 The retired resource returned HTTP 410. The homepage, projects index and four project pages returned HTTP 200. Status, content type and response bytes matched across the original container, candidate and active public site. The [mounted browser checks](../../e2e/mounted.browser.ts) passed in Chromium and mobile WebKit against the candidate and a local Worker with inference disabled. The ordinary portfolio source build also passed.
+
+## 020 · 2026-11-21 · Verify the client limit across the portfolio proxy
+
+**Prompt**
+
+Check how the three-per-minute reservation limit identifies clients behind the portfolio proxy and at the direct Worker entry. Preserve the shared 1,000-Neuron daily cap. Assess what would be needed to distinguish visitors behind one egress address without accepting browser-provided forwarding headers, including the effect on the exact-binding release checks.
+
+**Result**
+
+The Worker keys the minute limit by the address that connects to Cloudflare. Two read-only edge probes from the running portfolio machine observed the same address, distinct from a direct probe. No addresses were recorded. [Cloudflare header reference](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip)
+
+A local test composed the portfolio proxy, Worker handler and real Durable Object with simulated edge addresses and a stub model. With a 222-Neuron reservation per draft, visitor A received three admissions through Fly. Visitor B's first request through the same egress received the rate fallback. B's direct request was admitted. The next direct and mounted requests both received the budget fallback: four admissions had reserved 888 of 1,000 Neurons. The proxy discarded forwarding headers. No live inference ran.
+
+Preserving separate IP limits behind the proxy would require a trusted assertion from Fly. A Fly-held signing key and a public verification key shipped with the Worker could preserve the existing binding set. A Worker-side secret binding would require an explicit migration of the [five-binding release guard](../../scripts/release-checks.mjs). No runtime configuration changed.
