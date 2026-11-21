@@ -1,0 +1,5 @@
+.clipboard-action { min-width: 0; max-width: 100%; }
+.clipboard-action button { min-height: 44px; }
+.clipboard-transfer { position: fixed; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; opacity: 0; font-size: 16px; pointer-events: none; }
+.clipboard-manual { max-width: 20rem; font-size: .85rem; }
+.clipboard-manual textarea { display: block; width: 100%; min-width: 0; margin: .3rem 0; padding: .35rem; border: 1px solid var(--line); font-size: 16px; }

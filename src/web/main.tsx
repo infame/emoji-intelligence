@@ -13,6 +13,8 @@ import {
 import { AppShell } from "./app-shell";
 import { Button } from "./components/ui/button";
 import type { Entry } from "./catalog-entry";
+import { CopyButton } from "./copy-button";
+import { lookup, searchCatalog } from "./catalog-search";
 import { SearchResults } from "./search-results";
 import { usageNotes } from "./editorial";
 import "@fontsource-variable/dm-sans/wght.css";
@@ -26,12 +28,6 @@ type Lookup<T> =
   | { state: "loading" }
   | { state: "ready"; data: T }
   | { state: "error" };
-
-async function lookup<T>(url: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
-  return response.json() as Promise<T>;
-}
 
 function codepoints(id: string) {
   return id
@@ -110,6 +106,9 @@ function Detail({ entry, onRelated }: { entry: Entry; onRelated: (id: string) =>
           <span className="eyebrow">Catalog entry</span>
           <h2>{entry.name}</h2>
           <span className="code">{codepoints(entry.id)}</span>
+          <div className="entry-copy-action">
+            <CopyButton value={entry.emoji} label={`Copy ${entry.name} emoji`} text="Copy emoji" />
+          </div>
         </div>
       </div>
       <section className="catalog-fields">
@@ -165,6 +164,7 @@ function Explorer() {
   const searchAbort = useRef<AbortController | undefined>(undefined);
   const entryAbort = useRef<AbortController | undefined>(undefined);
   const input = useRef<HTMLInputElement>(null);
+  const privateQuery = useRef(false);
   const detailPanel = useRef<HTMLDivElement>(null);
   const focusDetailOnOpen = useRef(false);
   const resultsPanel = useRef<HTMLElement>(null);
@@ -187,8 +187,8 @@ function Explorer() {
     }
   }, [detail]);
 
-  useEffect(() => {
-    if (focusResults.current && (results.state === "ready" || results.state === "error")) {
+  useLayoutEffect(() => {
+    if (focusResults.current && resultsPanel.current) {
       resultsPanel.current?.focus();
       focusResults.current = false;
     }
@@ -201,6 +201,7 @@ function Explorer() {
     focusResults.current = delay === 0;
     setQuery(value);
     setDetail({ state: "idle" });
+    if (value === "") privateQuery.current = false;
     const term = value.trim();
     if (!term) {
       setResults({ state: "idle" });
@@ -211,10 +212,7 @@ function Explorer() {
     setResults({ state: "loading" });
     timer.current = setTimeout(async () => {
       try {
-        const { items } = await lookup<{ items: Entry[] }>(
-          "./api/emojis?" + new URLSearchParams({ q: term }),
-          controller.signal,
-        );
+        const items = await searchCatalog(term, privateQuery.current, controller.signal);
         if (!controller.signal.aborted) setResults({ state: "ready", data: items });
       } catch {
         if (!controller.signal.aborted) setResults({ state: "error" });
@@ -248,7 +246,7 @@ function Explorer() {
         <h1 id="page-title">
           Emoji <em>Explorer</em>
         </h1>
-        <p className="intro">Find catalog names and keywords, with usage notes for selected emoji.</p>
+        <p className="intro">Paste a message to look up its emoji, or search by name or keyword.</p>
         <form
           role="search"
           onSubmit={(event) => {
@@ -267,6 +265,9 @@ function Explorer() {
               ref={input}
               value={query}
               placeholder="Emoji, name or keyword"
+              enterKeyHint="search"
+              onPaste={() => { privateQuery.current = true; }}
+              onDrop={() => { privateQuery.current = true; }}
               onChange={(e) => search(e.target.value, 200)}
               autoComplete="off"
               spellCheck={false}

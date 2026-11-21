@@ -495,11 +495,17 @@ h1 em {
   list-style: none;
   border-block: 1px solid var(--line);
 }
+.result-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .result-list li + li {
   border-top: 1px solid var(--line);
 }
 .result {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -574,6 +580,9 @@ h1 em {
   line-height: 1;
   letter-spacing: -0.04em;
   margin: 2px 0 6px;
+}
+.entry-copy-action {
+  margin-top: 10px;
 }
 .code {
   font:
@@ -754,6 +763,7 @@ h1 em {
     transition-duration: 0.01ms !important;
   }
 }
-.results-panel:focus {
-  outline: none;
+.results-panel:focus-visible {
+  outline-offset: 6px;
+  border-radius: 4px;
 }

@@ -2,6 +2,7 @@ import type { AnalysisInput } from "./analysis-input";
 import type { AnalysisBudget } from "./analysis-budget";
 import { deadlineMs } from "./analysis-budget";
 import { notice, type AnalysisResult } from "./analysis-rules";
+import { isEmojiReaction } from "./emoji-reaction";
 import { completionCap, modelRequest } from "./model-contract";
 import { decodeModelContent } from "./model-output";
 
@@ -31,7 +32,7 @@ export type ModelFallback = "configuration" | "rate" | "budget" | "budget_error"
 export async function analyzeWithModel(input: AnalysisInput, local: AnalysisResult, bindings: AnalysisBindings,
     clientKey: string | undefined, onFallback?: (cause: ModelFallback) => void): Promise<AnalysisResult> {
   const enabled = bindings.AI_MODES?.split(",").map(mode => mode.trim());
-  if (local.source === "none" || !enabled?.includes(input.mode)) return local;
+  if (local.source === "none" || !enabled?.includes(input.mode) || isEmojiReaction(input.text, local.occurrences)) return local;
   const fallback = (cause: ModelFallback) => {
     onFallback?.(cause);
     const reason = cause === "rate" || cause === "budget" ? cause : "unavailable";

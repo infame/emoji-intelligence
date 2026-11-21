@@ -2,6 +2,7 @@ import copy from "./data/analysis-copy.json" with { type: "json" };
 import vocabulary from "./data/analysis-vocabulary.json" with { type: "json" };
 import type { AnalysisInput } from "./analysis-input";
 import { getEntry } from "./catalog";
+import { isEmojiReaction } from "./emoji-reaction";
 import { overallTone, type OverallTone } from "./overall-tone";
 import { parseEmoji, type EmojiOccurrence } from "./emoji-parser";
 
@@ -66,6 +67,36 @@ function wording(input: AnalysisInput) {
   return { cue, reading: phrases.neutral.replace("{cue}", () => quote(cue)) };
 }
 
+function symbolLabel(glyph: EmojiOccurrence, locale: AnalysisInput["locale"]) {
+  const id = Array.from(glyph.canonical, c => c.codePointAt(0)!.toString(16)).join("-");
+  const name = getEntry(id, locale)?.name;
+  return name ? `${glyph.original} (${name})` : glyph.original;
+}
+
+function reactionMeaning(glyphs: string[]) {
+  if (glyphs.length > 1) return "emojiMix";
+  const glyph = glyphs[0];
+  if (smiles.has(glyph)) return "emojiSmile";
+  if (glyph === upside) return "emojiUpside";
+  if (["\u{1F602}", "\u{1F923}"].includes(glyph)) return "emojiLaugh";
+  if (["\u2764\uFE0F", "\u{1F49B}", "\u{1F499}", "\u{1FA77}"].includes(glyph)) return "emojiHeart";
+  if (glyph.startsWith("\u{1F44D}")) return "emojiThumb";
+  return "emojiAlone";
+}
+
+function reactionAnalysis(input: AnalysisInput, result: AnalysisResult): AnalysisResult {
+  const phrases = copy[input.locale];
+  const unique = new Map(result.occurrences.map(occurrence => [occurrence.canonical, occurrence]));
+  const names = [...unique.values()].slice(0, 6).map(glyph => symbolLabel(glyph, input.locale));
+  if (unique.size > names.length) names.push("…");
+  const labels = phrases.emojiLabels.replace("{symbols}", () => names.join(", "));
+  const meaning = phrases[reactionMeaning([...unique.keys()])];
+  if (input.mode === "tone") {
+    return { ...result, readings: [labels], overall: { source: "rules", reading: meaning } };
+  }
+  return { ...result, readings: [labels, input.mode === "composer" ? phrases.emojiComposer : meaning] };
+}
+
 function symbolReading(input: AnalysisInput, occurrences: EmojiOccurrence[]) {
   const phrases = copy[input.locale];
   const expressive = occurrences.find(smileCue);
@@ -75,9 +106,7 @@ function symbolReading(input: AnalysisInput, occurrences: EmojiOccurrence[]) {
   }
   const glyph = occurrences[0];
   if (!glyph) return undefined;
-  const id = Array.from(glyph.canonical, c => c.codePointAt(0)!.toString(16)).join("-");
-  const name = getEntry(id, input.locale)?.name ?? glyph.original;
-  return phrases.symbols.replace("{symbols}", () => `${glyph.original} (${name})`);
+  return phrases.symbols.replace("{symbols}", () => symbolLabel(glyph, input.locale));
 }
 
 function neutralVariants(text: string, occurrences: EmojiOccurrence[]) {
@@ -123,6 +152,7 @@ export function localAnalysis(input: AnalysisInput): AnalysisResult {
   const result: AnalysisResult = {
     mode: input.mode, original: input.text, occurrences, source: "rules", readings: [], variants: [],
   };
+  if (isEmojiReaction(input.text, occurrences)) return reactionAnalysis(input, result);
   if (input.mode === "composer") return { ...result, variants: compose(input) };
   const phrases = copy[input.locale];
   if (input.mode === "checker" && occurrences.length === 0) {

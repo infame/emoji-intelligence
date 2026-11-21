@@ -1,4 +1,5 @@
 import records from "./data/catalog-49.json" with { type: "json" };
+import { matchesCatalogText } from "./catalog-text";
 import { parseEmoji } from "./emoji-parser";
 
 export type CatalogLocale = "en" | "ru";
@@ -23,20 +24,19 @@ export function getEntry(id: string, locale: CatalogLocale) {
 
 export function searchEntries(query: string, locale: CatalogLocale) {
   const term = query.trim();
-  const [match] = parseEmoji(term);
-  if (match && match.original === term) {
-    const id = Array.from(match.canonical, (ch) => ch.codePointAt(0)!.toString(16)).join("-");
-    const entry = getEntry(id, locale);
-    return entry ? [entry] : [];
+  const symbols = new Set(parseEmoji(term).map(match => match.canonical));
+  if (symbols.size) {
+    const entries = [];
+    for (const symbol of symbols) {
+      const id = Array.from(symbol, (ch) => ch.codePointAt(0)!.toString(16)).join("-");
+      const entry = getEntry(id, locale);
+      if (entry) entries.push(entry);
+    }
+    return entries;
   }
 
   const needle = term.toLowerCase();
   return records
-    .filter((record) => {
-      if (!needle) return true;
-      const { name, keywords } = record[locale];
-      return name.toLowerCase().includes(needle)
-        || keywords.some((word) => word.toLowerCase().includes(needle));
-    })
+    .filter(record => matchesCatalogText(record[locale], needle))
     .map((record) => localized(record, locale));
 }

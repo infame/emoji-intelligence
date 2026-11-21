@@ -221,11 +221,6 @@
   align-self: center;
   font-family: "Lighthouse Emoji", var(--font-sans);
 }
-.tool-variant .copy-error {
-  grid-column: 1 / -1;
-  font-size: 13px;
-  color: var(--muted);
-}
 .tool-error {
   border-color: #bb9d83;
   background: #f7f0e7;
@@ -281,4 +276,55 @@
   font-size: 12px;
   line-height: 1.45;
   margin-top: 11px;
+}
+
+.draft-tools,
+.original-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.draft-tools {
+  margin-top: 6px;
+}
+#draft-keys {
+  color: var(--muted);
+  font-size: 12px;
+}
+#draft-length-error {
+  margin-top: 7px;
+  color: #8b3629;
+  font-size: 14px;
+}
+.draft-form textarea[aria-invalid="true"] {
+  border-color: #8b3629;
+}
+.original-heading {
+  margin: 14px 0 6px;
+}
+.original-heading h3 {
+  margin: 0;
+}
+
+.draft-input-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.paste-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.paste-notice:not(:empty) {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 13px;
 }
