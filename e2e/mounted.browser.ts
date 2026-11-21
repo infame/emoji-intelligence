@@ -98,6 +98,55 @@ test("all three writing tools navigate, refresh, and submit to the mounted API",
   expect(network.escaped).toEqual([]);
 });
 
+test("mounted Tone keeps quoted wording in the original language while the response language changes", async ({ page, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  const network = trackRequests(page, origin);
+  await page.goto("/emoji?mode=tone");
+  const message = page.getByRole("textbox", { name: "Message", exact: true });
+  const language = page.getByRole("combobox", { name: "Response language" });
+  const audience = page.getByRole("combobox", { name: "Audience", exact: true });
+  await audience.selectOption("friend");
+  await language.selectOption("ru");
+  const result = page.getByRole("region", { name: "Analysis result" });
+  const overall = result.getByRole("region", { name: "Overall tone" });
+  const perspective = result.getByRole("region", { name: "How a friend might read it" });
+  const waiting = "\u0416\u0434\u0443 \u043e\u0442\u0432\u0435\u0442.";
+  const continuing = "\u042f \u0432\u0441\u0451 \u0435\u0449\u0451 \u0436\u0434\u0443 \u043e\u0442\u0432\u0435\u0442.";
+  const readings: string[] = [];
+  let russianQuote: string | undefined;
+  for (const [draft, locale] of [[waiting, "ru"], [continuing, "ru"], [continuing, "en"]] as const) {
+    await message.fill(draft);
+    await language.selectOption(locale);
+    const posted = apiResponse(page, "analyze", "POST");
+    await page.getByRole("button", { name: "Simulate tone" }).click();
+    const response = await posted;
+    expect(response.status()).toBe(200);
+    expect(response.request().postDataJSON()).toMatchObject({ mode: "tone", audience: "friend", locale, text: draft });
+    const data = await response.json();
+    expect(data).toMatchObject({ source: "rules", original: draft, occurrences: [], overall: { source: "rules" } });
+    const { reading, quote } = data.overall;
+    expect(typeof quote).toBe("string");
+    expect(quote.length).toBeGreaterThan(0);
+    expect(draft).toContain(quote);
+    await expect(result.getByRole("blockquote")).toHaveText(draft);
+    await expect(overall.locator("q")).toHaveText(quote);
+    await expect(overall.getByText(reading, { exact: true })).toHaveAttribute("lang", locale);
+    await expect(perspective.getByRole("listitem")).toHaveText(data.readings);
+    await expect(perspective.getByText("Rule-based suggestions", { exact: true })).toBeVisible();
+    if (locale === "ru") {
+      expect(reading).toMatch(/\p{Script=Cyrillic}/u);
+      readings.push(reading);
+      if (draft === continuing) russianQuote = quote;
+    } else {
+      expect(reading).toMatch(/[a-z]/i);
+      expect(quote).toBe(russianQuote);
+    }
+  }
+  expect(readings[0]).not.toBe(readings[1]);
+  await expect(page).toHaveURL(mountedURL(origin, mount, "?mode=tone"));
+  expect(network.escaped).toEqual([]);
+});
+
 test("the engineering case, catalog evidence, and both return links stay on the mount", async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const network = trackRequests(page, origin);

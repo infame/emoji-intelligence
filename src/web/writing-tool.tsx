@@ -19,9 +19,9 @@ const tools = {
   },
   tone: {
     title: ["Tone", "Simulator"],
-    description: "Explore how the same message might read to different people.",
+    description: "Read the overall tone of your message and explore how a particular reader might take it.",
     action: "Simulate tone",
-    example: "We can talk after the meeting \u{1F642}",
+    example: "I’m still waiting for a reply.",
   },
 } as const;
 
@@ -92,7 +92,36 @@ function Variant({ value, index }: { value: string; index: number }) {
   );
 }
 
-function AnalysisResult({ data, language }: { data: Analysis; language: string }) {
+function AnalysisResult({ data, language, audience }: { data: Analysis; language: string; audience: string }) {
+  if (data.mode === "tone" && data.overall) {
+    return (
+      <section aria-label="Analysis result" className="tool-result tone-result">
+        <section aria-labelledby="overall-tone-title">
+          <div className="tool-result-heading">
+            <h2 id="overall-tone-title">Overall tone</h2>
+            <span className="source-tag">Local wording rules</span>
+          </div>
+          {data.overall.quote && <p className="tone-cue"><q dir="auto">{data.overall.quote}</q></p>}
+          <p className="tone-reading" lang={language}>{data.overall.reading}</p>
+        </section>
+        <section aria-labelledby="audience-tone-title">
+          <div className="tone-secondary-heading">
+            <h3 id="audience-tone-title">How a {audience} might read it</h3>
+            <span className="source-tag">{sources[data.source]}</span>
+          </div>
+          {data.notice && <p className="analysis-notice" lang={language}>{data.notice}</p>}
+          <ul className="tool-readings" lang={language}>{data.readings.map((reading, index) => <li key={index}>{reading}</li>)}</ul>
+        </section>
+        <section aria-labelledby="original-tone-title">
+          <h3 id="original-tone-title">Original message</h3>
+          <Original original={data.original} occurrences={data.occurrences} />
+          {data.occurrences.length > 0 && (
+            <p className="detected-count">{data.occurrences.length} emoji detected in the original.</p>
+          )}
+        </section>
+      </section>
+    );
+  }
   return (
     <section aria-label="Analysis result" className="tool-result">
       <div className="tool-result-heading"><h2>Result</h2><span className="source-tag">{sources[data.source]}</span></div>
@@ -173,6 +202,8 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
       }
       const data: Analysis = await response.json();
       if (data?.mode !== mode || data.original !== text || !Object.hasOwn(sources, data.source) ||
+          (data.overall !== undefined && (data.overall?.source !== "rules" || typeof data.overall.reading !== "string" ||
+            (data.overall.quote !== undefined && (typeof data.overall.quote !== "string" || !text.includes(data.overall.quote))))) ||
           !Array.isArray(data.occurrences) || !Array.isArray(data.readings) || !Array.isArray(data.variants)) {
         throw new Error("Unexpected analysis response.");
       }
@@ -241,7 +272,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
           {request.kind === "failed" && <div className="tool-error" role="alert">
             <p>{request.message}</p><Button type="button" variant="outline" onClick={analyze}>Try again</Button>
           </div>}
-          {request.kind === "ready" && <AnalysisResult data={request.data} language={language} />}
+          {request.kind === "ready" && <AnalysisResult data={request.data} language={language} audience={audience} />}
         </div>
       </div>
     </section>

@@ -163,6 +163,49 @@
 .tool-readings li::marker {
   color: #667e60;
 }
+.tone-result > section + section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.tone-result h3 {
+  margin: 0 0 6px;
+}
+.tone-secondary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+}
+.tone-secondary-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.tone-cue {
+  margin-top: 14px;
+  padding-left: 12px;
+  border-left: 2px solid #8d9f79;
+  font-family: "Lighthouse Emoji", var(--font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tone-reading {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.tone-result .analysis-original {
+  font-family: "Lighthouse Emoji", var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+.tone-result .analysis-notice {
+  margin: 0 0 8px;
+}
 .tool-variants {
   list-style: none;
 }

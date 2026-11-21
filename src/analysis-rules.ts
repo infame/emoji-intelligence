@@ -2,6 +2,7 @@ import copy from "./data/analysis-copy.json" with { type: "json" };
 import vocabulary from "./data/analysis-vocabulary.json" with { type: "json" };
 import type { AnalysisInput } from "./analysis-input";
 import { getEntry } from "./catalog";
+import { overallTone, type OverallTone } from "./overall-tone";
 import { parseEmoji, type EmojiOccurrence } from "./emoji-parser";
 
 export interface AnalysisResult {
@@ -12,6 +13,7 @@ export interface AnalysisResult {
   readings: string[];
   variants: string[];
   notice?: string;
+  overall?: OverallTone;
 }
 
 export function notice(locale: AnalysisInput["locale"], reason: "rate" | "budget" | "unavailable") {
@@ -132,7 +134,7 @@ export function localAnalysis(input: AnalysisInput): AnalysisResult {
   if (symbol) readings.push(symbol);
   if (input.mode === "tone") {
     readings.unshift(phrases[`reader_${input.audience}`].replace("{cue}", () => quote(cue)));
-    return { ...result, readings };
+    return { ...result, readings, overall: overallTone(input.text, input.locale) };
   }
   return { ...result, readings, variants: neutralVariants(input.text, occurrences) };
 }
