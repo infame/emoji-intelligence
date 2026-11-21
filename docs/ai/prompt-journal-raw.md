@@ -182,6 +182,22 @@ The [collector](../../eval/context-checker/completion-budget/runner.mjs) documen
 
 All 35 offline checks passed. The [regression tests](../../eval/context-checker/completion-budget/diagnostic-checks.mjs) reject a further source edit, an unknown recorded hash, unfinished historical ledgers and a changed design. A simulated live resume rejected the historical ledger before any transport call.
 
+## 014 · 2026-11-20 · Compare answer-length instructions
+
+**Prompt**
+
+Run a standalone Context Checker comparison of the current prompt and a concise variant. Keep the same JSON fields, both models, the 640-token cap, the 60-second deadline and one attempt per condition. Change only the instruction about answer length. Preserve room for plausible alternative readings.
+
+Before inference, freeze eight fresh synthetic cases, four per locale, with ordinary and hard examples in each. Record the facts, commitments and ambiguities each answer must preserve. Give both models both prompts on every case for 32 planned calls. Check the reservation against current account usage before starting and retain the free-budget guard throughout.
+
+Compare prompts within each model. Count all attempts. Report how many answers finished in time, passed the schema and preserved meaning in a blind review. Show paired gains and regressions, latency and estimated cost. Preregister what would justify adopting the shorter prompt. A rewrite that introduces a promise or drops a condition is a material regression. Deliver local commits, an offline reproduction command and one case that explains the result. Keep the experiment separate from the app.
+
+**Result**
+
+The [protocol](../../eval/context-checker/prompt-length/protocol.md), eight fresh cases, order and length instruction were frozen in `ab5c771`. The full reservation of 4,404 Neurons exceeded the remaining daily headroom. Two balanced blocks of 16 ran across the UTC reset; the budget check deferred the second block intact. All 32 [attempts](../../eval/context-checker/prompt-length/run.json) were recorded in `6cab635`. There were 12 normal stops with valid JSON, 19 length-limited invalid answers and one timeout.
+
+One bilingual AI judge [screened all 12 valid answers](../../eval/context-checker/prompt-length/ratings.json) blind to model and prompt. Qwen improved from 5/8 to 7/8 schema-valid answers with the concise instruction, but usable answers fell from 5/8 to 4/8. No hard case gained a usable answer. One ordinary bread instruction acquired an unsupported readiness threshold. Gemma produced no valid answers with either prompt. Neither model qualified for adoption. The [report](../../eval/context-checker/prompt-length/report.md) gives the paired transitions, client latency, token coverage and estimated cost. Reproduce it with `node eval/context-checker/prompt-length/analyze.mjs summary`.
+
 ## 015 · 2026-11-20 · A public demo with four working modes
 
 **Prompt**

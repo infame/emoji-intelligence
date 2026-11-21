@@ -1,0 +1,167 @@
+{
+  "dailyCeiling": 9000,
+  "blockSize": 16,
+  "extraInstruction": "Keep each reading to one short sentence and the rewrite to one short sentence.",
+  "order": [
+    {
+      "caseId": "en1",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "en1",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "en1",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en1",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru3",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru3",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru3",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru3",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en3",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en3",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en3",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "en3",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru1",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru1",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru1",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru1",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru2",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru2",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru2",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru2",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en4",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "en4",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "en4",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en4",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru4",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru4",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "ru4",
+      "modelIndex": 0,
+      "variant": "current"
+    },
+    {
+      "caseId": "ru4",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "en2",
+      "modelIndex": 1,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en2",
+      "modelIndex": 0,
+      "variant": "concise"
+    },
+    {
+      "caseId": "en2",
+      "modelIndex": 1,
+      "variant": "current"
+    },
+    {
+      "caseId": "en2",
+      "modelIndex": 0,
+      "variant": "current"
+    }
+  ]
+}

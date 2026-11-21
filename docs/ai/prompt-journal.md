@@ -81,3 +81,11 @@ The [protocol](../../eval/context-checker/v1/protocol.md) fixed the checks and b
 For one acknowledgment of a proposal, Qwen returned valid JSON at 640 tokens and Gemma at 1,280. Neither setting produced two valid answers. Gemma's recovered rewrite, "Noted, I'll review this," added a promise. In a separate conditional reservation, Qwen recovered all three constraints at 1,280: three places, until Wednesday, if the application arrives.
 
 **Verification.** The [24 live receipts](../../eval/context-checker/completion-budget/run.json) account for every planned call. Complete pairs increased from 2/6 to 4/6. A blinded AI evaluator screened all 17 valid answers, leaving 1/6 usable pairs at 640 and 3/6 at 1,280. Neither locale recovered a previously incomplete hard pair that passed the screen. The [diagnostic report](../../eval/context-checker/completion-budget/report.md) documents the mixed result and the need for fresh cases.
+
+## 011 · 2026-11-20 · Check whether shorter answers keep the same advice
+
+**Brief (edited).** Compare the current Context Checker prompt with a single instruction to keep each reading and rewrite to one short sentence. Test eight fresh cases with both models at the same cap and deadline. [Full prompt and result](prompt-journal-raw.md#014--2026-11-20--compare-answer-length-instructions).
+
+The bread case asked a first-time baker to let a loaf cool before slicing. Both Qwen answers passed the JSON schema. The current rewrite kept the advice; the concise one said to wait until the loaf was “cool enough to touch.” The source gave no test for readiness.
+
+**Verification.** All 32 attempts are in the [ledger](../../eval/context-checker/prompt-length/run.json). A blind semantic screen found five usable Qwen answers with the current prompt and four with the concise prompt, although valid JSON increased from five to seven. Gemma exhausted its budget on every attempt in both conditions. The [paired comparison](../../eval/context-checker/prompt-length/report.md) retained the current prompt for both models.

@@ -37,6 +37,8 @@ The [first model comparison](../eval/context-checker/report.md) collected 48 liv
 
 The [completion-budget diagnostic](../eval/context-checker/completion-budget/report.md) repeated six selected cases at 640 and 1,280 completion tokens. Complete pairs rose from 2/6 to 4/6 and usable pairs from 1/6 to 3/6. No previously incomplete hard pair became usable. A configuration decision still needs fresh cases.
 
+The [answer-length comparison](../eval/context-checker/prompt-length/report.md) completed 32 attempts on eight fresh cases. Qwen returned more valid JSON with the concise instruction (7/8 against 5/8), but fewer answers passed the blind meaning check (4/8 against 5/8). Gemma returned no valid JSON with either prompt. The experiment retained the current prompt for both models.
+
 ## Public four-mode demo
 
 The [public Worker](https://emoji-intelligence.emoji-intelligence.workers.dev/) accepts arbitrary drafts. On November 20, 2026, anonymous HTTPS tests opened a real catalog record, checked an emoji-containing message, composed two variants retaining a room number and time, and compared a message for a chosen audience. A message without emoji bypassed model inference in Context Checker. Chromium at 1366 pixels and WebKit at 360 pixels submitted drafts through all three writing tools and opened lighthouse from the live catalog.

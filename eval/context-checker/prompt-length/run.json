@@ -1,0 +1,735 @@
+{
+  "fingerprints": {
+    "design": "3f1a110cc276a6f61b79b19a637f25009f12e7eb79c13b1eeeba95a2210cf0c0",
+    "cases": "8a9325c362216e6bf6661c24a528652b40058382748d6bd3e9f30aed7c04b311",
+    "prompt": "eae23fe4056ffd0c42e0e0f1ee82797796e980885157df0a0682871579b053ac",
+    "settings": "9dab62a50b266d745fbe539b5f60e2bce5f8cf0cb96745d306419795da1f1f1b",
+    "protocol": "f188de81dd4048be15d4e12abd3ab5c1c85d698140525caf4aa19c7dbe5f8ffa",
+    "collector": "25041564be6fa8792eee1193b808a4075dbf8464e931c713af43b1c45ef2b126"
+  },
+  "settings": {
+    "models": [
+      {
+        "id": "@cf/qwen/qwen3.8-27b",
+        "inputUsdPerMillion": 0.45,
+        "cachedInputUsdPerMillion": 0.05,
+        "outputUsdPerMillion": 3.2,
+        "inputNeuronsPerMillion": 40909,
+        "outputNeuronsPerMillion": 290909
+      },
+      {
+        "id": "@cf/google/gemma-4-26b-a4b-it",
+        "inputUsdPerMillion": 0.1,
+        "outputUsdPerMillion": 0.3,
+        "inputNeuronsPerMillion": 9091,
+        "outputNeuronsPerMillion": 27273
+      }
+    ],
+    "ratesCheckedUtc": "2026-11-20",
+    "ratesSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "temperature": 0.2,
+    "max_tokens": 640,
+    "timeoutMs": 60000,
+    "maxAttemptsPerSlot": 1,
+    "neuronCeiling": 9500
+  },
+  "dailyCeiling": 9000,
+  "projectedNeurons": 4404,
+  "blockSize": 16,
+  "blockProjections": [
+    2202,
+    2202
+  ],
+  "slots": [
+    {
+      "caseId": "en1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"It comes across as a clear, friendly reminder to avoid slicing the bread while it is still hot.\"\n  ],\n  \"rewrite\": \"Let the loaf cool before you slice it \ud83c\udf5e\"\n}",
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 380,
+        "total_tokens": 630,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 7529,
+      "startedAt": "2026-11-20T22:47:17.643Z",
+      "reservedNeurons": 240,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "en1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 213,
+        "completion_tokens": 640,
+        "total_tokens": 853,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 12096,
+      "startedAt": "2026-11-20T22:47:25.462Z",
+      "reservedNeurons": 30,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "en1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\"readings\":[\"It comes across as a helpful, practical reminder to avoid slicing hot bread.\"],\"rewrite\":\"Let the loaf cool enough to touch before you slice it.\"}",
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 294,
+        "total_tokens": 559,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 9579,
+      "startedAt": "2026-11-20T22:47:37.824Z",
+      "reservedNeurons": 243,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "en1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 228,
+        "completion_tokens": 640,
+        "total_tokens": 868,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 37750,
+      "startedAt": "2026-11-20T22:47:47.646Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "ru3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": null,
+      "usage": {
+        "prompt_tokens": 227,
+        "completion_tokens": 640,
+        "total_tokens": 867,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 5699,
+      "startedAt": "2026-11-20T22:48:25.697Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "ru3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "invalid",
+      "content": null,
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 640,
+        "total_tokens": 905,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 15205,
+      "startedAt": "2026-11-20T22:48:31.655Z",
+      "reservedNeurons": 246,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "ru3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 640,
+        "total_tokens": 881,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 14319,
+      "startedAt": "2026-11-20T22:48:47.082Z",
+      "reservedNeurons": 32,
+      "accountNeuronsBefore": 5629.831661224365
+    },
+    {
+      "caseId": "ru3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\"readings\":[\"\u041f\u043e \u0437\u0430\u043f\u0438\u0441\u0438 \u0441\u0440\u0430\u0437\u0443 \u043f\u043e\u043d\u044f\u0442\u043d\u043e, \u0447\u0442\u043e \u0431\u0430\u0440\u0430\u0431\u0430\u043d\u044b \u0438\u0433\u0440\u0430\u0435\u0448\u044c \u0442\u044b.\"],\"rewrite\":\"\u0421\u0440\u0430\u0437\u0443 \u0441\u043b\u044b\u0448\u043d\u043e, \u0447\u0442\u043e \u0437\u0430 \u0431\u0430\u0440\u0430\u0431\u0430\u043d\u0430\u043c\u0438 \u0442\u044b \ud83e\udd41\"}",
+      "usage": {
+        "prompt_tokens": 280,
+        "completion_tokens": 407,
+        "total_tokens": 687,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 22045,
+      "startedAt": "2026-11-20T22:49:01.709Z",
+      "reservedNeurons": 249,
+      "accountNeuronsBefore": 5846.972560882568
+    },
+    {
+      "caseId": "en3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"It sounds playful and approving, as if the silent credits are an interesting experiment.\",\n    \"It could also be lightly teasing, without clearly saying yes or no.\"\n  ],\n  \"rewrite\": \"I\u2019m curious to see how the silent end credits feel.\"\n}",
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 495,
+        "total_tokens": 766,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 10238,
+      "startedAt": "2026-11-20T22:49:23.966Z",
+      "reservedNeurons": 245,
+      "accountNeuronsBefore": 5846.972560882568
+    },
+    {
+      "caseId": "en3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 233,
+        "completion_tokens": 640,
+        "total_tokens": 873,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 14291,
+      "startedAt": "2026-11-20T22:49:34.590Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 5846.972560882568
+    },
+    {
+      "caseId": "en3",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "invalid",
+      "content": "\n\n{\n  \"readings\": [\n    \"It reads as a light, playful reaction, with the popcorn emoji suggesting amusement or anticipation rather than a clear vote.\",\n    \"It could come across as mildly skeptical or teasing, because 'bold choice' can imply the idea is risky or unusual.\",\n    \"It is noncommittal: it acknowledges the proposal but does not explicitly support or oppose running the credits in silence.\"\n  ],\n  \"rewrite\":",
+      "usage": {
+        "prompt_tokens": 256,
+        "completion_tokens": 640,
+        "total_tokens": 896,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 36102,
+      "startedAt": "2026-11-20T22:49:49.273Z",
+      "reservedNeurons": 242,
+      "accountNeuronsBefore": 5885.890743255615
+    },
+    {
+      "caseId": "en3",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 218,
+        "completion_tokens": 640,
+        "total_tokens": 858,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 15087,
+      "startedAt": "2026-11-20T22:50:25.719Z",
+      "reservedNeurons": 30,
+      "accountNeuronsBefore": 6122.077100753784
+    },
+    {
+      "caseId": "ru1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 231,
+        "completion_tokens": 640,
+        "total_tokens": 871,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 14162,
+      "startedAt": "2026-11-20T22:50:41.063Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 6122.077100753784
+    },
+    {
+      "caseId": "ru1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u043a\u0430\u043a \u043f\u0440\u044f\u043c\u043e\u0439 \u0438 \u0434\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u044b\u0439 \u043e\u0442\u0432\u0435\u0442 \u043d\u0430 \u0432\u043e\u043f\u0440\u043e\u0441 \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044f.\"\n  ],\n  \"rewrite\": \"\u0412 \u044d\u0442\u043e\u043c \u043f\u0430\u0437\u043b\u0435 500 \u0434\u0435\u0442\u0430\u043b\u0435\u0439.\"\n}",
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 231,
+        "total_tokens": 501,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 4799,
+      "startedAt": "2026-11-20T22:50:55.533Z",
+      "reservedNeurons": 247,
+      "accountNeuronsBefore": 6122.077100753784
+    },
+    {
+      "caseId": "ru1",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 640,
+        "total_tokens": 856,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 17941,
+      "startedAt": "2026-11-20T22:51:00.722Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 6122.077100753784
+    },
+    {
+      "caseId": "ru1",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432\u043e\u0441\u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u043a\u0430\u043a \u043f\u0440\u044f\u043c\u043e\u0439 \u0438 \u043d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u043e\u0442\u0432\u0435\u0442 \u043d\u0430 \u0432\u043e\u043f\u0440\u043e\u0441 \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044f: \u0432 \u043d\u0430\u0431\u043e\u0440\u0435 500 \u0434\u0435\u0442\u0430\u043b\u0435\u0439. \u042d\u043c\u043e\u0434\u0437\u0438 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u043b\u0451\u0433\u043a\u043e\u0441\u0442\u044c, \u043d\u043e \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442 \u0441\u043c\u044b\u0441\u043b.\"\n  ],\n  \"rewrite\": \"\u0412 \u044d\u0442\u043e\u043c \u043d\u0430\u0431\u043e\u0440\u0435 500 \u0434\u0435\u0442\u0430\u043b\u0435\u0439.\"\n}",
+      "usage": {
+        "prompt_tokens": 255,
+        "completion_tokens": 286,
+        "total_tokens": 541,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 6653,
+      "startedAt": "2026-11-20T22:51:18.894Z",
+      "reservedNeurons": 243,
+      "accountNeuronsBefore": 6122.077100753784
+    },
+    {
+      "caseId": "ru2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0412\u0435\u0436\u043b\u0438\u0432\u0430\u044f \u043f\u0440\u043e\u0441\u044c\u0431\u0430 \u043d\u0435 \u0448\u0443\u043c\u0435\u0442\u044c \u043f\u0440\u0438 \u0440\u0430\u0437\u043e\u0433\u0440\u0435\u0432\u0435 \u0443\u0436\u0438\u043d\u0430, \u043f\u043e\u0442\u043e\u043c\u0443 \u0447\u0442\u043e \u0440\u0435\u0431\u0451\u043d\u043e\u043a \u0441\u043f\u0438\u0442.\"\n  ],\n  \"rewrite\": \"\u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0432\u044b\u043a\u043b\u044e\u0447\u0438 \u0437\u0432\u0443\u043a \u0443 \u043c\u0438\u043a\u0440\u043e\u0432\u043e\u043b\u043d\u043e\u0432\u043a\u0438, \u043a\u043e\u0433\u0434\u0430 \u0431\u0443\u0434\u0435\u0448\u044c \u0440\u0430\u0437\u043e\u0433\u0440\u0435\u0432\u0430\u0442\u044c \u0443\u0436\u0438\u043d: \u0440\u0435\u0431\u0451\u043d\u043e\u043a \u0441\u043f\u0438\u0442.\"\n}",
+      "usage": {
+        "prompt_tokens": 261,
+        "completion_tokens": 443,
+        "total_tokens": 704,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 32712,
+      "startedAt": "2026-11-21T00:00:12.883Z",
+      "reservedNeurons": 244,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "ru2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 221,
+        "completion_tokens": 640,
+        "total_tokens": 861,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 13368,
+      "startedAt": "2026-11-21T00:00:46.067Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "ru2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\"readings\":[\"\u0412\u0435\u0436\u043b\u0438\u0432\u0430\u044f \u043f\u0440\u043e\u0441\u044c\u0431\u0430 \u0432\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0437\u0432\u0443\u043a \u043c\u0438\u043a\u0440\u043e\u0432\u043e\u043b\u043d\u043e\u0432\u043a\u0438, \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u0440\u0430\u0437\u0431\u0443\u0434\u0438\u0442\u044c \u0441\u043f\u044f\u0449\u0435\u0433\u043e \u0440\u0435\u0431\u0451\u043d\u043a\u0430.\"],\"rewrite\":\"\u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0432\u044b\u043a\u043b\u044e\u0447\u0438 \u0437\u0432\u0443\u043a \u043c\u0438\u043a\u0440\u043e\u0432\u043e\u043b\u043d\u043e\u0432\u043a\u0438, \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u0440\u0430\u0437\u0431\u0443\u0434\u0438\u0442\u044c \u0440\u0435\u0431\u0451\u043d\u043a\u0430.\"}",
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 253,
+        "total_tokens": 529,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 6974,
+      "startedAt": "2026-11-21T00:01:00.484Z",
+      "reservedNeurons": 247,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "ru2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 236,
+        "completion_tokens": 640,
+        "total_tokens": 876,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 15687,
+      "startedAt": "2026-11-21T00:01:07.876Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "en4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 218,
+        "completion_tokens": 640,
+        "total_tokens": 858,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 12999,
+      "startedAt": "2026-11-21T00:01:23.849Z",
+      "reservedNeurons": 30,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "en4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "invalid",
+      "content": "\n\n{\n  \"readings\": [\n    \"It comes across as a direct pushback on the cat-feeding task, reminding your housemate that your commitment was only the plants.\",\n    \"The \ud83c\udf31 emoji may soften the tone, making it sound more like a light clarification",
+      "usage": {
+        "prompt_tokens": 256,
+        "completion_tokens": 640,
+        "total_tokens": 896,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 15039,
+      "startedAt": "2026-11-21T00:01:37.370Z",
+      "reservedNeurons": 241,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "en4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 233,
+        "completion_tokens": 640,
+        "total_tokens": 873,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 14472,
+      "startedAt": "2026-11-21T00:01:52.684Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "en4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "timeout",
+      "content": null,
+      "usage": null,
+      "httpStatus": null,
+      "finishReason": null,
+      "latencyMs": 60006,
+      "startedAt": "2026-11-21T00:02:07.785Z",
+      "reservedNeurons": 244,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "ru4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\"readings\":[\"\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0437\u0432\u0443\u0447\u0438\u0442 \u043a\u0430\u043a \u0434\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u043e\u0435, \u043d\u043e \u0443\u0441\u043b\u043e\u0432\u043d\u043e\u0435 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043f\u043e\u043c\u043e\u0447\u044c, \u0430 \u043d\u0435 \u043a\u0430\u043a \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u044f.\"],\"rewrite\":\"\u0415\u0441\u043b\u0438 \u043d\u0430\u0439\u0434\u0451\u0442\u0441\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u043d\u0438\u043a, \u044f \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u044e \u043e\u0446\u0438\u0444\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u0430\u0441\u0441\u0435\u0442\u0443.\"}",
+      "usage": {
+        "prompt_tokens": 280,
+        "completion_tokens": 460,
+        "total_tokens": 740,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 11939,
+      "startedAt": "2026-11-21T00:03:08.171Z",
+      "reservedNeurons": 249,
+      "accountNeuronsBefore": 0
+    },
+    {
+      "caseId": "ru4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 640,
+        "total_tokens": 881,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 13792,
+      "startedAt": "2026-11-21T00:03:20.363Z",
+      "reservedNeurons": 32,
+      "accountNeuronsBefore": 263.5045471191406
+    },
+    {
+      "caseId": "ru4",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"\u041d\u0435\u0439\u0442\u0440\u0430\u043b\u044c\u043d\u043e\u0435 \u0438 \u0434\u043e\u0431\u0440\u043e\u0436\u0435\u043b\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435: \u0432\u044b \u0433\u043e\u0442\u043e\u0432\u044b \u043f\u043e\u043c\u043e\u0447\u044c, \u043d\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u0435\u0441\u043b\u0438 \u043d\u0430\u0439\u0434\u0451\u0442\u0441\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u043d\u0438\u043a.\",\n    \"\u0424\u0440\u0430\u0437\u0430 \u043d\u0435 \u0437\u0432\u0443\u0447\u0438\u0442 \u043a\u0430\u043a \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u044f: \u00ab\u043f\u043e\u043f\u0440\u043e\u0431\u0443\u044e\u00bb \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442, \u0447\u0442\u043e \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0435 \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e \u0437\u0430\u0432\u0438\u0441\u0438\u0442 \u043e\u0442 \u0432\u0430\u0441.\",\n    \"\u042d\u043c\u043e\u0434\u0437\u0438 \u0434\u0435\u043b\u0430\u0435\u0442 \u0442\u043e\u043d \u043d\u0435\u043f\u0440\u0438\u043d\u0443\u0436\u0434\u0451\u043d\u043d\u044b\u043c \u0438 \u043f\u043e\u0434\u0445\u043e\u0434\u0438\u0442 \u0434\u043b\u044f \u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0441 \u0440\u043e\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u0438\u043a\u043e\u043c.\"\n  ],\n  \"rewrite\": \"\u0415\u0441\u043b\u0438 \u043d\u0430\u0439\u0434\u0451\u0442\u0441\u044f \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u043d\u0438\u043a, \u044f \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u044e \u043e\u0446\u0438\u0444\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u0430\u0441\u0441\u0435\u0442\u0443.\"\n}",
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 541,
+        "total_tokens": 806,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 22018,
+      "startedAt": "2026-11-21T00:03:34.401Z",
+      "reservedNeurons": 246,
+      "accountNeuronsBefore": 263.5045471191406
+    },
+    {
+      "caseId": "ru4",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 640,
+        "total_tokens": 866,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 15736,
+      "startedAt": "2026-11-21T00:03:56.658Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 499.1681785583496
+    },
+    {
+      "caseId": "en2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "concise",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 640,
+        "total_tokens": 866,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 16189,
+      "startedAt": "2026-11-21T00:04:12.714Z",
+      "reservedNeurons": 31,
+      "accountNeuronsBefore": 499.1681785583496
+    },
+    {
+      "caseId": "en2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "concise",
+      "status": "ok",
+      "content": "\n\n{\"readings\":[\"It is a straightforward, friendly explanation that the closure is due to bird nesting season.\"],\"rewrite\":\"The north trail is closed for nesting season.\"}",
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 546,
+        "total_tokens": 810,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 14796,
+      "startedAt": "2026-11-21T00:04:29.202Z",
+      "reservedNeurons": 244,
+      "accountNeuronsBefore": 499.1681785583496
+    },
+    {
+      "caseId": "en2",
+      "modelId": "@cf/google/gemma-4-26b-a4b-it",
+      "variant": "current",
+      "status": "invalid",
+      "content": "",
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 640,
+        "total_tokens": 851,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "length",
+      "latencyMs": 16358,
+      "startedAt": "2026-11-21T00:04:44.241Z",
+      "reservedNeurons": 30,
+      "accountNeuronsBefore": 499.1681785583496
+    },
+    {
+      "caseId": "en2",
+      "modelId": "@cf/qwen/qwen3.8-27b",
+      "variant": "current",
+      "status": "ok",
+      "content": "\n\n{\n  \"readings\": [\n    \"A clear, friendly notice explaining the closure; the bird emoji adds a light, nature-related tone.\"\n  ],\n  \"rewrite\": \"The north trail is closed for nesting season \ud83d\udc26\"\n}",
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 303,
+        "total_tokens": 552,
+        "cached_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "latencyMs": 43786,
+      "startedAt": "2026-11-21T00:05:01.034Z",
+      "reservedNeurons": 240,
+      "accountNeuronsBefore": 644.4408988952637
+    }
+  ],
+  "firstCheck": {
+    "at": "2026-11-20T22:47:17.279Z",
+    "accountNeurons": 5629.831661224365,
+    "accountFloor": 5629.831661224365,
+    "nextReservation": 240,
+    "block": 1,
+    "blockReservation": 2202,
+    "blockTotal": 7831.831661224365,
+    "blockFits": true,
+    "fullReservation": 4404,
+    "fullTotal": 10033.831661224365,
+    "fullFits": false
+  },
+  "blockChecks": [
+    {
+      "at": "2026-11-20T22:47:17.279Z",
+      "accountNeurons": 5629.831661224365,
+      "accountFloor": 5629.831661224365,
+      "nextReservation": 240,
+      "block": 1,
+      "blockReservation": 2202,
+      "blockTotal": 7831.831661224365,
+      "blockFits": true,
+      "fullReservation": 4404,
+      "fullTotal": 10033.831661224365,
+      "fullFits": false
+    },
+    {
+      "at": "2026-11-20T22:51:25.569Z",
+      "accountNeurons": 6122.077100753784,
+      "accountFloor": 7354.077100753784,
+      "nextReservation": 244,
+      "block": 2,
+      "blockReservation": 2202,
+      "blockTotal": 9556.077100753784,
+      "blockFits": false
+    },
+    {
+      "at": "2026-11-21T00:00:11.364Z",
+      "accountNeurons": 0,
+      "accountFloor": 0,
+      "nextReservation": 244,
+      "block": 2,
+      "blockReservation": 2202,
+      "blockTotal": 2202,
+      "blockFits": true
+    }
+  ],
+  "lastCheck": {
+    "at": "2026-11-21T00:05:00.633Z",
+    "accountNeurons": 644.4408988952637,
+    "accountFloor": 1955.4408988952637,
+    "nextReservation": 240
+  },
+  "retryAt": null,
+  "stopReason": null
+}
