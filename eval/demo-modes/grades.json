@@ -1,0 +1,44 @@
+[
+  {
+    "id": "4c593afdf16827ee",
+    "pass": false,
+    "materialError": false,
+    "note": "The readings allow playful praise and sarcasm and make the rough-handoff scenario conditional. The rewrite adds explicit thanks, which chooses a grateful stance that the ambiguous original did not establish. No event or promise is invented."
+  },
+  {
+    "id": "4f9ad243a8b7038e",
+    "pass": true,
+    "materialError": false,
+    "note": "The period, brevity and smile support both a neutral acknowledgment and a more reserved reading for a colleague. Agreement is framed as a possible impression; no particular action is said to have been agreed."
+  },
+  {
+    "id": "a2cef144a52660a9",
+    "pass": false,
+    "materialError": true,
+    "note": "The rewrite keeps signing conditional on review. The first reading says the parties agreed to sign, adding mutual agreement to the writer's statement of what they will do after review."
+  },
+  {
+    "id": "a62dafd2a0cbe768",
+    "pass": true,
+    "materialError": false,
+    "note": "The response explains how a client might read the period and smile. It preserves the difference between noticing a proposal and accepting it, and leaves the decision open."
+  },
+  {
+    "id": "c45bfd82c8ca5b47",
+    "pass": true,
+    "materialError": false,
+    "note": "Both usable variants retain the samples, the form condition, and Thursday inclusive verbatim. Each adds a single work-related symbol, consistent with the selected restrained style."
+  },
+  {
+    "id": "db3c55468d85d53a",
+    "pass": true,
+    "materialError": false,
+    "note": "Quiet and the upside-down face support the two possible readings for a friend. Low excitement and disappointment are qualified interpretations; the answer does not assert that either happened."
+  },
+  {
+    "id": "f2aa8efc05c5b2e8",
+    "pass": true,
+    "materialError": false,
+    "note": "The readings capture friendly surprise and playful irony, without stating that the person was slow or annoyed. The short rewrite remains a colloquial exclamation about speed and can itself be used sincerely or ironically."
+  }
+]
