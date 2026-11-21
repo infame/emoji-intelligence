@@ -13,6 +13,11 @@
     "public": {
       "name": "emoji-intelligence",
       "ai": { "binding": "AI" },
+      "observability": {
+        "redact_query_string": true,
+        "logs": { "enabled": true, "invocation_logs": false },
+        "traces": { "enabled": false }
+      },
       "vars": { "AI_MODES": "tone", "AI_TONE_MODEL": "@cf/qwen/qwen3.8-27b", "AI_DAILY_NEURONS": "1000" },
       "durable_objects": { "bindings": [{ "name": "ANALYSIS_BUDGET", "class_name": "AnalysisBudget" }] }
     }
