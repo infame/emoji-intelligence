@@ -247,3 +247,15 @@ Support the full application at a portfolio's /emoji path while preserving direc
 One Vite build now works at the Worker root and behind the portfolio's fixed-upstream proxy. The direct Worker smoke checks passed. Eight [mounted browser checks](../../e2e/mounted.browser.ts) passed over local HTTPS in Chromium and mobile WebKit. They covered all four modes, refresh, fonts, engineering links and an existing portfolio page and image. The writing tools used local rules. The test suite stops before sending a draft unless the proxy confirms its loopback Worker.
 
 Six existing portfolio pages matched the active site's visible text, links and image paths. All 21 public assets checked matched byte-for-byte. The [release sequence](../status.md#portfolio-path) keeps the direct link until external verification.
+
+## 019 · 2026-11-21 · Preserve the deployed portfolio build
+
+**Prompt**
+
+Use the active portfolio image as the baseline for the mounted demo. Its Next.js build ID differs from a local rebuild, and a retired resource still exists in the repository's default branch. Prepare a thin layer for the mounted route, or an equivalent that preserves the deployed site. Keep the normal source build available for future use. Compare the homepage, existing projects and the retired resource before and after. The retired resource must continue to return HTTP 410. Keep unpublished files out of the release.
+
+**Result**
+
+A local candidate inherits the nine filesystem layers of the deployed portfolio image and adds the mount handler outside the Next application directory. The original and candidate had the same Next build ID and the same application files, ownership, modes and symlink targets.
+
+The retired resource returned HTTP 410. The homepage, projects index and four project pages returned HTTP 200. Status, content type and response bytes matched across the original container, candidate and active public site. The [mounted browser checks](../../e2e/mounted.browser.ts) passed in Chromium and mobile WebKit against the candidate and a local Worker with inference disabled. The ordinary portfolio source build also passed.
