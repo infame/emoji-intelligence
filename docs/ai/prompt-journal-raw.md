@@ -287,3 +287,17 @@ The Fly proxy signs the daily client identifier and exact analysis request. The 
 The [cross-repository test](../../test/proxy-wire.mjs) ran the portfolio signer, local Worker and SQLite Durable Object with a stub provider. One IP used three reservations across the two routes; its next request received the minute fallback. A second IP behind the same proxy received a reservation. Four reservations of 222 Neurons left 112. Both routes used the same object, which accepted those last 112 and refused one more. Invalid signatures, changed request bytes and changed queries made zero provider calls. Limits apply per IP, so visitors sharing an address share a counter.
 
 The retained portfolio build returned 410 for the retired URL, but its HTML differed on all six compared pages and one referenced JavaScript file was absent from the deployed v20 image. A local overlay of the exact v20 image preserved all six pages, the retired response, an image and all eight referenced JavaScript and CSS assets byte-for-byte. Mounted browser checks passed in Chromium and mobile WebKit. Both signed Checker examples returned HTTP 200, verified the original and variants, and acknowledged the signature.
+
+## 022 · 2026-11-21 · Authenticate mounted reservations with a public verification key
+
+**Prompt**
+
+Give different visitors independent minute quotas on the mounted route, subject to the existing IP-based behavior without login. Use an asymmetric signature between the portfolio and the Worker. Preserve the shared daily budget, existing five Worker bindings and direct workers.dev behavior. Use a trustworthy Fly-provided ingress identity and fall back to labeled rules when the identity or verification is unavailable. Keep raw visitor IPs, signing keys, request contents and replayable metadata out of application logs. Keep the private production key only in Fly secret storage for runtime and place the public key in reviewed Worker configuration. Use throwaway keypairs for local tests. Verify through the proxy, Worker and Durable Object that a fourth attempt is rate-limited, a second visitor is independently admitted, the same IP shares its limit across both entry points and both routes share daily exhaustion.
+
+**Result**
+
+Ed25519 replaces the shared signing secret from the previous rehearsal. The portfolio signs requests using a Fly-only private key. The Worker reads a public key compiled into its bundle. Its release checks still require the same five bindings and budget namespace. The [release procedure](../release.md#provision-the-portfolio-signing-key) requires the operator's public key before deploying.
+
+In the [cross-repository regression](../../test/proxy-wire.mjs), a real local Worker and SQLite Durable Object admitted three reservations for visitor A, returned the minute fallback on A's fourth mounted attempt and admitted visitor B behind the same proxy. A second run mixed direct and mounted requests for the same IP. In both runs the two paths returned the daily fallback after four 222-Neuron reservations left too little for another. The object accepted the remaining 112 and refused one more. Missing identity, a malformed assertion and a mismatched signer produced labeled rules with zero reservations or provider calls. The proxy emitted no request logs and the Worker emitted only the checked monitoring fields.
+
+Both mounted Checker examples acknowledged the throwaway key with `v2` through the local portfolio image. Chromium and mobile WebKit passed the eight mounted browser checks. The tests used no live inference.

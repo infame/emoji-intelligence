@@ -21,17 +21,17 @@ async function digest(bytes: Uint8Array<ArrayBuffer>) {
   return Array.from(result, byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
-export function signatureMessage(target: string, timestamp: string, clientKey: string, bodyHash: string) {
-  return ["v1", "POST", target, timestamp, clientKey, bodyHash].join("\n");
+function signatureMessage(target: string, timestamp: string, clientKey: string, bodyHash: string) {
+  return ["v2", "POST", target, timestamp, clientKey, bodyHash].join("\n");
 }
 
 function hexBytes(value: string) {
   return Uint8Array.from(value.match(/../g)!, pair => parseInt(pair, 16));
 }
 
-type Identity = { kind: "invalid" } | { kind: "direct" | "verified" | "rules"; clientKey?: string };
+type Identity = { kind: "direct" | "verified" | "rules"; clientKey?: string };
 
-export async function visitorIdentity(request: Request, body: Uint8Array<ArrayBuffer>, secret?: string): Promise<Identity> {
+export async function visitorIdentity(request: Request, body: Uint8Array<ArrayBuffer>, publicKeyHex: string): Promise<Identity> {
   const assertion = request.headers.get("x-emoji-proxy-assertion");
   const now = Date.now();
   const day = new Date(now).toISOString().slice(0, 10);
@@ -39,19 +39,26 @@ export async function visitorIdentity(request: Request, body: Uint8Array<ArrayBu
     const ip = canonicalIP(request.headers.get("CF-Connecting-IP"));
     return { kind: "direct", clientKey: ip && await digest(encoder.encode(day + ":" + ip)) };
   }
-  if (assertion === "rules-only") return { kind: "rules" };
-  const parts = /^v1\.(\d{10})\.([0-9a-f]{64})\.([0-9a-f]{64})$/.exec(assertion);
+  // A mounted request always carries an assertion or the rules-only marker. Never use its egress IP.
+  const parts = /^v2\.(\d{10})\.([0-9a-f]{64})\.([0-9a-f]{128})$/.exec(assertion);
   const url = new URL(request.url);
-  if (!parts || !secret || !/^[a-f0-9]{64}$/i.test(secret) || request.method !== "POST" ||
-      url.pathname !== "/api/analyze") return { kind: "invalid" };
+  if (!parts || !/^[0-9a-f]{64}$/.test(publicKeyHex) || request.method !== "POST" ||
+      url.pathname !== "/api/analyze") return { kind: "rules" };
   const [, timestamp, clientKey, signature] = parts;
   const signedAt = Number(timestamp) * 1000;
   if (Math.abs(Math.floor(now / 1000) - Number(timestamp)) > 30 ||
-      new Date(signedAt).toISOString().slice(0, 10) !== day) return { kind: "invalid" };
-  const key = await crypto.subtle.importKey("raw", hexBytes(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-  const message = signatureMessage(url.pathname + url.search, timestamp, clientKey, await digest(body));
-  if (!await crypto.subtle.verify("HMAC", key, hexBytes(signature), encoder.encode(message))) return { kind: "invalid" };
-  return { kind: "verified", clientKey };
+      new Date(signedAt).toISOString().slice(0, 10) !== day) return { kind: "rules" };
+
+  try {
+    const key = await crypto.subtle.importKey("raw", hexBytes(publicKeyHex), "Ed25519", false, ["verify"]);
+    const message = signatureMessage(url.pathname + url.search, timestamp, clientKey, await digest(body));
+    if (await crypto.subtle.verify("Ed25519", key, hexBytes(signature), encoder.encode(message))) {
+      return { kind: "verified", clientKey };
+    }
+  } catch {
+    // Invalid keys and unavailable verification both leave the request on local rules.
+  }
+  return { kind: "rules" };
 }
 
 // Enforce the limit while reading, including streams without a trustworthy Content-Length.

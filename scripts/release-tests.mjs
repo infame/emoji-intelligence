@@ -11,36 +11,26 @@ const bindings = [
   { name: "ANALYSIS_BUDGET", type: "durable_object_namespace", class_name: "AnalysisBudget", namespace_id: "test-only" },
   ...Object.entries(config.env.public.vars).map(([name, text]) => ({ name, type: "plain_text", text })),
 ];
-const legacyId = "5f45d1ff-c248-4eb8-888b-0b6ab687317a";
-const secret = { name: "EMOJI_PROXY_KEY", type: "secret_text" };
-const view = (bindings, id = legacyId) => ({ id, resources: { bindings } });
+const view = bindings => ({ resources: { bindings } });
 
 test("both sides must have the accepted public settings and the same budget namespace", () => {
   checkConfig(config);
-  const current = view([...bindings.toReversed(), secret], id);
-  compareBindings(view(bindings), current);
-  compareBindings(current, current);
-  assert.throws(() => checkedBindings(view(bindings, id), "before"), /proxy secret/);
-  assert.throws(() => checkedBindings(view(bindings), "after"), /proxy secret/);
-  assert.throws(() => checkedBindings(view([...bindings, secret]), "before"), /proxy secret/);
-  for (const extra of [[{ ...secret, type: "plain_text" }], [{ ...secret, name: "OTHER" }], [secret, secret]]) {
-    assert.throws(() => checkedBindings(view([...bindings, ...extra], id), "after"), /proxy secret/);
-  }
+  compareBindings(view(bindings), view(bindings.toReversed()));
   const changed = structuredClone(bindings);
   changed[1].namespace_id = "different";
-  assert.throws(() => compareBindings(view(bindings), view([...changed, secret], id)), /namespace/);
+  assert.throws(() => compareBindings(view(bindings), view(changed)), /namespace/);
   for (const key of ["AI_MODES", "AI_TONE_MODEL", "AI_DAILY_NEURONS"]) {
     const drifted = structuredClone(config);
     drifted.env.public.vars[key] = "different";
     assert.throws(() => checkConfig(drifted), /configuration/);
-    assert.throws(() => checkedBindings(view(bindings.map(b => b.name === key ? { ...b, text: "different" } : b)), "before"), /bindings/);
+    assert.throws(() => checkedBindings(view(bindings.map(b => b.name === key ? { ...b, text: "different" } : b))), /bindings/);
   }
   for (const changed of [
     { ...config, env: { public: { ...config.env.public, kv_namespaces: [{ binding: "EXTRA", id: "test" }] } } },
     { ...config, migrations: [] },
     { ...config, env: { public: { ...config.env.public, migrations: [] } } },
   ]) assert.throws(() => checkConfig(changed), /migration/);
-  assert.throws(() => checkedBindings(view([...bindings, { name: "UNEXPECTED" }]), "before"), /proxy secret/);
+  assert.throws(() => checkedBindings(view([...bindings, { name: "UNEXPECTED" }])), /bindings/);
 });
 
 test("release identity requires the public deploy receipt and a single active version", () => {
@@ -82,22 +72,4 @@ test("smoke checks built assets and both Checker contracts; rejects drift in any
   }
   await assert.rejects(run(serve(x => x.original.startsWith("Okay ") ? { ...x, variants: [] } : x)), /acknowledgment/);
   await assert.rejects(run(() => new Response("", { status: 503 })), /503/);
-});
-
-test("the signed release probe requires acknowledgement and a rules response", async () => {
-  const { verifyProxyKey } = await import("./release-proof.mjs");
-  const { randomBytes, createHash, createHmac } = await import("node:crypto");
-  const key = randomBytes(32).toString("hex");
-  const simulate = (acknowledge, source) => async (url, init) => {
-    const body = JSON.parse(init.body);
-    const [version, timestamp, client, signature] = init.headers["X-Emoji-Proxy-Assertion"].split(".");
-    const bodyDigest = createHash("sha256").update(init.body).digest("hex");
-    const fields = [version, init.method, new URL(url).pathname, timestamp, client, bodyDigest];
-    assert.equal(signature, createHmac("sha256", Buffer.from(key, "hex")).update(fields.join("\n")).digest("hex"));
-    return Response.json({ ...body, original: body.text, variants: ["Okay"], source },
-      { headers: acknowledge ? { "X-Emoji-Proxy-Verified": "v1" } : {} });
-  };
-  await verifyProxyKey(key, simulate(true, "rules"));
-  await assert.rejects(verifyProxyKey(key, simulate(false, "rules")), /acknowledge/);
-  await assert.rejects(verifyProxyKey(key, simulate(true, "model")), /Checker/);
 });

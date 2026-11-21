@@ -7,7 +7,6 @@ import { decodeModelContent } from "./model-output";
 
 export interface AnalysisBindings {
   AI?: Ai;
-  EMOJI_PROXY_KEY?: string;
   ANALYSIS_BUDGET?: DurableObjectNamespace<AnalysisBudget>;
   AI_MODES?: string;
   AI_MODEL?: string;

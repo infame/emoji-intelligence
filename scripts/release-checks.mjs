@@ -44,20 +44,11 @@ export function deployedVersion(records) {
   return item.version_id;
 }
 
-// The last verified five-binding release is the only permitted starting point for this migration.
-const legacyVersion = "5f45d1ff-c248-4eb8-888b-0b6ab687317a";
-const proxySecret = "EMOJI_PROXY_KEY";
-
-export function checkedBindings(version, phase) {
-  requireValue(phase === "before" || phase === "after", "Missing release phase.");
+export function checkedBindings(version) {
   const bindings = version.resources.bindings;
   const find = name => bindings.find(binding => binding.name === name);
   const budget = find("ANALYSIS_BUDGET");
-  const legacy = phase === "before" && version.id === legacyVersion;
-  const signingKey = find(proxySecret);
-  requireValue(legacy ? bindings.length === 5 && !signingKey :
-    bindings.length === 6 && signingKey?.type === "secret_text", "Unexpected proxy secret binding.");
-  requireValue(find("AI")?.type === "ai" &&
+  requireValue(bindings.length === 5 && find("AI")?.type === "ai" &&
     budget?.type === "durable_object_namespace" && budget.class_name === "AnalysisBudget" &&
     typeof budget.namespace_id === "string" && budget.namespace_id.length > 0 &&
     Object.entries(publicVariables).every(([key, value]) =>
@@ -66,10 +57,7 @@ export function checkedBindings(version, phase) {
 }
 
 export function compareBindings(before, after) {
-  const original = checkedBindings(before, "before");
-  const current = checkedBindings(after, "after");
-  const comparable = before.id === legacyVersion ? current.filter(b => b.name !== proxySecret) : current;
-  requireValue(isDeepStrictEqual(original, comparable),
+  requireValue(isDeepStrictEqual(checkedBindings(before), checkedBindings(after)),
     "Binding definitions or budget namespace changed.");
 }
 
@@ -81,9 +69,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     case "receipt": console.log(deployedVersion(readFileSync(file, "utf8").trim().split("\n").map(line => JSON.parse(line)))); break;
     case "bindings": {
       const version = json(file);
-      const expectedId = process.argv[5];
-      requireValue(uuid.test(expectedId) && version.id === expectedId, "Active version identity mismatch.");
-      checkedBindings(version, other);
+      requireValue(uuid.test(other) && version.id === other, "Active version identity mismatch.");
+      checkedBindings(version);
+      break;
+    }
+    case "portfolio-key": {
+      const { proxyPublicKeyHex } = await import("../src/proxy-public-key.ts");
+      requireValue(/^[0-9a-f]{64}$/.test(proxyPublicKeyHex), "Configure the reviewed portfolio public key before release.");
       break;
     }
     case "compare": compareBindings(json(file), json(other)); break;
