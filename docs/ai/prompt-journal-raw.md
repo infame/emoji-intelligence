@@ -194,4 +194,6 @@ Compare prompts within each model. Count all attempts. Report how many answers f
 
 **Result**
 
-Pending.
+The [protocol](../../eval/context-checker/prompt-length/protocol.md), eight fresh cases, order and length instruction were frozen in `ab5c771`. The full reservation of 4,404 Neurons exceeded the remaining daily headroom. Two balanced blocks of 16 ran across the UTC reset; the budget check deferred the second block intact. All 32 [attempts](../../eval/context-checker/prompt-length/run.json) were recorded in `6cab635`. There were 12 normal stops with valid JSON, 19 length-limited invalid answers and one timeout.
+
+One bilingual AI judge [screened all 12 valid answers](../../eval/context-checker/prompt-length/ratings.json) blind to model and prompt. Qwen improved from 5/8 to 7/8 schema-valid answers with the concise instruction, but usable answers fell from 5/8 to 4/8. No hard case gained a usable answer. One ordinary bread instruction acquired an unsupported readiness threshold. Gemma produced no valid answers with either prompt. Neither model qualified for adoption. The [report](../../eval/context-checker/prompt-length/report.md) gives the paired transitions, client latency, token coverage and estimated cost. Reproduce it with `node eval/context-checker/prompt-length/analyze.mjs summary`.
