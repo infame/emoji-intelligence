@@ -181,3 +181,13 @@ Document the budget and resume invariants in the collector. Preserve offline ins
 The [collector](../../eval/context-checker/completion-budget/runner.mjs) documents the reservation fallback, UTC deadline and pre-dispatch save. The [offline audit manifest](../../eval/context-checker/completion-budget/offline-audit.json) pins the completed ledger bytes and the exact recorded and annotated collector revisions. The offline plan restored 17 valid and seven invalid responses. The summary reproduced the mixed outcome. Receipts and execution fingerprints matched `821ed43` byte-for-byte.
 
 All 35 offline checks passed. The [regression tests](../../eval/context-checker/completion-budget/diagnostic-checks.mjs) reject a further source edit, an unknown recorded hash, unfinished historical ledgers and a changed design. A simulated live resume rejected the historical ledger before any transport call.
+
+## 015 · 2026-11-20 · A public demo with four working modes
+
+**Prompt**
+
+Deliver a public Emoji Intelligence demo today with all four modes in the specification. A visitor should be able to enter their own message. Preserve the Explorer, add Context Checker, Composer and Tone Simulator, and compare candidates before enabling live inference. Keep the original text visible and let visitors distinguish a model answer from a rule-based suggestion. Verify the desktop and mobile browser journeys and the public Worker.
+
+**Result**
+
+The four-mode interface and Worker passed local checks. Twelve Node tests, 27 local Worker tests and 20 browser tests passed. The [public demo](https://emoji-intelligence.emoji-intelligence.workers.dev/) passed anonymous Chromium and WebKit smoke checks in all four modes. The first release identifies deterministic suggestions as rule-based. The [release check](../../eval/demo-modes/report.md) qualified Qwen for Tone Simulator. An anonymous browser received a real model answer after deployment.

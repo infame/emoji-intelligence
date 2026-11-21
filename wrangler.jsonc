@@ -3,6 +3,20 @@
   "name": "emoji-intelligence",
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-18",
+  "vars": {
+    "AI_MODES": "",
+    "AI_DAILY_NEURONS": "0"
+  },
+  "durable_objects": { "bindings": [{ "name": "ANALYSIS_BUDGET", "class_name": "AnalysisBudget" }] },
+  "migrations": [{ "tag": "v1-analysis-budget", "new_sqlite_classes": ["AnalysisBudget"] }],
+  "env": {
+    "public": {
+      "name": "emoji-intelligence",
+      "ai": { "binding": "AI" },
+      "vars": { "AI_MODES": "tone", "AI_TONE_MODEL": "@cf/qwen/qwen3.8-27b", "AI_DAILY_NEURONS": "1000" },
+      "durable_objects": { "bindings": [{ "name": "ANALYSIS_BUDGET", "class_name": "AnalysisBudget" }] }
+    }
+  },
   "assets": {
     "directory": "./dist",
     "run_worker_first": ["/api/*"]

@@ -1,17 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   CornerDownLeft,
   LoaderCircle,
   Search,
   SearchX,
   X,
 } from "lucide-react";
+import { AppShell } from "./app-shell";
 import { Button } from "./components/ui/button";
 import type { Entry } from "./catalog-entry";
 import { SearchResults } from "./search-results";
@@ -39,20 +38,6 @@ function codepoints(id: string) {
     .split("-")
     .map((point) => "U+" + point.toUpperCase())
     .join(" ");
-}
-
-function Brand() {
-  return (
-    <a className="brand" href="./" aria-label="Emoji Intelligence home">
-      <span className="brand-mark" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      <span>Emoji Intelligence</span>
-    </a>
-  );
 }
 
 const examples = [
@@ -172,7 +157,7 @@ function Detail({ entry, onRelated }: { entry: Entry; onRelated: (id: string) =>
   );
 }
 
-function App() {
+function Explorer() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Lookup<Entry[]>>({ state: "idle" });
   const [detail, setDetail] = useState<Lookup<Entry>>({ state: "idle" });
@@ -259,161 +244,132 @@ function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to search
-      </a>
-      <header className="mast">
-        <div className="frame mast-inner">
-          <Brand />
-          <a href="#catalog-sources" className="mast-source">
-            <BookOpen size={16} aria-hidden="true" />
-            Catalog sources
-            <ArrowDown size={13} aria-hidden="true" />
-          </a>
-        </div>
-      </header>
-      <main id="main" className="frame">
-        <section className="search-section" aria-labelledby="page-title">
-          <h1 id="page-title">
-            Emoji <em>Explorer</em>
-          </h1>
-          <p className="intro">Find catalog names and keywords, with usage notes for selected emoji.</p>
-          <form
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              search(query);
-            }}
-          >
-            <label className="sr-only" htmlFor="emoji-search">
-              Search the catalog
-            </label>
-            <div className="search-bar">
-              <Search size={22} className="search-icon" aria-hidden="true" />
-              <input
-                id="emoji-search"
-                type="search"
-                ref={input}
-                value={query}
-                placeholder="Emoji, name or keyword"
-                onChange={(e) => search(e.target.value, 200)}
-                autoComplete="off"
-                spellCheck={false}
-              />
-              {query && (
-                <button
-                  className="clear"
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => {
-                    search("");
-                    input.current?.focus();
-                  }}
-                >
-                  <X size={18} />
-                </button>
-              )}
-              <Button type="submit" className="submit">
-                Search
-                <CornerDownLeft size={16} aria-hidden="true" />
+      <section className="search-section" aria-labelledby="page-title">
+        <h1 id="page-title">
+          Emoji <em>Explorer</em>
+        </h1>
+        <p className="intro">Find catalog names and keywords, with usage notes for selected emoji.</p>
+        <form
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            search(query);
+          }}
+        >
+          <label className="sr-only" htmlFor="emoji-search">
+            Search the catalog
+          </label>
+          <div className="search-bar">
+            <Search size={22} className="search-icon" aria-hidden="true" />
+            <input
+              id="emoji-search"
+              type="search"
+              ref={input}
+              value={query}
+              placeholder="Emoji, name or keyword"
+              onChange={(e) => search(e.target.value, 200)}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {query && (
+              <button
+                className="clear"
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  search("");
+                  input.current?.focus();
+                }}
+              >
+                <X size={18} />
+              </button>
+            )}
+            <Button type="submit" className="submit">
+              Search
+              <CornerDownLeft size={16} aria-hidden="true" />
+            </Button>
+          </div>
+        </form>
+      </section>
+      {detail.state !== "idle" && (
+        <div className="content-section detail-panel" ref={detailPanel} tabIndex={-1}>
+          <Button variant="ghost" onClick={backToResults}>
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to results
+          </Button>
+          {detail.state === "loading" && (
+            <div role="status" className="feedback">
+              <LoaderCircle className="spin" />
+              Opening entry…
+            </div>
+          )}
+          {detail.state === "error" && (
+            <div role="alert" className="feedback">
+              This entry could not be loaded.
+              <Button variant="outline" onClick={() => openEntry(requestedEntry.current!)}>
+                Try again
               </Button>
             </div>
-          </form>
-        </section>
-        {detail.state !== "idle" && (
-          <div className="content-section detail-panel" ref={detailPanel} tabIndex={-1}>
-            <Button variant="ghost" onClick={backToResults}>
-              <ArrowLeft size={16} aria-hidden="true" />
-              Back to results
-            </Button>
-            {detail.state === "loading" && (
-              <div role="status" className="feedback">
-                <LoaderCircle className="spin" />
-                Opening entry…
-              </div>
+          )}
+          {detail.state === "ready" && <Detail entry={detail.data} onRelated={openEntry} />}
+        </div>
+      )}
+      {results.state === "idle" ? (
+        <Examples onSearch={search} />
+      ) : (
+        <section
+          hidden={detail.state !== "idle"}
+          className="content-section results-panel"
+          aria-label="Search results"
+          ref={resultsPanel}
+          tabIndex={-1}
+        >
+          <div className="section-line">
+            <h2>Search results</h2>
+            <span className="rule" />
+            {results.state === "ready" && (
+              <span className="count" role="status">
+                {results.data.length.toLocaleString("en")}{" "}
+                {results.data.length === 1 ? "match" : "matches"}
+              </span>
             )}
-            {detail.state === "error" && (
-              <div role="alert" className="feedback">
-                This entry could not be loaded.
-                <Button variant="outline" onClick={() => openEntry(requestedEntry.current!)}>
-                  Try again
-                </Button>
-              </div>
-            )}
-            {detail.state === "ready" && <Detail entry={detail.data} onRelated={openEntry} />}
           </div>
-        )}
-        {results.state === "idle" ? (
-          <Examples onSearch={search} />
-        ) : (
-          <section
-            hidden={detail.state !== "idle"}
-            className="content-section results-panel"
-            aria-label="Search results"
-            ref={resultsPanel}
-            tabIndex={-1}
-          >
-            <div className="section-line">
-              <h2>Search results</h2>
-              <span className="rule" />
-              {results.state === "ready" && (
-                <span className="count" role="status">
-                  {results.data.length.toLocaleString("en")}{" "}
-                  {results.data.length === 1 ? "match" : "matches"}
-                </span>
-              )}
+          {results.state === "loading" && (
+            <div role="status" className="feedback">
+              <LoaderCircle className="spin" />
+              Searching…
             </div>
-            {results.state === "loading" && (
-              <div role="status" className="feedback">
-                <LoaderCircle className="spin" />
-                Searching…
-              </div>
-            )}
-            {results.state === "error" && (
-              <div role="alert" className="feedback">
-                Search could not be completed.
-                <Button variant="outline" onClick={() => search(query)}>
-                  Try again
+          )}
+          {results.state === "error" && (
+            <div role="alert" className="feedback">
+              Search could not be completed.
+              <Button variant="outline" onClick={() => search(query)}>
+                Try again
+              </Button>
+            </div>
+          )}
+          {results.state === "ready" &&
+            (results.data.length ? (
+              <SearchResults
+                entries={results.data}
+                active={detail.state === "idle"}
+                onOpen={openEntry}
+              />
+            ) : (
+              <div className="empty">
+                <SearchX aria-hidden="true" />
+                <h2>No matches found</h2>
+                <p>Try another symbol or keyword.</p>
+                <Button variant="outline" onClick={() => search("beacon")}>
+                  Search for beacon
+                  <ArrowRight size={15} />
                 </Button>
               </div>
-            )}
-            {results.state === "ready" &&
-              (results.data.length ? (
-                <SearchResults
-                  entries={results.data}
-                  active={detail.state === "idle"}
-                  onOpen={openEntry}
-                />
-              ) : (
-                <div className="empty">
-                  <SearchX aria-hidden="true" />
-                  <h2>No matches found</h2>
-                  <p>Try another symbol or keyword.</p>
-                  <Button variant="outline" onClick={() => search("beacon")}>
-                    Search for beacon
-                    <ArrowRight size={15} />
-                  </Button>
-                </div>
-              ))}
-          </section>
-        )}
-      </main>
-      <footer id="catalog-sources" className="frame footer">
-        <span>Catalog sources</span>
-        <span>
-          <a href="https://www.unicode.org/Public/18.0.0/emoji/emoji-test.txt">
-            Unicode Emoji 18.0
-            <ArrowUpRight />
-          </a>
-          <i> / </i>
-          <a href="https://cldr.unicode.org/downloads/cldr-49">
-            CLDR 49
-            <ArrowUpRight />
-          </a>
-        </span>
-      </footer>
+            ))}
+        </section>
+      )}
     </>
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<AppShell><Explorer /></AppShell>);
