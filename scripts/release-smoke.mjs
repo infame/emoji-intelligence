@@ -6,7 +6,7 @@ const origin = "https://emoji-intelligence.emoji-intelligence.workers.dev";
 const face = "\u{1F642}";
 
 export async function smoke(base, builtHtml, request = fetch, report = console.log) {
-  const asset = builtHtml.match(/<script\b[^>]*\bsrc="(\/assets\/[\w.-]+\.js)"/)?.[1];
+  const asset = builtHtml.match(/<script\b[^>]*\bsrc="(\.?\/assets\/[\w.-]+\.js)"/)?.[1];
   if (!asset) throw new Error("Built homepage is missing its entry script.");
   async function get(path, init = {}) {
     const response = await request(new URL(path, base), {

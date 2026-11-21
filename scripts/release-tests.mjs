@@ -47,7 +47,7 @@ test("release identity requires the public deploy receipt and a single active ve
   }
 });
 
-const html = '<div id="root"></div><script type="module" src="/assets/main-test.js"></script>';
+const html = '<div id="root"></div><script type="module" src="./assets/main-test.js"></script>';
 function serve(change = x => x) {
   return async (url, init) => {
     assert.equal(init.redirect, "error");

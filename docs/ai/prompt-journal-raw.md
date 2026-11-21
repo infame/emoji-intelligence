@@ -235,3 +235,15 @@ The [PR checks](../../.github/workflows/checks.yml) and [manual release](../../.
 On Node 24.14.0 a clean install, type checks and public bundle dry run passed. All 12 unit, 35 local Worker, 20 browser, 48 offline evaluation and three release guard tests passed. Both Checker examples returned HTTP 200 with the expected original, source and variants against the locally built Worker. The earlier production receipt is in entry 016. This preparation was verified locally.
 
 A baseline test reproduced private exception text in Hono's default logger. The [monitoring tests](../../test/monitoring.worker.test.ts) now cover safe HTTP 500 responses, fixed log fields, latency and eight fallback causes with injected providers.
+
+## 018 · 2026-11-21 · Serve the four-mode demo at a same-origin path
+
+**Prompt**
+
+Support the full application at a portfolio's /emoji path while preserving direct Worker access. Keep the document, assets, engineering links and API under the mount. Forward requests to one fixed upstream with only the headers it needs. Preserve the existing budget and verify all four modes, direct navigation, refresh and existing portfolio pages in Chromium and mobile WebKit.
+
+**Result**
+
+One Vite build now works at the Worker root and behind the portfolio's fixed-upstream proxy. The direct Worker smoke checks passed. Eight [mounted browser checks](../../e2e/mounted.browser.ts) passed over local HTTPS in Chromium and mobile WebKit. They covered all four modes, refresh, fonts, engineering links and an existing portfolio page and image. The writing tools used local rules. The test suite stops before sending a draft unless the proxy confirms its loopback Worker.
+
+Six existing portfolio pages matched the active site's visible text, links and image paths. All 21 public assets checked matched byte-for-byte. The [release sequence](../status.md#portfolio-path) keeps the direct link until external verification.
