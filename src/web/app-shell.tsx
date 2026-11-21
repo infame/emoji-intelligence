@@ -83,6 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <i> / </i>
           <a href="https://cldr.unicode.org/downloads/cldr-49">CLDR 49<ArrowUpRight /></a>
         </span>
+        <a href="/engineering/">Engineering case study</a>
       </footer>
     </>
   );
