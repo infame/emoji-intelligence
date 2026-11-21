@@ -1,0 +1,62 @@
+name: Release public Worker
+run-name: Release ${{ inputs.revision }} from ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full reviewed main commit SHA after the final merge
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emoji-intelligence-production
+  cancel-in-progress: false
+
+jobs:
+  revision:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the reviewed main revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          [[ "$GITHUB_REPOSITORY" == infame/emoji-intelligence ]] || { echo "Select the release repository."; exit 1; }
+          [[ "$GITHUB_REF" == refs/heads/main ]] || { echo "Select the main branch."; exit 1; }
+          [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]] || { echo "Enter the full 40-character main SHA."; exit 1; }
+          [[ "$REVISION" == "$GITHUB_SHA" ]] || { echo "Review the current main SHA before dispatch."; exit 1; }
+
+  validate:
+    needs: revision
+    uses: ./.github/workflows/checks.yml
+
+  release:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://emoji-intelligence.emoji-intelligence.workers.dev/
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 24.14.0
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Check bindings, deploy reviewed main and verify active version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash scripts/release-worker.sh
+      - name: Check public homepage and both rules-based Checker responses
+        run: node scripts/release-smoke.mjs

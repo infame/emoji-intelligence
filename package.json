@@ -11,7 +11,8 @@
     "generate:catalog": "python3 scripts/generate-catalog.py",
     "build": "vite build",
     "test:browser": "playwright test",
-    "pretest:workers": "npm run build"
+    "pretest:workers": "npm run build",
+    "test:eval": "bash scripts/check-evaluations.sh"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.8.5",

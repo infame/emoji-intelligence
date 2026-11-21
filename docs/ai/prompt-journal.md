@@ -89,3 +89,11 @@ For one acknowledgment of a proposal, Qwen returned valid JSON at 640 tokens and
 The bread case asked a first-time baker to let a loaf cool before slicing. Both Qwen answers passed the JSON schema. The current rewrite kept the advice; the concise one said to wait until the loaf was “cool enough to touch.” The source gave no test for readiness.
 
 **Verification.** All 32 attempts are in the [ledger](../../eval/context-checker/prompt-length/run.json). A blind semantic screen found five usable Qwen answers with the current prompt and four with the concise prompt, although valid JSON increased from five to seven. Gemma exhausted its budget on every attempt in both conditions. The [paired comparison](../../eval/context-checker/prompt-length/report.md) retained the current prompt for both models.
+
+## 012 · 2026-11-20 · Monitor failures without collecting drafts
+
+**Brief (edited).** Make Worker failures, latency and Tone fallbacks visible while keeping submitted content out of application logs. [Full prompt and result](prompt-journal-raw.md#017--2026-11-20--prepare-release-checks-and-worker-monitoring).
+
+The baseline returned HTTP 500 but also logged a synthetic private marker from the exception. The Worker now emits a single event with the route category, status, duration, mode, source and fallback cause. A Tone response can return HTTP 200 after its provider times out, so the cause is recorded separately from the HTTP status.
+
+**Verification.** The [local Worker tests](../../test/monitoring.worker.test.ts) exercised both kinds of failure with injected providers and checked the exact event fields. The [operator guide](../release.md#monitor-worker-requests) explains how to distinguish a policy limit from a provider failure.

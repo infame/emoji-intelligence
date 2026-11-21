@@ -32,16 +32,21 @@ async function clientKey(ip: string): Promise<string> {
   return Array.from(digest, b => b.toString(16).padStart(2, "0")).join("");
 }
 
+export type ModelFallback = "configuration" | "rate" | "budget" | "budget_error" |
+  "timeout" | "provider_error" | "length" | "invalid_output";
+
 export async function analyzeWithModel(input: AnalysisInput, local: AnalysisResult, bindings: AnalysisBindings,
-    ip: string | undefined): Promise<AnalysisResult> {
+    ip: string | undefined, onFallback?: (cause: ModelFallback) => void): Promise<AnalysisResult> {
   const enabled = bindings.AI_MODES?.split(",").map(mode => mode.trim());
   if (local.source === "none" || !enabled?.includes(input.mode)) return local;
-  const fallback = (reason: "budget" | "rate" | "unavailable") => ({
-    ...local, notice: notice(input.locale, reason),
-  });
+  const fallback = (cause: ModelFallback) => {
+    onFallback?.(cause);
+    const reason = cause === "rate" || cause === "budget" ? cause : "unavailable";
+    return { ...local, notice: notice(input.locale, reason) };
+  };
   const overrides = { checker: bindings.AI_CHECKER_MODEL, composer: bindings.AI_COMPOSER_MODEL, tone: bindings.AI_TONE_MODEL };
   const model = overrides[input.mode] ?? bindings.AI_MODEL ?? "";
-  if (!supported(model) || !bindings.AI || !bindings.ANALYSIS_BUDGET || !ip) return fallback("unavailable");
+  if (!supported(model) || !bindings.AI || !bindings.ANALYSIS_BUDGET || !ip) return fallback("configuration");
   const body = modelRequest(input);
   const price = rates[model];
   // UTF-8 byte length plus room for the chat template bounds the usual input-token charge.
@@ -50,13 +55,22 @@ export async function analyzeWithModel(input: AnalysisInput, local: AnalysisResu
   try {
     const budget = bindings.ANALYSIS_BUDGET.getByName("all-public-modes");
     const decision = await budget.reserve(reservation, Number(bindings.AI_DAILY_NEURONS), await clientKey(ip));
-    if (decision !== "allowed") return fallback(decision);
-    // Keep the full reservation even if the provider fails or the reader leaves mid-request.
-    const answer = await bindings.AI.run(model, body, { signal: AbortSignal.timeout(deadlineMs) });
-    const choice = answer.choices?.[0];
-    const decoded = choice?.finish_reason === "stop" && decodeModelContent(input, choice.message?.content);
-    return decoded ? { ...local, ...decoded, source: "model" } : fallback("unavailable");
+    if (decision === "budget" || decision === "rate") return fallback(decision);
+    if (decision !== "allowed") return fallback("budget_error");
   } catch {
-    return fallback("unavailable");
+    return fallback("budget_error");
+  }
+
+  // Keep the full reservation even if the provider fails or the reader leaves mid-request.
+  const signal = AbortSignal.timeout(deadlineMs);
+  try {
+    const answer = await bindings.AI.run(model, body, { signal });
+    const choice = answer?.choices?.[0];
+    if (choice?.finish_reason === "length") return fallback("length");
+    const decoded = choice?.finish_reason === "stop" && decodeModelContent(input, choice.message?.content);
+    return decoded ? { ...local, ...decoded, source: "model" } : fallback("invalid_output");
+  } catch (error) {
+    if (signal.aborted || (error instanceof Error && error.name === "TimeoutError")) return fallback("timeout");
+    return fallback("provider_error");
   }
 }
