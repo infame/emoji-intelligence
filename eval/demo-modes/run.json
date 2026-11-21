@@ -332,35 +332,90 @@
       "modelId": "@cf/qwen/qwen3.8-27b",
       "requestHash": "445bd4818ca94aa48c1d9a7f7c8e743262537cbf40a5be2829b75d625b1df7a8",
       "reservedNeurons": 229,
-      "status": "pending"
+      "status": "received",
+      "at": "2026-11-21T00:18:03.576Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": null,
+      "finishReason": "length",
+      "usage": {
+        "input": 186,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 19581
     },
     {
       "caseId": "t2",
       "modelId": "@cf/qwen/qwen3.8-27b",
       "requestHash": "713c59e695d2dda5e8186b865f38245ebc07dd08c6da711158a04383aa1feecf",
       "reservedNeurons": 223,
-      "status": "pending"
+      "status": "received",
+      "at": "2026-11-21T00:18:23.619Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"A friend might read quiet and the upside-down face emoji as a light, self-aware way to say the launch was low-key or anticlimactic, not necessarily bad; the lack of a period and the emoji make it feel casual and open to teasing.\",\n    \"The same friend might also hear quiet as a subtle complaint that the launch lacked excitement or attention, with the upside-down face cue signaling irony or mild disappointment rather than anger; this remains uncertain without more context.\"\n  ]\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 166,
+        "output": 627,
+        "cached": 0
+      },
+      "latencyMs": 17437
     },
     {
       "caseId": "t2",
       "modelId": "@cf/google/gemma-4-26b-a4b-it",
       "requestHash": "3dcc4308fafd259a0050dfd563fdbea77660ac4ccda15ab37fce3245a04773d8",
       "reservedNeurons": 26,
-      "status": "pending"
+      "status": "received",
+      "at": "2026-11-21T00:18:41.284Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 126,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 13643
     },
     {
       "caseId": "k4",
       "modelId": "@cf/google/gemma-4-26b-a4b-it",
       "requestHash": "279776277a1c9102578281687e213c02c8a023e9efa67e1415249dbd7ec687c7",
       "reservedNeurons": 29,
-      "status": "pending"
+      "status": "received",
+      "at": "2026-11-21T00:18:55.130Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "",
+      "finishReason": "length",
+      "usage": {
+        "input": 195,
+        "output": 640,
+        "cached": 0
+      },
+      "latencyMs": 15108
     },
     {
       "caseId": "k4",
       "modelId": "@cf/qwen/qwen3.8-27b",
       "requestHash": "1863d67c0288e7d31b2eb32c448e5afa87996fc6a3866f1fc654de16d83f6aab",
       "reservedNeurons": 238,
-      "status": "pending"
+      "status": "received",
+      "at": "2026-11-21T00:19:10.461Z",
+      "observed": 2502.5999393463135,
+      "httpStatus": 200,
+      "content": "\n\n{\n  \"readings\": [\n    \"\u0414\u0440\u0443\u0436\u0435\u0441\u043a\u043e\u0435 \u0443\u0434\u0438\u0432\u043b\u0435\u043d\u0438\u0435: \u00ab\u041e\u0433\u043e, \u043a\u0430\u043a \u0431\u044b\u0441\u0442\u0440\u043e!\u00bb\",\n    \"\u0418\u0440\u043e\u043d\u0438\u0447\u043d\u0430\u044f \u0438\u043b\u0438 \u0448\u0443\u0442\u043b\u0438\u0432\u0430\u044f \u0440\u0435\u0430\u043a\u0446\u0438\u044f \u043d\u0430 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c\",\n    \"\u041b\u0451\u0433\u043a\u043e\u0435 \u043d\u0435\u0434\u043e\u0443\u043c\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0441\u0430\u0440\u043a\u0430\u0437\u043c, \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e \u0435\u0441\u043b\u0438 \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u044f \u0431\u044b\u043b\u0430 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e\u0439\"\n  ],\n  \"rewrite\": \"\u041e\u0433\u043e, \u043a\u0430\u043a \u0431\u044b\u0441\u0442\u0440\u043e!\"\n}",
+      "finishReason": "stop",
+      "usage": {
+        "input": 233,
+        "output": 311,
+        "cached": 0
+      },
+      "latencyMs": 8787
     }
   ],
   "blockCheck": {
@@ -368,5 +423,13 @@
     "accountNeurons": 851.681812286377,
     "accountFloor": 3053.681812286377,
     "projection": 6139.681812286377
-  }
+  },
+  "resumeChecks": [
+    {
+      "at": "2026-11-21T00:18:03.196Z",
+      "accountNeurons": 2502.5999393463135,
+      "accountFloor": 7045.5999393463135,
+      "projection": 7790.5999393463135
+    }
+  ]
 }
