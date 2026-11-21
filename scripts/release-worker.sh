@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 : "${CLOUDFLARE_API_TOKEN:?Missing production token}" "${CLOUDFLARE_ACCOUNT_ID:?Missing production account}"
+umask 077
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 wrangler=./node_modules/.bin/wrangler
 node scripts/release-checks.mjs config wrangler.jsonc
+node scripts/release-checks.mjs portfolio-key
 
 # Record both sides of the change without putting binding details in the Actions log.
 snapshot() {
@@ -12,7 +14,7 @@ snapshot() {
   local version
   version=$(node scripts/release-checks.mjs active "$dir/status.json") || return 1
   "$wrangler" versions view "$version" --env public --json >"$dir/$1.json" || return 1
-  node scripts/release-checks.mjs bindings "$dir/$1.json" || return 1
+  node scripts/release-checks.mjs bindings "$dir/$1.json" "$version" || return 1
   printf '%s\n' "$version"
 }
 

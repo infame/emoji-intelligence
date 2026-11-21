@@ -47,10 +47,10 @@ The initial deployment labels its output as rule-based. The Worker keeps live mo
 
 The [release and monitoring guide](release.md) describes the manual main-only release, post-release checks and structured Worker events. The earlier [public release receipt](ai/prompt-journal-raw.md#016--2026-11-20--verify-the-deployed-checker-rules) records the deployed Checker fix.
 
-### Portfolio hostname
+### Portfolio path
 
-The published demo uses the workers.dev address above. The planned hostname is `emoji.infame.dev`. Merging the portfolio page leaves DNS and the running Worker under the release operator's control.
+The release target is `https://infame.dev/emoji`. The existing Fly portfolio proxies that path to the same Worker that serves the direct demo. Publish the prefix-compatible Worker first; the portfolio can then serve the document, assets, API and engineering page under its own origin. This uses the existing domain and certificate.
 
-At release time, confirm that the hostname is covered by an active zone in the Worker's Cloudflare account. The parent domain currently uses external authoritative nameservers. If activating the zone would require moving the parent domain's DNS, keep serving the demo on workers.dev and review the existing Fly.io site, mail records and DNSSEC before scheduling that separate change.
+The [mounted browser suite](../e2e/mounted.browser.ts) passed locally in Chromium and mobile WebKit through a production build of the portfolio and a local Worker with inference disabled. It opens a catalog record, submits drafts to each writing tool, refreshes, and follows the engineering links. The shared daily reservation limit stays at 1,000 Neurons. Fly signs a short-lived request with Ed25519. The Worker verifies the daily client identifier with its bundled public key before model admission. Mounted requests with unavailable identity or verification return labeled rules. Requests from the same client IP share three reservations per minute across the portfolio and direct Worker. To reproduce the reservation checks with Node 24, run `node test/proxy-wire.mjs /path/to/matching/portfolio-checkout` from this repository after `npm ci`. The check uses a local Worker and Durable Object with a stub model.
 
-Once the zone is active, attach only `emoji.infame.dev` to the existing Worker under **Settings → Domains & Routes → Add → Custom Domain**. Cloudflare provisions the record and certificate. Keep the workers.dev address available. Check HTTPS, the engineering page at `/engineering/` and both Checker examples on the new hostname. Switch the README's public link after those checks pass. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+Keep the direct demo link until the mounted application passes external HTTPS checks after both releases.

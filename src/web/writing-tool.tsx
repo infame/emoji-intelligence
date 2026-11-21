@@ -158,7 +158,7 @@ export function WritingTool({ mode, text, onTextChange }: WritingToolProps) {
     setRequest({ kind: "loading" });
     const options = mode === "composer" ? { style, density } : { audience };
     try {
-      const response = await fetch("/api/analyze", {
+      const response = await fetch("./api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode, text, locale: language, ...options }),

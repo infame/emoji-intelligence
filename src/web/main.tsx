@@ -212,7 +212,7 @@ function Explorer() {
     timer.current = setTimeout(async () => {
       try {
         const { items } = await lookup<{ items: Entry[] }>(
-          "/api/emojis?" + new URLSearchParams({ q: term }),
+          "./api/emojis?" + new URLSearchParams({ q: term }),
           controller.signal,
         );
         if (!controller.signal.aborted) setResults({ state: "ready", data: items });
@@ -230,7 +230,7 @@ function Explorer() {
     focusDetailOnOpen.current = true;
     setDetail({ state: "loading" });
     try {
-      const entry = await lookup<Entry>("/api/emojis/" + encodeURIComponent(id), controller.signal);
+      const entry = await lookup<Entry>("./api/emojis/" + encodeURIComponent(id), controller.signal);
       if (!controller.signal.aborted) setDetail({ state: "ready", data: entry });
     } catch {
       if (!controller.signal.aborted) setDetail({ state: "error" });

@@ -16,7 +16,7 @@ function modeFromURL(): Mode {
 }
 
 function modeHref(mode: Mode) {
-  return mode === "explorer" ? window.location.pathname : `?mode=${mode}`;
+  return window.location.pathname + (mode === "explorer" ? "" : `?mode=${mode}`);
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href={window.location.pathname + window.location.search + "#main"}>Skip to content</a>
       <header className="mast">
         <div className="frame mast-inner">
           <a className="brand" href={modeHref("explorer")}
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <i> / </i>
           <a href="https://cldr.unicode.org/downloads/cldr-49">CLDR 49<ArrowUpRight /></a>
         </span>
-        <a href="/engineering/">Engineering case study</a>
+        <a href="./engineering/">Engineering case study</a>
       </footer>
     </>
   );

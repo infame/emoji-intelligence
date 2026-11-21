@@ -235,3 +235,71 @@ The [PR checks](../../.github/workflows/checks.yml) and [manual release](../../.
 On Node 24.14.0 a clean install, type checks and public bundle dry run passed. All 12 unit, 35 local Worker, 20 browser, 48 offline evaluation and three release guard tests passed. Both Checker examples returned HTTP 200 with the expected original, source and variants against the locally built Worker. The earlier production receipt is in entry 016. This preparation was verified locally.
 
 A baseline test reproduced private exception text in Hono's default logger. The [monitoring tests](../../test/monitoring.worker.test.ts) now cover safe HTTP 500 responses, fixed log fields, latency and eight fallback causes with injected providers.
+
+## 018 · 2026-11-21 · Serve the four-mode demo at a same-origin path
+
+**Prompt**
+
+Support the full application at a portfolio's /emoji path while preserving direct Worker access. Keep the document, assets, engineering links and API under the mount. Forward requests to one fixed upstream with only the headers it needs. Preserve the existing budget and verify all four modes, direct navigation, refresh and existing portfolio pages in Chromium and mobile WebKit.
+
+**Result**
+
+One Vite build now works at the Worker root and behind the portfolio's fixed-upstream proxy. The direct Worker smoke checks passed. Eight [mounted browser checks](../../e2e/mounted.browser.ts) passed over local HTTPS in Chromium and mobile WebKit. They covered all four modes, refresh, fonts, engineering links and an existing portfolio page and image. The writing tools used local rules. The test suite stops before sending a draft unless the proxy confirms its loopback Worker.
+
+Six existing portfolio pages matched the active site's visible text, links and image paths. All 21 public assets checked matched byte-for-byte. The [release sequence](../status.md#portfolio-path) keeps the direct link until external verification.
+
+## 019 · 2026-11-21 · Preserve the deployed portfolio build
+
+**Prompt**
+
+Use the active portfolio image as the baseline for the mounted demo. Its Next.js build ID differs from a local rebuild, and a retired resource still exists in the repository's default branch. Prepare a thin layer for the mounted route, or an equivalent that preserves the deployed site. Keep the normal source build available for future use. Compare the homepage, existing projects and the retired resource before and after. The retired resource must continue to return HTTP 410. Keep unpublished files out of the release.
+
+**Result**
+
+A local candidate inherits the nine filesystem layers of the deployed portfolio image and adds the mount handler outside the Next application directory. The original and candidate had the same Next build ID and the same application files, ownership, modes and symlink targets.
+
+The retired resource returned HTTP 410. The homepage, projects index and four project pages returned HTTP 200. Status, content type and response bytes matched across the original container, candidate and active public site. The [mounted browser checks](../../e2e/mounted.browser.ts) passed in Chromium and mobile WebKit against the candidate and a local Worker with inference disabled. The ordinary portfolio source build also passed.
+
+## 020 · 2026-11-21 · Verify the client limit across the portfolio proxy
+
+**Prompt**
+
+Check how the three-per-minute reservation limit identifies clients behind the portfolio proxy and at the direct Worker entry. Preserve the shared 1,000-Neuron daily cap. Assess what would be needed to distinguish visitors behind one egress address without accepting browser-provided forwarding headers, including the effect on the exact-binding release checks.
+
+**Result**
+
+The Worker keys the minute limit by the address that connects to Cloudflare. Two read-only edge probes from the running portfolio machine observed the same address, distinct from a direct probe. No addresses were recorded. [Cloudflare header reference](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip)
+
+A local test composed the portfolio proxy, Worker handler and real Durable Object with simulated edge addresses and a stub model. With a 222-Neuron reservation per draft, visitor A received three admissions through Fly. Visitor B's first request through the same egress received the rate fallback. B's direct request was admitted. The next direct and mounted requests both received the budget fallback: four admissions had reserved 888 of 1,000 Neurons. The proxy discarded forwarding headers. No live inference ran.
+
+Preserving separate IP limits behind the proxy would require a trusted assertion from Fly. A Fly-held signing key and a public verification key shipped with the Worker could preserve the existing binding set. A Worker-side secret binding would require an explicit migration of the [five-binding release guard](../../scripts/release-checks.mjs). No runtime configuration changed.
+
+## 021 · 2026-11-21 · Preserve per-visitor reservations across the two entry points
+
+**Prompt**
+
+Implement and verify per-client reservations through the mounted demo while preserving the direct Worker entry, three admissions per minute and the shared daily allowance of 1,000 Neurons. Verify release credentials and existing bindings through the transition. Compare retained portfolio output, static assets and the retired resource with the deployed image. Specify the release inputs, ordering and rollback, and test changes locally.
+
+**Result**
+
+The Fly proxy signs the daily client identifier and exact analysis request. The Worker checks the signature before reservation and uses the same client identifier on its direct route. This local rehearsal evaluated a shared key. The subsequent Ed25519 design preserves the original five Worker bindings.
+
+The [cross-repository test](../../test/proxy-wire.mjs) ran the portfolio signer, local Worker and SQLite Durable Object with a stub provider. One IP used three reservations across the two routes; its next request received the minute fallback. A second IP behind the same proxy received a reservation. Four reservations of 222 Neurons left 112. Both routes used the same object, which accepted those last 112 and refused one more. Invalid signatures, changed request bytes and changed queries made zero provider calls. Limits apply per IP, so visitors sharing an address share a counter.
+
+The retained portfolio build returned 410 for the retired URL, but its HTML differed on all six compared pages and one referenced JavaScript file was absent from the deployed v20 image. A local overlay of the exact v20 image preserved all six pages, the retired response, an image and all eight referenced JavaScript and CSS assets byte-for-byte. Mounted browser checks passed in Chromium and mobile WebKit. Both signed Checker examples returned HTTP 200, verified the original and variants, and acknowledged the signature.
+
+## 022 · 2026-11-21 · Authenticate mounted reservations with a public verification key
+
+**Prompt**
+
+Give different visitors independent minute quotas on the mounted route, subject to the existing IP-based behavior without login. Use an asymmetric signature between the portfolio and the Worker. Preserve the shared daily budget, existing five Worker bindings and direct workers.dev behavior. Use a trustworthy Fly-provided ingress identity and fall back to labeled rules when the identity or verification is unavailable. Keep raw visitor IPs, signing keys, request contents and replayable metadata out of application logs. Keep the private production key only in Fly secret storage for runtime and place the public key in reviewed Worker configuration. Use throwaway keypairs for local tests. Verify through the proxy, Worker and Durable Object that a fourth attempt is rate-limited, a second visitor is independently admitted, the same IP shares its limit across both entry points and both routes share daily exhaustion. Include a release smoke check for an invalid assertion without putting a signing key in GitHub. Verify a valid production assertion through the deployed portfolio.
+
+**Result**
+
+Ed25519 replaces the shared signing secret from the previous rehearsal. The portfolio signs requests using a Fly-only private key. The Worker reads a public key compiled into its bundle. Its release checks still require the same five bindings and budget namespace. The [release procedure](../release.md#provision-the-portfolio-signing-key) requires the operator's public key before deploying.
+
+In the [cross-repository regression](../../test/proxy-wire.mjs), a real local Worker and SQLite Durable Object admitted three reservations for visitor A, returned the minute fallback on A's fourth mounted attempt and admitted visitor B behind the same proxy. A second run mixed direct and mounted requests for the same IP. In both runs the two paths returned the daily fallback after four 222-Neuron reservations left too little for another. The object accepted the remaining 112 and refused one more. Missing identity, a malformed assertion and a mismatched signer produced labeled rules with zero reservations or provider calls. The proxy emitted no request logs and the Worker emitted only the checked monitoring fields.
+
+Both mounted Checker examples acknowledged the throwaway key with `v2` through the local portfolio image. Chromium and mobile WebKit passed the eight mounted browser checks. The tests used no live inference.
+
+The [public key](../../src/proxy-public-key.ts) is now pinned. The release smoke check ran locally against the default Worker export with that pin. An invalid assertion returned the expected Checker rules result without a verification acknowledgement. Valid proof of the production pair is checked through the mounted route after release.

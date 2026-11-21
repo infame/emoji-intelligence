@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="icon" href="data:," />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f7f2">
@@ -33,7 +34,7 @@
   </head>
   <body>
     <header>
-      <nav aria-label="Project"><a href="/">Emoji Intelligence</a><a href="/?mode=tone">Try Tone Simulator</a></nav>
+      <nav aria-label="Project"><a href="../">Emoji Intelligence</a><a href="../?mode=tone">Try Tone Simulator</a></nav>
     </header>
     <main>
       <article>
@@ -41,7 +42,7 @@
         <p class="lead">A writer said they would sign after a review. A model rewrote that as an agreement between two people. The answer was valid JSON, but it changed what the writer had agreed to. That example helped decide which parts of Emoji Intelligence would use a model.</p>
 
         <h2>One Worker, two ways to answer</h2>
-        <p>A Cloudflare Worker serves the React interface and a Hono API. Explorer searches a bundled catalog built from Unicode Emoji 18.0 and CLDR 49. All 3,963 entries have English and Russian names and keywords. A keyword like <code>beacon</code> matches two entries. Opening the lighthouse by its ID retrieves the same emoji in either language. <a href="/api/emojis/1f6d9?locale=en">See the lighthouse record.</a></p>
+        <p>A Cloudflare Worker serves the React interface and a Hono API. Explorer searches a bundled catalog built from Unicode Emoji 18.0 and CLDR 49. All 3,963 entries have English and Russian names and keywords. A keyword like <code>beacon</code> matches two entries. Opening the lighthouse by its ID retrieves the same emoji in either language. <a href="../api/emojis/1f6d9?locale=en">See the lighthouse record.</a></p>
 
         <p>The writing tools post drafts to <code>/api/analyze</code>. The Worker recognizes each emoji, keeps its original spelling and position for highlighting, and computes a rule-based answer. Composer can insert emoji while preserving the writer’s words. Tone asks how a friend or a client might read the same message. That interpretation was worth testing with a model.</p>
 
@@ -66,6 +67,6 @@
         <p>The full reservation counts for the UTC day even if the visitor leaves or the provider times out. That choice gives up some capacity to keep the spending limit predictable. The same fallback handles a malformed model answer. In each case the original draft stays visible and the UI labels the source of the reading.</p>
       </article>
     </main>
-    <footer><a href="/">Explore the four tools</a></footer>
+    <footer><a href="../">Explore the four tools</a></footer>
   </body>
 </html>

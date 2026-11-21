@@ -67,7 +67,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     case "config": checkConfig(json(file)); break;
     case "active": console.log(activeVersion(json(file))); break;
     case "receipt": console.log(deployedVersion(readFileSync(file, "utf8").trim().split("\n").map(line => JSON.parse(line)))); break;
-    case "bindings": checkedBindings(json(file)); break;
+    case "bindings": {
+      const version = json(file);
+      requireValue(uuid.test(other) && version.id === other, "Active version identity mismatch.");
+      checkedBindings(version);
+      break;
+    }
+    case "portfolio-key": {
+      const { proxyPublicKeyHex } = await import("../src/proxy-public-key.ts");
+      requireValue(/^[0-9a-f]{64}$/.test(proxyPublicKeyHex), "Configure the reviewed portfolio public key before release.");
+      break;
+    }
     case "compare": compareBindings(json(file), json(other)); break;
     default: throw new Error("Unknown release check.");
   }

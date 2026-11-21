@@ -25,18 +25,11 @@ function supported(id: string): id is keyof typeof rates {
   return Object.hasOwn(rates, id);
 }
 
-async function clientKey(ip: string): Promise<string> {
-  const day = new Date().toISOString().slice(0, 10);
-  const bytes = new TextEncoder().encode(`${day}:${ip}`);
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  return Array.from(digest, b => b.toString(16).padStart(2, "0")).join("");
-}
-
 export type ModelFallback = "configuration" | "rate" | "budget" | "budget_error" |
   "timeout" | "provider_error" | "length" | "invalid_output";
 
 export async function analyzeWithModel(input: AnalysisInput, local: AnalysisResult, bindings: AnalysisBindings,
-    ip: string | undefined, onFallback?: (cause: ModelFallback) => void): Promise<AnalysisResult> {
+    clientKey: string | undefined, onFallback?: (cause: ModelFallback) => void): Promise<AnalysisResult> {
   const enabled = bindings.AI_MODES?.split(",").map(mode => mode.trim());
   if (local.source === "none" || !enabled?.includes(input.mode)) return local;
   const fallback = (cause: ModelFallback) => {
@@ -46,7 +39,7 @@ export async function analyzeWithModel(input: AnalysisInput, local: AnalysisResu
   };
   const overrides = { checker: bindings.AI_CHECKER_MODEL, composer: bindings.AI_COMPOSER_MODEL, tone: bindings.AI_TONE_MODEL };
   const model = overrides[input.mode] ?? bindings.AI_MODEL ?? "";
-  if (!supported(model) || !bindings.AI || !bindings.ANALYSIS_BUDGET || !ip) return fallback("configuration");
+  if (!supported(model) || !bindings.AI || !bindings.ANALYSIS_BUDGET || !clientKey) return fallback("configuration");
   const body = modelRequest(input);
   const price = rates[model];
   // UTF-8 byte length plus room for the chat template bounds the usual input-token charge.
@@ -54,7 +47,7 @@ export async function analyzeWithModel(input: AnalysisInput, local: AnalysisResu
   const reservation = Math.ceil((maxInput * price.input + completionCap * price.output) / 1e6);
   try {
     const budget = bindings.ANALYSIS_BUDGET.getByName("all-public-modes");
-    const decision = await budget.reserve(reservation, Number(bindings.AI_DAILY_NEURONS), await clientKey(ip));
+    const decision = await budget.reserve(reservation, Number(bindings.AI_DAILY_NEURONS), clientKey);
     if (decision === "budget" || decision === "rate") return fallback(decision);
     if (decision !== "allowed") return fallback("budget_error");
   } catch {
