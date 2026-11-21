@@ -65,11 +65,28 @@ test("smoke checks built assets and both Checker contracts; rejects drift in any
   const reports = [];
   const run = (request, build = html) => smoke("http://127.0.0.1", build, request, line => reports.push(line));
   await run(serve());
-  assert.equal(reports.length, 3);
+  assert.equal(reports.length, 4);
   await assert.rejects(run(serve(), html.replace("main-test", "older")), /homepage/);
   for (const diff of [{ source: "model" }, { original: "altered" }, { variants: ["different"] }, { mode: "tone" }]) {
     await assert.rejects(run(serve(x => ({ ...x, ...diff }))), /Checker/);
   }
   await assert.rejects(run(serve(x => x.original.startsWith("Okay ") ? { ...x, variants: [] } : x)), /acknowledgment/);
   await assert.rejects(run(() => new Response("", { status: 503 })), /503/);
+});
+
+test("public smoke sends an invalid proof and rejects an acknowledgement for it", async () => {
+  const respond = serve();
+  let attempts = 0;
+  const request = async (url, init) => {
+    const response = await respond(url, init);
+    const proof = new Headers(init.headers).get("X-Emoji-Proxy-Assertion");
+    if (proof !== null) {
+      assert.match(proof, /^v2\.\d{10}\.0{64}\.0{128}$/);
+      attempts++;
+      response.headers.set("X-Emoji-Proxy-Verified", "v2");
+    }
+    return response;
+  };
+  await assert.rejects(smoke("http://127.0.0.1", html, request, () => {}), /unexpected signature acknowledgement/);
+  assert.equal(attempts, 1);
 });

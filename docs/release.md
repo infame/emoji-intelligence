@@ -27,8 +27,9 @@ The Actions run summary records the Git SHA, previous and uploaded Worker versio
 - The homepage references the JavaScript entry from this build and both return HTTP 200.
 - Context Checker preserves “Please reply with” followed by U+1F642 and returns no variants.
 - It preserves “Okay” followed by U+1F642 and returns the single variant “Okay”.
+- The same Checker request with a deliberately invalid signature returns the rules result without a verification acknowledgement.
 
-Both POSTs must return HTTP 200 and `source: rules`. Only Checker is exercised. To rehearse these requests against a local build, start `npm run dev -- --ip 127.0.0.1 --port 8787` and run `node scripts/release-smoke.mjs http://127.0.0.1:8787` in another terminal.
+All three POSTs must return HTTP 200 and `source: rules`. Only Checker is exercised. To rehearse these requests against a local build, start `npm run dev -- --ip 127.0.0.1 --port 8787` and run `node scripts/release-smoke.mjs http://127.0.0.1:8787` in another terminal.
 
 If validation or the main-tip check fails, correct the failing check and review the current main SHA before a new dispatch. If the upload started, inspect the active deployment in Cloudflare and compare its ID with the run summary before taking action. A failing smoke check can leave the uploaded version serving traffic. Use the previous version ID to identify the last deployment when deciding whether to roll back.
 
